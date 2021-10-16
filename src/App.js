@@ -1,21 +1,15 @@
 import * as React from 'react';
 import './App.css';
-import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { ThemeProvider } from '@material-ui/core/styles';
+import AppNavigation from "./navigation";
 
-// navegação não entendi
-import Login from './components/login/Login';
-import Register from './components/login/Register';
-
-const Stack = createNativeStackNavigator();
+import {theme} from "./theme";
 
 function App() {
   return (
-    <NavigationContainer>
-      <Stack.Navigator>
-        <Stack.Screen name="Register" component={Register} />
-      </Stack.Navigator>
-    </NavigationContainer>
+      <ThemeProvider theme={theme}>
+        <AppNavigation />
+      </ThemeProvider>
   );
 }
 
