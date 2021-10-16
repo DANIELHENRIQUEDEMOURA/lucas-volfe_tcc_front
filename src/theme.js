@@ -4,10 +4,13 @@ import {green, red} from "@material-ui/core/colors";
 export const theme = createTheme({
     palette: {
         primary: {
-            main: '#4caf50', //'#00b1ee'
+            main: '#4CAf50', //'#00b1ee'
         },
         secondary: {
-            main: '#73b742',
+            main: '#73B742',
+        },
+        tertiary: {
+            main: '#DD291A',
         },
         error: {
             main: red.A400,
@@ -20,4 +23,3 @@ export const theme = createTheme({
         },
     },
 });
-
