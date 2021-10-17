@@ -4,6 +4,7 @@ import {
     ButtonGroup
 } from '@material-ui/core';
 import Alert from '@material-ui/lab/Alert';
+import { useHistory } from "react-router-dom";
 
 export const FORM_BUTTON_TYPES = {
     SUBMIT: 'submit',
@@ -11,6 +12,24 @@ export const FORM_BUTTON_TYPES = {
     CANCEL: 'cancel',
     CUSTOM: 'custom'
 }
+
+export const DEFAULT_BUTTON_SET = [
+    {
+        name: 'submit',
+        label: 'Enviar',
+        type: FORM_BUTTON_TYPES.SUBMIT,
+    },
+    {
+        name: 'clear',
+        label: 'Limpar',
+        type: FORM_BUTTON_TYPES.CLEAR
+    },
+    {
+        name: 'cancel',
+        label: 'Cancelar',
+        type: FORM_BUTTON_TYPES.CANCEL,
+    }
+]
 
 /**
  * Receive a button json object and generate the button component.
@@ -21,30 +40,16 @@ export const FORM_BUTTON_TYPES = {
  * @returns Renderable field component.
  */
 export default function FormButtonComponent({button}) {
-
-    const isActionValid = () => {
-
-        if (button.type == FORM_BUTTON_TYPES.CUSTOM) {
-            if (typeof button.action !== "function")
-                return (<Alert severity="error">A ação para o botão customizado '{button.name}' precisa ser uma função válida!</Alert>);
-        } else {
-            if (typeof button.action !== "string")
-                return (<Alert severity="error">A ação para o botão '{button.name}' precisa ser uma URL válida!</Alert>);
-        }
-    }
-    const submitForm = (event) => {
-        event.preventDefault(); //IMPLEMENTAR
-    }
-    const clearForm = (event) => {
-        event.preventDefault(); //IMPLEMENTAR
-    }
+    let history = useHistory();
+    
     const cancelForm = (event) => {
-        event.preventDefault(); //IMPLEMENTAR
+        event.preventDefault();
+        history.goBack();
     }
 
     const renderButtons = () => {
 
-        if(button == undefined || button.length < 1) return (<Alert severity="info">Não há botões configurados para esse formulário.</Alert>);
+        if(button === undefined || button.length < 1) return (<Alert severity="info">Não há botões configurados para esse formulário.</Alert>);
 
         switch (button.type) {
             case FORM_BUTTON_TYPES.SUBMIT: return renderSubmitButton();break;
@@ -56,15 +61,12 @@ export default function FormButtonComponent({button}) {
     }
 
     const renderSubmitButton = () => {
-        if (isActionValid()) return (isActionValid());
-
         return (
             <Button
                 id={button.name}
-                name={button.name}
                 variant="contained"
                 color="primary"
-                onClick={submitForm}>
+                type="submit">
                 {button.label}
             </Button>
         );
@@ -74,45 +76,36 @@ export default function FormButtonComponent({button}) {
         return (
             <Button
                 id={button.name}
-                name={button.name}
                 variant="contained"
-                onClick={clearForm}>
+                type="reset">
                 {button.label}
             </Button>
         );
     }
 
-    const renderCancelButton = () => {
-        if (isActionValid()) return (isActionValid());
-        
+    const renderCancelButton = () => {        
         return (
             <Button
                 id={button.name}
-                name={button.name}
                 variant="contained"
-                color="secondary"//NÃO ENTENDI COMO COLOCAR A COR 'tertiary' NO BOTÃO, JÁ ESTÁ NA THEME MAS NÃO VEM PRA CÁ
+                color="secondary"
                 onClick={cancelForm}>
                 {button.label}
             </Button>
         );
     }
 
-    const renderCustomButton = () => {
-        if (isActionValid()) return (isActionValid());
-        
+    const renderCustomButton = () => {        
         return (
             <Button
                 id={button.name}
-                name={button.name}
                 variant="contained"
                 color={button.color}
                 onClick={button.action}>
                 {button.label}
             </Button>
         );
-    }
-
-    
+    }    
 
     return (<ButtonGroup>{renderButtons()}</ButtonGroup>);
 }

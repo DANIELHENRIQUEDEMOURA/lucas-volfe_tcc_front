@@ -15,7 +15,7 @@ export const FORM_FIELD_TYPES = {
 /**
  * Receive a field json object and generate the field component.
  * 
- * Ex: {id, name, label, description, defaultValue, error, type}
+ * Ex: {id, name, label, description, defaultValue, required, error, type}
  * 
  * @param json field 
  * @returns Renderable field component.
@@ -37,7 +37,9 @@ export default function FormFieldComponent({field}) {
             <FormControl>
                 <TextField
                     error={field.error?true:false}
+                    required={field.required}
                     id={field.id}
+                    name={field.name}
                     label={field.label}
                     defaultValue={field.defaultValue}
                     helperText={field.error?field.error:field.description}
