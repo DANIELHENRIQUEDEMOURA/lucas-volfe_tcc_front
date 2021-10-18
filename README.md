@@ -1,3 +1,5 @@
+## Duplicate .env file, rename it `.env.local` and change the internal constants to your local values
+
 ## Available Scripts
 
 In the project directory, you can run:

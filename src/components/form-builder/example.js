@@ -1,17 +1,21 @@
 import React from 'react';
+
 import FormBuilderComponent from '../../components/form-builder';
 import {FORM_FIELD_TYPES} from '../../components/form-builder/fields';
-import {FORM_BUTTON_TYPES} from '../../components/form-builder/buttons';
+import {DEFAULT_BUTTON_SET} from '../../components/form-builder/buttons';
 
-export default function FormTest() {
+export default function FormExample() {
     const formMock = {
-        name: 'form-test',
-        fields: [
+        id: 'form-test', //ID OF THE HTML ELEMENT
+        name: 'form-test', //NAME OF THE HTML ELEMENT
+        action: 'save-home', //SUBMIT ACTION TO THE FORM
+        fields: [ //ARRAY WITH THE FIELDS TO ADD (SEE FormFieldComponent TO FIND DOC)
             {
                 id: 'field-one',
                 name: 'field-one',
                 label: 'Field One',
                 description: 'This is the first field.',
+                required: true,
                 type: FORM_FIELD_TYPES.TEXT
             },
             {
@@ -22,25 +26,7 @@ export default function FormTest() {
                 type: FORM_FIELD_TYPES.TEXT
             },
         ],
-        buttons: [
-            {
-                name: 'submit',
-                label: 'Enviar',
-                type: FORM_BUTTON_TYPES.SUBMIT,
-                action: 'url-test'
-            },
-            {
-                name: 'clear',
-                label: 'Limpar',
-                type: FORM_BUTTON_TYPES.CLEAR
-            },
-            {
-                name: 'cancel',
-                label: 'Cancelar',
-                type: FORM_BUTTON_TYPES.CANCEL,
-                action: 'url-test'
-            }
-        ]
+        buttons: DEFAULT_BUTTON_SET //ARRAY WITH THE BUTTONS TO ADD (SEE FormButtonComponent TO FIND DOC)
     }
 
     return <FormBuilderComponent form={formMock}/>
