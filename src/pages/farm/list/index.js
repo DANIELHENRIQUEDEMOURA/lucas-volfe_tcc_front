@@ -1,7 +1,7 @@
 import * as React from 'react';
 import {useEffect, useState} from "react";
 import TableComponent from "../../../components/table";
-import ApiService from "../../../../service";
+import ApiService from "../../../service";
 
 export default function FarmListPage (){
     const [data, setData] = useState([]);
