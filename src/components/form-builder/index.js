@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {makeStyles} from '@material-ui/core/styles';
 import {
     Collapse,
@@ -12,6 +12,9 @@ import {
 
 import FormFieldComponent from './fields';
 import FormButtonComponent from './buttons';
+import {useForm} from "react-hook-form";
+import {useHistory, useLocation} from "react-router-dom";
+import ApiService from "../../service";
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -24,6 +27,10 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
+function useQuery() {
+    return new URLSearchParams(useLocation().search);
+}
+
 /**
  * Receive a form json object and generate the form component.
  * 
@@ -34,8 +41,23 @@ const useStyles = makeStyles((theme) => ({
  */
 export default function FormBuilderComponent({form}) {
     const classes = useStyles();
-    const [open, setOpen] = React.useState(false);
-    const [submitResult, setSubmitResult] = React.useState({});
+    const [open, setOpen] = useState(false);
+    const [submitResult, setSubmitResult] = useState({});
+    const { register, handleSubmit, watch, setValue, reset, formState: { errors } } = useForm();
+    let history = useHistory();
+    let query = useQuery();
+    const path = history?.location?.pathname.slice(6);
+    const objectId = query.get('id');
+
+
+    const getDataToPut = useCallback(async (id) => {
+        const response = await ApiService.get(`${path}/${id}`);
+        if (response.status !== 200)
+            return;
+        for (let [key, value] of Object.entries(response.data))
+            setValue(key, value);
+
+    },[])
 
     const getSubmittedValues = (targetElements) => {
         let returnedValues = {};
@@ -48,7 +70,8 @@ export default function FormBuilderComponent({form}) {
     }
 
     const handleSubmitSuccess = (result) => {
-        if (result.status !== 200) return handleSubmitError(result);
+        // if (result.status !== 200) return handleSubmitError(result);
+        if (!result?.id) return handleSubmitError(result);
 
         setSubmitResult({
             severity: 'success',
@@ -56,6 +79,7 @@ export default function FormBuilderComponent({form}) {
             message: 'Dados salvos com sucesso.'
         });
         setOpen(true);
+        history.push(history.location.pathname.replace('form', 'list'));
     }
     
     const handleSubmitError = (error) => {
@@ -80,12 +104,14 @@ export default function FormBuilderComponent({form}) {
     const submitForm = (event) => {
         event.preventDefault();
         let values = getSubmittedValues(event.target.elements);
+
         let requestOptions = {
-            method: 'POST',
+            method: objectId?'PUT':'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(values)
         };
-        fetch(`${process.env.REACT_APP_FRONT_URL}/${form.action}`, requestOptions)
+
+        fetch(`${process.env.REACT_APP_FRONT_URL}${path}/${objectId?objectId+'/':''}`, requestOptions)
             .then(response => response.json())
             .then(
                 handleSubmitSuccess,
@@ -96,7 +122,7 @@ export default function FormBuilderComponent({form}) {
     const renderFields = () => {
         var fields = [];
         for (var formFields of form.fields) {
-            fields.push(<FormFieldComponent field={formFields} />);
+            fields.push(<FormFieldComponent key={formFields?.id} field={formFields} register={register} />);
         }
         return (fields);
     }
@@ -104,10 +130,17 @@ export default function FormBuilderComponent({form}) {
     const renderButtons = () => {
         var buttons = [];
         for (var formButtons of form.buttons) {
-            buttons.push(<FormButtonComponent button={formButtons} />);
+            buttons.push(<FormButtonComponent key={formButtons?.name} button={formButtons} />);
         }
         return (buttons);
     }
+
+    useEffect(()=>{
+        if (objectId)
+            getDataToPut(objectId);
+
+        return reset()
+    },[]);
 
     return (
         <div className={classes.root}>

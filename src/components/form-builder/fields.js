@@ -20,14 +20,14 @@ export const FORM_FIELD_TYPES = {
  * @param json field 
  * @returns Renderable field component.
  */
-export default function FormFieldComponent({field}) {
+export default function FormFieldComponent({field, register}) {
 
     const renderFields = () => {
 
-        if(field == undefined || field.length < 1) return (<Alert severity="info">Não há campos configurados para esse formulário.</Alert>);
+        if(field === undefined || field.length < 1) return (<Alert severity="info">Não há campos configurados para esse formulário.</Alert>);
 
         switch (field.type) {
-            case FORM_FIELD_TYPES.TEXT: return renderTextField();break;
+            case FORM_FIELD_TYPES.TEXT: return renderTextField();
             default: return (<Alert severity="error">Erro ao renderizar campo do formulário!</Alert>);
         }
     }
@@ -36,12 +36,13 @@ export default function FormFieldComponent({field}) {
         return (
             <FormControl>
                 <TextField
-                    error={field.error?true:false}
+                    {...register(field.name)}
+                    error={!!field.error}
                     required={field.required}
                     id={field.id}
                     name={field.name}
                     label={field.label}
-                    defaultValue={field.defaultValue}
+                    defaultValue={field?.defaultValue}
                     helperText={field.error?field.error:field.description}
                 />
             </FormControl>

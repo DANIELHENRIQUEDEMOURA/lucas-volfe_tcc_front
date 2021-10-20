@@ -56,6 +56,7 @@ export default function LoginPage({useAuth}) {
     let { from } = location.state || { from: { pathname: "/" } };
     let login = () => {
         auth.signin(() => {
+            localStorage.setItem('AuthorizationToken', 'xx');
             history.replace('/home');
         });
     };

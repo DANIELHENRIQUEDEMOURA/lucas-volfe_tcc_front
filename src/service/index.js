@@ -2,7 +2,7 @@ import axios from "axios";
 
 
 // const URL_BASE = process.env.REACT_APP_API_URL
-const URL_BASE = 'http://127.0.0.1:8000/api/'
+const URL_BASE = `${process.env.REACT_APP_BACK_URL}`
 const CancelToken = axios.CancelToken;
 const source = CancelToken.source();
 
@@ -12,7 +12,6 @@ const fetchApi = async (data, path, method='GET', params={}) => {
         'Content-Type': 'application/json'
     }
     let response;
-
     try {
         response = await axios({
             headers,
@@ -38,7 +37,7 @@ const fetchApi = async (data, path, method='GET', params={}) => {
 }
 
 const ApiService = {
-    get: (path, params) => fetchApi({}, path, 'GET', params),
+    get: (path, params={}) => fetchApi({}, path, 'GET', params),
     post: (data, path) => fetchApi(data, path, 'POST'),
     put: (data, path) => fetchApi(data, path, 'PUT'),
     delete: (id, path) => fetchApi({}, `${path}/${id}`, 'DELETE'),

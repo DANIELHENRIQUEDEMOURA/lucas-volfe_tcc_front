@@ -110,7 +110,7 @@ function PrivateRoute({ children, ...rest }) {
         <Route
             {...rest}
             render={({ location }) =>
-                auth.user ? (
+                localStorage.getItem('AuthorizationToken') ? (
                     children
                 ) : (
                     <Redirect

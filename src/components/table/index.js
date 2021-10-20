@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import { makeStyles } from '@material-ui/core/styles';
 import AppBar from '@material-ui/core/AppBar';
 import Toolbar from '@material-ui/core/Toolbar';
@@ -6,34 +6,51 @@ import IconButton from '@material-ui/core/IconButton';
 import MUIDataTable from "mui-datatables";
 import AddIcon from "@material-ui/icons/Add";
 
-import {Link, useLocation} from "react-router-dom";
+import {Link, useHistory, useLocation} from "react-router-dom";
+import CustomToolbarSelect from "./toolbar-select";
+import ApiService from "../../service";
+import {Snackbar} from "@material-ui/core";
+import {Alert} from "@material-ui/lab";
+import SnackBarComponent from "../shared/snack-bar";
 
 
-const TableComponent = ({title, data, columns}) => {
+const TableComponent = ({
+    title, data, columns, canDelete=true, enableEditAction=true,
+}) => {
     const classes = useStyles();
-    const [auth, setAuth] = useState(true);
-    const [anchorEl, setAnchorEl] = useState(null);
-    const open = Boolean(anchorEl);
-    const location = useLocation();
+    const [dataTable, setDataTable] = useState([]);
+    const [openSnackBar, setOpenSnackBar] = useState(false);
     const rowsSelected = useState([]);
+    const location = useLocation();
+    let history = useHistory();
+    let path = history?.location?.pathname.slice(6);
+
+    const deleteItemAction = async (listIds) => {
+        for (let index in listIds)
+            await ApiService.delete(listIds[index], path);
+        let response = await ApiService.get(path);
+        setDataTable(response?.data);
+        setOpenSnackBar(true);
+    }
 
     let optionsDefalut = {
         ...optionsLanguage,
         rowsSelected,
-        selectableRowsOnClick: true
+        selectableRowsOnClick: true,
+        customToolbarSelect: (selectedRows) =>
+            <CustomToolbarSelect
+                canDelete={canDelete}
+                selectedRows={selectedRows}
+                data={dataTable}
+                deleteItemAction={deleteItemAction}
+                enableEditAction={enableEditAction}
+                enableCustomAction={null}
+                customActionIcon={null}
+                customActionLabel={null}
+            />
     }
 
-    const handleChange = (event) => {
-        setAuth(event.target.checked);
-    };
-
-    const handleMenu = (event) => {
-        setAnchorEl(event.currentTarget);
-    };
-
-    const handleClose = () => {
-        setAnchorEl(null);
-    };
+    useEffect(() => setDataTable(data), [data])
 
     return (
         <div className={classes.root}>
@@ -46,10 +63,12 @@ const TableComponent = ({title, data, columns}) => {
             </AppBar>
             <MUIDataTable
                 title={title}
-                data={data}
+                data={dataTable}
                 columns={columns}
                 options={optionsDefalut}
             />
+
+            <SnackBarComponent open={openSnackBar}/>
         </div>
     );
 }
