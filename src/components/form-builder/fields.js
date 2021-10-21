@@ -1,9 +1,8 @@
 import React from 'react';
 import {
-    FormControl,
-    InputLabel,
+    Box,
+    FormControl, Grid,
     TextField,
-    FormHelperText
 } from '@material-ui/core';
 import Alert from '@material-ui/lab/Alert';
 
@@ -20,7 +19,7 @@ export const FORM_FIELD_TYPES = {
  * @param json field 
  * @returns Renderable field component.
  */
-export default function FormFieldComponent({field, register}) {
+export default function FormFieldComponent({field, register, errors}) {
 
     const renderFields = () => {
 
@@ -34,18 +33,17 @@ export default function FormFieldComponent({field, register}) {
 
     const renderTextField = () => {
         return (
-            <FormControl>
+            <Grid item xs={12} sm={4} lg={3}>
                 <TextField
-                    {...register(field.name)}
-                    error={!!field.error}
-                    required={field.required}
+                    {...register(field.name, field?.validators)}
+                    error={!!errors[field?.name]}
                     id={field.id}
                     name={field.name}
                     label={field.label}
                     defaultValue={field?.defaultValue}
-                    helperText={field.error?field.error:field.description}
+                    helperText={errors[field.name]?.message}
                 />
-            </FormControl>
+            </Grid>
         );
     }
 

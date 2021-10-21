@@ -1,7 +1,9 @@
 import React, {useCallback, useEffect, useState} from 'react';
 import {makeStyles} from '@material-ui/core/styles';
 import {
-    Collapse,
+    Box,
+    Card, CardContent,
+    Collapse, Grid,
     IconButton
 } from '@material-ui/core';
 import {Close as CloseIcon} from '@material-ui/icons';
@@ -15,17 +17,7 @@ import FormButtonComponent from './buttons';
 import {useForm} from "react-hook-form";
 import {useHistory, useLocation} from "react-router-dom";
 import ApiService from "../../service";
-
-const useStyles = makeStyles((theme) => ({
-    root: {
-        '& .MuiTextField-root': {
-            width: '25ch',
-        },
-        '& > *': {
-            margin: theme.spacing(1),
-        },
-    },
-}));
+import SnackBarComponent from "../shared/snack-bar";
 
 function useQuery() {
     return new URLSearchParams(useLocation().search);
@@ -40,15 +32,14 @@ function useQuery() {
  * @returns Renderable field component.
  */
 export default function FormBuilderComponent({form}) {
-    const classes = useStyles();
-    const [open, setOpen] = useState(false);
-    const [submitResult, setSubmitResult] = useState({});
+    const [openSnackBar, setOpenSnackBar] = useState(false);
+    const [severitySnackBar, setSeveritySnackBar] = useState('success');
+
     const { register, handleSubmit, watch, setValue, reset, formState: { errors } } = useForm();
     let history = useHistory();
     let query = useQuery();
-    const path = history?.location?.pathname.slice(6);
+    const path = history?.location?.pathname.slice(6).slice(0,-1);
     const objectId = query.get('id');
-
 
     const getDataToPut = useCallback(async (id) => {
         const response = await ApiService.get(`${path}/${id}`);
@@ -59,70 +50,30 @@ export default function FormBuilderComponent({form}) {
 
     },[])
 
-    const getSubmittedValues = (targetElements) => {
-        let returnedValues = {};
-
-        for (var element of targetElements) {
-            if (element.name) returnedValues[element.name] = element.value;
-        }
-
-        return returnedValues;
-    }
-
     const handleSubmitSuccess = (result) => {
-        // if (result.status !== 200) return handleSubmitError(result);
-        if (!result?.id) return handleSubmitError(result);
-
-        setSubmitResult({
-            severity: 'success',
-            title: 'Sucesso!',
-            message: 'Dados salvos com sucesso.'
-        });
-        setOpen(true);
+        if (result?.status !== 200 && result?.status !== 201) return handleSubmitError(result);
         history.push(history.location.pathname.replace('form', 'list'));
     }
     
     const handleSubmitError = (error) => {
-        if (error.fields) setFieldErrors(error.fields);
-
-        setSubmitResult({
-            severity: 'error',
-            title: 'Erro!',
-            message: error.message??'Erro ao salvar os dados.'
-        });
-        setOpen(true);
+        setSeveritySnackBar('danger');
+        setOpenSnackBar(true);
     }
 
-    const setFieldErrors = (fieldErrors) => {
-        
-        for (var error in fieldErrors) {
-            let fieldIndex = form.fields.findIndex(element => element.name = error);
-            form.fields[fieldIndex].error = fieldErrors[error];
-        }
-    }
+    const submitForm = async (data) => {
+        let response;
+        if (objectId)
+            response = await ApiService.put(data, `${path}/${objectId}`);
+        else
+            response = await ApiService.post(data, path);
 
-    const submitForm = (event) => {
-        event.preventDefault();
-        let values = getSubmittedValues(event.target.elements);
-
-        let requestOptions = {
-            method: objectId?'PUT':'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(values)
-        };
-
-        fetch(`${process.env.REACT_APP_FRONT_URL}${path}/${objectId?objectId+'/':''}`, requestOptions)
-            .then(response => response.json())
-            .then(
-                handleSubmitSuccess,
-                handleSubmitError
-            );
+        handleSubmitSuccess(response);
     }
 
     const renderFields = () => {
         var fields = [];
         for (var formFields of form.fields) {
-            fields.push(<FormFieldComponent key={formFields?.id} field={formFields} register={register} />);
+            fields.push(<FormFieldComponent key={formFields?.id} field={formFields} register={register} errors={errors} />);
         }
         return (fields);
     }
@@ -143,30 +94,24 @@ export default function FormBuilderComponent({form}) {
     },[]);
 
     return (
-        <div className={classes.root}>
-            <Collapse in={open}>
-                <Alert severity={submitResult.severity}
-                    action={
-                        <IconButton
-                            aria-label="close"
-                            color="inherit"
-                            size="small"
-                            onClick={() => {setOpen(false)}}>
-                            <CloseIcon fontSize="inherit" />
-                        </IconButton>
-                    }>
-                    <AlertTitle>{submitResult.title}</AlertTitle>
-                    {submitResult.message}
-                </Alert>
-            </Collapse>
-            <form onSubmit={submitForm}
-                className={classes.root}
-                autoComplete={form.autoComplete?'on':'off'}
-                id={form.id}
-                name={form.name}>
-                <div className={classes.root}>{renderFields()}</div>
-                <div className={classes.root}>{renderButtons()}</div>
-            </form>
-        </div>
+        <Box width={1} display={'flex'} justifyContent={'center'}>
+            <Box maxWidth={1000}>
+                <Card>
+                    <CardContent>
+                        <form onSubmit={handleSubmit(submitForm)}
+                              autoComplete={form.autoComplete?'on':'off'}
+                              id={form.id}
+                              name={form.name}>
+                            <Grid container spacing={2}>
+                                {renderFields()}
+                            </Grid>
+                            <Box mt={2}>{renderButtons()}</Box>
+                        </form>
+                    </CardContent>
+                    <SnackBarComponent open={openSnackBar} severity={severitySnackBar}/>
+                </Card>
+            </Box>
+        </Box>
+
     );
 }

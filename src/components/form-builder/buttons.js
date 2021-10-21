@@ -5,6 +5,7 @@ import {
 } from '@material-ui/core';
 import Alert from '@material-ui/lab/Alert';
 import { useHistory } from "react-router-dom";
+import {makeStyles} from "@material-ui/core/styles";
 
 export const FORM_BUTTON_TYPES = {
     SUBMIT: 'submit',

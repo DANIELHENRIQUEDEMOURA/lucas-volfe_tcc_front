@@ -3,6 +3,7 @@ import React from 'react';
 import FormBuilderComponent from '../../components/form-builder';
 import {FORM_FIELD_TYPES} from '../../components/form-builder/fields';
 import {DEFAULT_BUTTON_SET} from '../../components/form-builder/buttons';
+import validators from "./validators";
 
 export default function FormExample() {
     const formMock = {
@@ -16,6 +17,9 @@ export default function FormExample() {
                 label: 'Field One',
                 description: 'This is the first field.',
                 required: true,
+                validators: {
+                    required: validators.required(),
+                },
                 type: FORM_FIELD_TYPES.TEXT
             },
             {

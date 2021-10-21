@@ -23,7 +23,7 @@ const TableComponent = ({
     const rowsSelected = useState([]);
     const location = useLocation();
     let history = useHistory();
-    let path = history?.location?.pathname.slice(6);
+    let path = history?.location?.pathname.slice(6).slice(0, -1);
 
     const deleteItemAction = async (listIds) => {
         for (let index in listIds)
