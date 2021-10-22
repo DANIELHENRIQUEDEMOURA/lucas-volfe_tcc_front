@@ -38,7 +38,7 @@ export default function FormBuilderComponent({form}) {
     const { register, handleSubmit, watch, setValue, reset, formState: { errors } } = useForm();
     let history = useHistory();
     let query = useQuery();
-    const path = history?.location?.pathname.slice(6).slice(0,-1);
+    const path = history?.location?.pathname.slice(6);
     const objectId = query.get('id');
 
     const getDataToPut = useCallback(async (id) => {
@@ -73,7 +73,14 @@ export default function FormBuilderComponent({form}) {
     const renderFields = () => {
         var fields = [];
         for (var formFields of form.fields) {
-            fields.push(<FormFieldComponent key={formFields?.id} field={formFields} register={register} errors={errors} />);
+            fields.push(<FormFieldComponent
+                key={formFields?.id}
+                setValue={setValue}
+                watch={watch}
+                field={formFields}
+                register={register}
+                errors={errors}
+            />);
         }
         return (fields);
     }
@@ -105,7 +112,7 @@ export default function FormBuilderComponent({form}) {
                             <Grid container spacing={2}>
                                 {renderFields()}
                             </Grid>
-                            <Box mt={2}>{renderButtons()}</Box>
+                            <Box mt={2} display={'flex'} justifyContent={'flex-end'}>{renderButtons()}</Box>
                         </form>
                     </CardContent>
                     <SnackBarComponent open={openSnackBar} severity={severitySnackBar}/>

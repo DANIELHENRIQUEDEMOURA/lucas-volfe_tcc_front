@@ -28,69 +28,6 @@ export default function FarmFormPage() {
                 description: 'Cidade da propriedade',
                 type: FORM_FIELD_TYPES.TEXT
             },
-            {
-                id: 'city',
-                name: 'city',
-                label: 'Cidade',
-                description: 'Cidade da propriedade',
-                type: FORM_FIELD_TYPES.TEXT
-            },
-            {
-                id: 'city',
-                name: 'city',
-                label: 'Cidade',
-                description: 'Cidade da propriedade',
-                type: FORM_FIELD_TYPES.TEXT
-            },
-            {
-                id: 'city',
-                name: 'city',
-                label: 'Cidade',
-                description: 'Cidade da propriedade',
-                type: FORM_FIELD_TYPES.TEXT
-            },
-            {
-                id: 'city',
-                name: 'city',
-                label: 'Cidade',
-                description: 'Cidade da propriedade',
-                type: FORM_FIELD_TYPES.TEXT
-            },
-            {
-                id: 'city',
-                name: 'city',
-                label: 'Cidade',
-                description: 'Cidade da propriedade',
-                type: FORM_FIELD_TYPES.TEXT
-            },
-            {
-                id: 'city',
-                name: 'city',
-                label: 'Cidade',
-                description: 'Cidade da propriedade',
-                type: FORM_FIELD_TYPES.TEXT
-            },
-            {
-                id: 'city',
-                name: 'city',
-                label: 'Cidade',
-                description: 'Cidade da propriedade',
-                type: FORM_FIELD_TYPES.TEXT
-            },
-            {
-                id: 'city',
-                name: 'city',
-                label: 'Cidade',
-                description: 'Cidade da propriedade',
-                type: FORM_FIELD_TYPES.TEXT
-            },
-            {
-                id: 'city',
-                name: 'city',
-                label: 'Cidade',
-                description: 'Cidade da propriedade',
-                type: FORM_FIELD_TYPES.TEXT
-            },
         ],
         buttons: DEFAULT_BUTTON_SET //ARRAY WITH THE BUTTONS TO ADD (SEE FormButtonComponent TO FIND DOC)
     }
