@@ -25,7 +25,7 @@ export default function ChemicalAnalysisListPage (){
     ];
 
     const getData = useCallback(async () => {
-        let response = await ApiService.get('chemical-analysis')
+        let response = await ApiService.get('chemical-analysis/')
         if (response?.status === 200)
             setData(response?.data)
     }, [])
@@ -38,5 +38,6 @@ export default function ChemicalAnalysisListPage (){
     return <TableComponent
         columns={columns}
         data={data}
+        title={'Análises clínicas'}
     />
 }

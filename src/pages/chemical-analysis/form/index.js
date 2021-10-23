@@ -11,6 +11,19 @@ export default function ChemicalAnalysisFormPage() {
         action: 'save-home',
         fields: [
             {
+                name: 'farm',
+                label: 'Farm',
+                type: FORM_FIELD_TYPES.AUTOCOMPLETE,
+                path: 'farm/search-farm-by-name',
+                optionKey: 'name'
+            },
+            {
+                name: 'grid',
+                label: 'Grid',
+                type: FORM_FIELD_TYPES.AUTOCOMPLETE,
+                path: 'grid/search-grid-by-name'
+            },
+            {
                 name: 'analysis_date',
                 label: 'Data análise',
                 type: FORM_FIELD_TYPES.DATE

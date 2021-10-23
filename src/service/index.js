@@ -19,7 +19,7 @@ const fetchApi = async (data, path, method='GET', params={}) => {
             method,
             params,
             cancelToken: source.token,
-            url: `${URL_BASE + path}/`
+            url: `${URL_BASE + path}`
         });
         return response;
 

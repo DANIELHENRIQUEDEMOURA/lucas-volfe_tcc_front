@@ -2,7 +2,7 @@ import React, {useCallback, useEffect, useState} from 'react';
 import {makeStyles} from '@material-ui/core/styles';
 import {
     Box,
-    Card, CardContent,
+    Card, CardContent, CardHeader,
     Collapse, Grid,
     IconButton
 } from '@material-ui/core';
@@ -42,7 +42,7 @@ export default function FormBuilderComponent({form}) {
     const objectId = query.get('id');
 
     const getDataToPut = useCallback(async (id) => {
-        const response = await ApiService.get(`${path}/${id}`);
+        const response = await ApiService.get(`${path}/${id}/`);
         if (response.status !== 200)
             return;
         for (let [key, value] of Object.entries(response.data))
@@ -63,9 +63,9 @@ export default function FormBuilderComponent({form}) {
     const submitForm = async (data) => {
         let response;
         if (objectId)
-            response = await ApiService.put(data, `${path}/${objectId}`);
+            response = await ApiService.put(data, `${path}/${objectId}/`);
         else
-            response = await ApiService.post(data, path);
+            response = await ApiService.post(data, `${path}/`);
 
         handleSubmitSuccess(response);
     }
@@ -104,6 +104,7 @@ export default function FormBuilderComponent({form}) {
         <Box width={1} display={'flex'} justifyContent={'center'}>
             <Box maxWidth={1000}>
                 <Card>
+                    titulo
                     <CardContent>
                         <form onSubmit={handleSubmit(submitForm)}
                               autoComplete={form.autoComplete?'on':'off'}

@@ -1,7 +1,6 @@
 import React from 'react';
 import {
-    Box,
-    FormControl, Grid,
+     Grid,
     TextField,
 } from '@material-ui/core';
 import Alert from '@material-ui/lab/Alert';
@@ -9,9 +8,11 @@ import {KeyboardDatePicker, MuiPickersUtilsProvider} from "@material-ui/pickers"
 import DateFnsUtils from "@date-io/date-fns";
 import {ptBR} from "date-fns/locale";
 import {makeStyles} from "@material-ui/core/styles";
+import AutoCompleteField from "./autocomplete";
 
 export const FORM_FIELD_TYPES = {
     TEXT: 'text',
+    AUTOCOMPLETE: 'autocomplete',
     PASSWORD: 'password',
     DATE: 'date',
     NUMBER: 'number',
@@ -46,6 +47,8 @@ export default function FormFieldComponent({field, register, errors, setValue, w
                 return renderTextField();
             case FORM_FIELD_TYPES.DATE:
                 return renderDateField();
+            case FORM_FIELD_TYPES.AUTOCOMPLETE:
+                return autoCompleteField();
             default: return (<Alert severity="error">Erro ao renderizar campo do formulário!</Alert>);
         }
     }
@@ -72,7 +75,7 @@ export default function FormFieldComponent({field, register, errors, setValue, w
     const renderDateField = () => {
         return (
             <Grid item xs={12} sm={4} lg={3}>
-                <MuiPickersUtilsProvider  utils={DateFnsUtils} locale={ptBR}>
+                <MuiPickersUtilsProvider utils={DateFnsUtils} locale={ptBR}>
                     <KeyboardDatePicker
                         disabled={field.readOnly}
                         variant={'inline'}
@@ -84,6 +87,18 @@ export default function FormFieldComponent({field, register, errors, setValue, w
                         className={classes.w100}
                     />
                 </MuiPickersUtilsProvider>
+            </Grid>
+        );
+    }
+
+    const autoCompleteField = () => {
+        return (
+            <Grid item xs={12} sm={4} lg={3}>
+                <AutoCompleteField
+                    setValue={setValue}
+                    watch={watch}
+                    register={register}
+                    {...field}/>
             </Grid>
         );
     }
