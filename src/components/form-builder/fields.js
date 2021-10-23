@@ -58,15 +58,16 @@ export default function FormFieldComponent({field, register, errors, setValue, w
             <Grid item xs={12} sm={4} lg={3}>
                 <TextField
                     {...register(field.name, field?.validators)}
-                    error={!!errors[field?.name]}
                     id={field.id}
                     name={field.name}
                     label={field.label}
                     type={field.type}
                     defaultValue={field?.defaultValue}
+                    error={!!errors[field?.name]}
                     helperText={errors[field.name]?.message}
                     variant="outlined"
                     className={classes.w100}
+                    fullWidth
                 />
             </Grid>
         );

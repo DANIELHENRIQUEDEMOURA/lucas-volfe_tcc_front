@@ -49,14 +49,14 @@ export default function AppNavigation() {
     );
 }
 
-const fakeAuth = {
+const auth = {
     isAuthenticated: false,
     signin(cb) {
-        fakeAuth.isAuthenticated = true;
+        auth.isAuthenticated = true;
         setTimeout(cb, 100); // fake async
     },
     signout(cb) {
-        fakeAuth.isAuthenticated = false;
+        auth.isAuthenticated = false;
         setTimeout(cb, 100);
     }
 };
@@ -84,14 +84,14 @@ function useProvideAuth() {
     const [user, setUser] = useState(null);
 
     const signin = cb => {
-        return fakeAuth.signin(() => {
+        return auth.signin(() => {
             setUser("user");
             cb();
         });
     };
 
     const signout = cb => {
-        return fakeAuth.signout(() => {
+        return auth.signout(() => {
             setUser(null);
             cb();
         });
