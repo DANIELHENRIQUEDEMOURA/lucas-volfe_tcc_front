@@ -50,14 +50,14 @@ export default function AppNavigation() {
 }
 
 const auth = {
-    isAuthenticated: false,
+    isAuthenticated: !!localStorage.getItem('AuthorizationToken'),
     signin(cb) {
         auth.isAuthenticated = true;
-        setTimeout(cb, 100); // fake async
+        cb();
     },
     signout(cb) {
         auth.isAuthenticated = false;
-        setTimeout(cb, 100);
+        cb();
     }
 };
 
@@ -84,8 +84,8 @@ function useProvideAuth() {
     const [user, setUser] = useState(null);
 
     const signin = cb => {
-        return auth.signin(() => {
-            setUser("user");
+        return auth.signin((username='user') => {
+            setUser(username);
             cb();
         });
     };
@@ -105,7 +105,6 @@ function useProvideAuth() {
 }
 
 function PrivateRoute({ children, ...rest }) {
-    let auth = useAuth();
     return (
         <Route
             {...rest}

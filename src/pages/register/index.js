@@ -36,12 +36,11 @@ export default function RegisterPage({useAuth}) {
     const classes = useStyles();
     const { register, handleSubmit, watch, formState: { errors } } = useForm();
     let history = useHistory();
-    let location = useLocation();
     let auth = useAuth();
 
     const login = (token) => {
-        auth.signin((token) => {
-            localStorage.setItem('AuthorizationToken', 'xx');
+        auth.signin(() => {
+            localStorage.setItem('AuthorizationToken', token);
             history.replace('/home');
         });
     };
@@ -54,8 +53,7 @@ export default function RegisterPage({useAuth}) {
         response = await ApiService.post(data, 'login/');
         if (response?.status !== 200) return;
 
-
-
+        login(response.data.token);
     }
 
     return (

@@ -8,9 +8,12 @@ const source = CancelToken.source();
 
 const fetchApi = async (data, path, method='GET', params={}) => {
     let headers = {
-        'Authorization': 'Bearer ', //+ localStorage.getItem('AuthorizationToken'),
         'Content-Type': 'application/json'
     }
+
+    if (!path.includes('login'))
+        headers.Authorization = `Token ${localStorage.getItem('AuthorizationToken')}`;
+
     let response;
     try {
         response = await axios({

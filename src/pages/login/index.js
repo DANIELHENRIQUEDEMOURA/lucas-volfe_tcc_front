@@ -12,6 +12,8 @@ import Typography from '@material-ui/core/Typography';
 import { makeStyles } from '@material-ui/core/styles';
 import Container from '@material-ui/core/Container';
 import {Link, useHistory, useLocation} from "react-router-dom";
+import ApiService from "../../service";
+import {useForm} from "react-hook-form";
 
 
 const useStyles = makeStyles((theme) => ({
@@ -35,18 +37,20 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 export default function LoginPage({useAuth}) {
+    const { register, handleSubmit, watch, formState: { errors } } = useForm();
     const classes = useStyles();
     let history = useHistory();
-    let location = useLocation();
     let auth = useAuth();
 
-    let { from } = location.state || { from: { pathname: "/" } };
-    const login = () => {
+    const onSubmit = async (data) => {
+        let response = await ApiService.post(data, 'login/');
+        if (response?.status !== 200) return;
+        localStorage.setItem('AuthorizationToken', response.data.token);
+
         auth.signin(() => {
-            localStorage.setItem('AuthorizationToken', 'xx');
             history.replace('/home');
         });
-    };
+    }
 
     return (
         <Container component="main" maxWidth="xs">
@@ -58,32 +62,39 @@ export default function LoginPage({useAuth}) {
                 <Typography component="h1" variant="h5">
                     Login
                 </Typography>
-                <form className={classes.form} noValidate>
-                    <TextField
-                        variant="outlined"
-                        margin="normal"
-                        required
-                        fullWidth
-                        id="email"
-                        label="Email"
-                        name="email"
-                        autoComplete="email"
-                        autoFocus
-                    />
-                    <TextField
-                        variant="outlined"
-                        margin="normal"
-                        required
-                        fullWidth
-                        name="password"
-                        label="Senha"
-                        type="password"
-                        id="password"
-                        autoComplete="current-password"
-                    />
+                <form className={classes.form} onSubmit={handleSubmit(onSubmit)}>
+                    <Grid container spacing={2}>
+                        <Grid item xs={12}>
+                            <TextField
+                                {...register('username', {required: true, minLength: 3})}
+                                name="username"
+                                variant="outlined"
+                                fullWidth
+                                id="username"
+                                label="Usuário"
+                                error={!!errors['username']}
+                                helperText={errors['username']?.message}
+                                autoFocus
+                            />
+                        </Grid>
+                        <Grid item xs={12}>
+                            <TextField
+                                {...register('password', {required: true, minLength: 3})}
+                                variant="outlined"
+                                fullWidth
+                                name="password"
+                                label="Senha"
+                                type="password"
+                                id="password"
+                                autoComplete="current-password"
+                                error={!!errors['password']}
+                                helperText={errors['password']?.message}
+                            />
+                        </Grid>
+                    </Grid>
                     <Button
-                        onClick={login}
                         fullWidth
+                        type={'submit'}
                         variant="contained"
                         color="primary"
                         className={classes.submit}
