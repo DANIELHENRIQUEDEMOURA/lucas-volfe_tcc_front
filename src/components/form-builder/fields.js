@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-     Grid,
+    Grid, InputLabel, MenuItem, Select,
     TextField,
 } from '@material-ui/core';
 import Alert from '@material-ui/lab/Alert';
@@ -9,8 +9,10 @@ import DateFnsUtils from "@date-io/date-fns";
 import {ptBR} from "date-fns/locale";
 import {makeStyles} from "@material-ui/core/styles";
 import AutoCompleteField from "./autocomplete";
+import {Autocomplete} from "@material-ui/lab";
 
 export const FORM_FIELD_TYPES = {
+    SELECT: 'select',
     TEXT: 'text',
     AUTOCOMPLETE: 'autocomplete',
     PASSWORD: 'password',
@@ -49,6 +51,8 @@ export default function FormFieldComponent({field, register, errors, setValue, w
                 return renderDateField();
             case FORM_FIELD_TYPES.AUTOCOMPLETE:
                 return autoCompleteField();
+            case FORM_FIELD_TYPES.SELECT:
+                return selectField();
             default: return (<Alert severity="error">Erro ao renderizar campo do formulário!</Alert>);
         }
     }
@@ -66,7 +70,6 @@ export default function FormFieldComponent({field, register, errors, setValue, w
                     error={!!errors[field?.name]}
                     helperText={errors[field.name]?.message}
                     variant="outlined"
-                    className={classes.w100}
                     fullWidth
                 />
             </Grid>
@@ -102,6 +105,22 @@ export default function FormFieldComponent({field, register, errors, setValue, w
                     {...field}/>
             </Grid>
         );
+    }
+
+    const selectField = () => {
+      return (
+          <Grid item xs={12} sm={4} lg={3}>
+              <Autocomplete
+                  value={watch(field.name)}
+                  onChange={(e, value) => setValue(field.name, value?.value)}
+                  id={field.name}
+                  options={field.options}
+                  getOptionLabel={(option) => option.title}
+                  fullWidth
+                  renderInput={(params) => <TextField {...params} label={field.label} variant="outlined" />}
+              />
+          </Grid>
+      )
     }
 
     return (renderFields());

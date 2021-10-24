@@ -9,10 +9,24 @@ import AddIcon from "@material-ui/icons/Add";
 import {Link, useHistory, useLocation} from "react-router-dom";
 import CustomToolbarSelect from "./toolbar-select";
 import ApiService from "../../service";
-import {Snackbar} from "@material-ui/core";
+import {Snackbar, Switch} from "@material-ui/core";
 import {Alert} from "@material-ui/lab";
 import SnackBarComponent from "../shared/snack-bar";
+import {format} from "date-fns";
 
+const ToDecimal = (value) => Number(value).toLocaleString('pt-BR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+});
+
+export const FormatDate = (value) => value ? format(value, 'DD/MM/YYYY'):null;
+// export const FormatDate = (value) => value ? moment(value).format('DD/MM/YYYY'):null;
+
+export const BooleanColumn = (value) => (<Switch checked={value} color={'primary'}/>);
+export const CurrencyColumn = (value) => (<span>R$ {ToDecimal(value)}</span>);
+export const NumberColumn = (value) => ToDecimal(value);
+export const DateColumn = (value) => FormatDate(value);
+export const OptionsColumn = (value, options) => (options.filter(op=>op.value === value)[0]?.title);
 
 const TableComponent = ({
     title, data, columns, canDelete=true, enableEditAction=true,

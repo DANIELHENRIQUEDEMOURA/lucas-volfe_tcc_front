@@ -9,18 +9,14 @@ export default function FarmListPage (){
         {
             name: "name",
             label: "Nome",
-            options: {
-                filter: true,
-                sort: true,
-            }
+        },
+        {
+            name: "owner",
+            label: "Proprietário",
         },
         {
             name: "city",
             label: "Cidade",
-            options: {
-                filter: true,
-                sort: false,
-            }
         }
     ];
 
@@ -38,5 +34,6 @@ export default function FarmListPage (){
     return <TableComponent
         columns={columns}
         data={data}
+        title={'Propriedades'}
     />
 }

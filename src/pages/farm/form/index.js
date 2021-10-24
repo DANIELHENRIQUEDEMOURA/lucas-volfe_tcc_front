@@ -15,7 +15,16 @@ export default function FarmFormPage() {
                 name: 'name',
                 label: 'Nome',
                 description: 'Nome da propriedade',
-                required: true,
+                validators: {
+                    required: validators.required(),
+                },
+                type: FORM_FIELD_TYPES.TEXT
+            },
+            {
+                id: 'owner',
+                name: 'owner',
+                label: 'Proprietário',
+                description: 'Nome do proprietário',
                 validators: {
                     required: validators.required(),
                 },
@@ -32,5 +41,5 @@ export default function FarmFormPage() {
         buttons: DEFAULT_BUTTON_SET //ARRAY WITH THE BUTTONS TO ADD (SEE FormButtonComponent TO FIND DOC)
     }
 
-    return <FormBuilderComponent form={formMock}/>
+    return <FormBuilderComponent form={formMock} title={'Cadastro de propriedade'}/>
 }

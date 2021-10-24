@@ -4,7 +4,7 @@ import {
     Box,
     Card, CardContent, CardHeader,
     Collapse, Grid,
-    IconButton
+    IconButton, Typography
 } from '@material-ui/core';
 import {Close as CloseIcon} from '@material-ui/icons';
 import {
@@ -31,7 +31,7 @@ function useQuery() {
  * @param json field 
  * @returns Renderable field component.
  */
-export default function FormBuilderComponent({form}) {
+export default function FormBuilderComponent({form, title}) {
     const [openSnackBar, setOpenSnackBar] = useState(false);
     const [severitySnackBar, setSeveritySnackBar] = useState('success');
 
@@ -104,8 +104,12 @@ export default function FormBuilderComponent({form}) {
         <Box width={1} display={'flex'} justifyContent={'center'}>
             <Box maxWidth={1000}>
                 <Card>
-                    titulo
                     <CardContent>
+                        <Box mb={2}>
+                            <Typography component="h1" variant="h5">
+                                {title}
+                            </Typography>
+                        </Box>
                         <form onSubmit={handleSubmit(submitForm)}
                               autoComplete={form.autoComplete?'on':'off'}
                               id={form.id}

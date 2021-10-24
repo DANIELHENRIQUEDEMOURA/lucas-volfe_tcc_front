@@ -5,17 +5,21 @@ import FarmListPage from "./pages/farm/list";
 import HomePage from "./pages/home";
 import ChemicalAnalysisFormPage from "./pages/chemical-analysis/form";
 import ChemicalAnalysisListPage from "./pages/chemical-analysis/list";
+import PlotFormPage from "./pages/plot/form";
+import PlotListPage from "./pages/plot/list";
+import GridOnIcon from '@material-ui/icons/GridOn';
+import ImageAspectRatioIcon from '@material-ui/icons/ImageAspectRatio';
+import DashboardIcon from '@material-ui/icons/Dashboard';
 
 export const router = [
     {
         path: '/home',
         text: 'Home Page',
-        icon: <HomeIcon />,
+        icon: <DashboardIcon />,
         component: <HomePage />
     },
     {
         path: '/form/farm',
-        text: 'Farm form',
         component: <FarmFormPage />
     },
     {
@@ -25,13 +29,22 @@ export const router = [
         component: <FarmListPage />
     },
     {
+        path: '/form/plot',
+        component: <PlotFormPage />
+    },
+    {
+        path: '/list/plot',
+        text: 'Talhões',
+        icon: <ImageAspectRatioIcon />,
+        component: <PlotListPage />
+    },
+    {
         path: '/form/chemical-analysis',
-        text: 'Farm form',
         component: <ChemicalAnalysisFormPage />
     },
     {
         path: '/list/chemical-analysis',
-        text: 'Propriedades',
+        text: 'Aálise Química',
         icon: <AssessmentIcon />,
         component: <ChemicalAnalysisListPage />
     }

@@ -23,6 +23,7 @@ function sleep(delay = 0) {
 
 export default function AutoCompleteField(
 {
+    optionKey,
     watch,
     label,
     name,
@@ -72,7 +73,7 @@ export default function AutoCompleteField(
             onOpen={updateAutoComplete}
             onClose={()=>onClose()}
             getOptionSelected={(option, value) => option.name === value.name}
-            getOptionLabel={(option) => option.name}
+            getOptionLabel={(option) => option[optionKey]}
             options={options}
             loading={loading}
             renderInput={(params) => (

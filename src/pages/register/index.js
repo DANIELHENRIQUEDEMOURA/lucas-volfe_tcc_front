@@ -38,22 +38,18 @@ export default function RegisterPage({useAuth}) {
     let history = useHistory();
     let auth = useAuth();
 
-    const login = (token) => {
-        auth.signin(() => {
-            localStorage.setItem('AuthorizationToken', token);
-            history.replace('/home');
-        });
-    };
-
     const onSubmit = async (data) => {
-        console.log(data)
         let response = await ApiService.post(data, 'register/');
-        if (response?.status !== 201) return;
+        if (response?.status !== 200) return;
 
         response = await ApiService.post(data, 'login/');
         if (response?.status !== 200) return;
 
-        login(response.data.token);
+        localStorage.setItem('AuthorizationToken', response.data.token);
+
+        auth.signin(() => {
+            history.replace('/home');
+        });
     }
 
     return (

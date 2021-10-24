@@ -11,7 +11,7 @@ const fetchApi = async (data, path, method='GET', params={}) => {
         'Content-Type': 'application/json'
     }
 
-    if (!path.includes('login'))
+    if (!path.includes('login') && !path.includes('register'))
         headers.Authorization = `Token ${localStorage.getItem('AuthorizationToken')}`;
 
     let response;
