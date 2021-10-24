@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-    Grid, InputLabel, MenuItem, Select,
+    Grid,
     TextField,
 } from '@material-ui/core';
 import Alert from '@material-ui/lab/Alert';
@@ -10,6 +10,7 @@ import {ptBR} from "date-fns/locale";
 import {makeStyles} from "@material-ui/core/styles";
 import AutoCompleteField from "./autocomplete";
 import {Autocomplete} from "@material-ui/lab";
+import SelectField from "./select";
 
 export const FORM_FIELD_TYPES = {
     SELECT: 'select',
@@ -35,7 +36,7 @@ const useStyles = makeStyles((theme) => ({
  * @param json field 
  * @returns Renderable field component.
  */
-export default function FormFieldComponent({field, register, errors, setValue, watch}) {
+export default function FormFieldComponent({field, register, errors, setValue, watch, control}) {
     const classes = useStyles();
 
     const renderFields = () => {
@@ -98,6 +99,13 @@ export default function FormFieldComponent({field, register, errors, setValue, w
     const autoCompleteField = () => {
         return (
             <Grid item xs={12} sm={4} lg={3}>
+                {/*<AutocompleteAsynchronous*/}
+                {/*    {...field}*/}
+                {/*    watch={watch}*/}
+                {/*    register={register}*/}
+                {/*    control={control}*/}
+                {/*    setMainValue={setValue}*/}
+                {/*/>*/}
                 <AutoCompleteField
                     setValue={setValue}
                     watch={watch}
@@ -108,19 +116,21 @@ export default function FormFieldComponent({field, register, errors, setValue, w
     }
 
     const selectField = () => {
-      return (
-          <Grid item xs={12} sm={4} lg={3}>
-              <Autocomplete
-                  value={watch(field.name)}
-                  onChange={(e, value) => setValue(field.name, value?.value)}
-                  id={field.name}
-                  options={field.options}
-                  getOptionLabel={(option) => option.title}
-                  fullWidth
-                  renderInput={(params) => <TextField {...params} label={field.label} variant="outlined" />}
-              />
-          </Grid>
-      )
+        return (
+            <Grid item xs={12} sm={4} lg={3}>
+                {/*{field?.options && <SelectField watch={watch} {...field} setValue={setValue}/>}*/}
+                <Autocomplete
+                    // value={watch(field.name)}
+                    // value={field?.options.filter(option => option.value === watch(field.name))[0]}
+                    onChange={(e, value) => setValue(field.name, value?.value)}
+                    id={field.name}
+                    options={field.options}
+                    getOptionLabel={(option) => option.title}
+                    fullWidth
+                    renderInput={(params) => <TextField {...params} label={field.label} variant="outlined" />}
+                />
+            </Grid>
+        )
     }
 
     return (renderFields());

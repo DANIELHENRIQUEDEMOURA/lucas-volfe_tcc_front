@@ -91,5 +91,5 @@ export default function PlotFormPage() {
         buttons: DEFAULT_BUTTON_SET //ARRAY WITH THE BUTTONS TO ADD (SEE FormButtonComponent TO FIND DOC)
     }
 
-    return <FormBuilderComponent form={formMock} title={'Cadastro de propriedade'}/>
+    return <FormBuilderComponent form={formMock} title={'Cadastro de Talhões'}/>
 }

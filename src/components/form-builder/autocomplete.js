@@ -1,6 +1,6 @@
 // *https://www.registers.service.gov.uk/registers/country/use-the-api*
 import fetch from 'cross-fetch';
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import TextField from '@material-ui/core/TextField';
 import Autocomplete from '@material-ui/lab/Autocomplete';
 import CircularProgress from '@material-ui/core/CircularProgress';
@@ -15,14 +15,9 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 
-function sleep(delay = 0) {
-    return new Promise((resolve) => {
-        setTimeout(resolve, delay);
-    });
-}
-
 export default function AutoCompleteField(
 {
+    defaultValue,
     optionKey,
     watch,
     label,
@@ -36,13 +31,15 @@ export default function AutoCompleteField(
 ) {
     const [open, setOpen] = useState(false);
     const [options, setOptions] = useState([]);
-    const [value, setValueAutoComplete] = useState();
-    const [inputValue, setInputValue] = useState('');
+    const [value, setValueAutoComplete] = useState(watch(name));
+    const [inputValue, setInputValue] = useState();
     const [loading, setLoading] = useState(false);
     const classes = useStyles();
 
     const updateAutoComplete = async () => {
-        if (inputValue.length < 2) return;
+
+        if (!inputValue || inputValue?.length < 2) return;
+
         setOpen(true);
         setLoading(true);
         const result = await ApiService.get(`${path}`, {searchTerm: inputValue});
@@ -54,18 +51,18 @@ export default function AutoCompleteField(
     const onClose = () => {
         setOpen(false);
         // setValue(name, value);
-        console.log(options)
     }
 
     return (
         <Autocomplete
             value={value}
+            defaultValue={defaultValue}
             inputValue={inputValue}
             onInputChange={(event, newInputValue) => {
                 setInputValue(newInputValue);
             }}
             onChange={(event, newValue) => {
-                setValue(name, newValue?.id);
+                setValue(name, newValue);
                 setValueAutoComplete(newValue);
             }}
             className={classes.w100}

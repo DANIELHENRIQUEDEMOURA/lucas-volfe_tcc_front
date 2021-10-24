@@ -6,10 +6,10 @@ import validators from "../../../components/form-builder/validators";
 
 export default function FarmFormPage() {
     const formMock = {
-        id: 'form-test', //ID OF THE HTML ELEMENT
-        name: 'form-test', //NAME OF THE HTML ELEMENT
-        action: 'save-home', //SUBMIT ACTION TO THE FORM
-        fields: [ //ARRAY WITH THE FIELDS TO ADD (SEE FormFieldComponent TO FIND DOC)
+        id: 'form-test',
+        name: 'form-test',
+        action: 'save-home',
+        fields: [
             {
                 id: 'name',
                 name: 'name',

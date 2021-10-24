@@ -10,6 +10,9 @@ import PlotListPage from "./pages/plot/list";
 import GridOnIcon from '@material-ui/icons/GridOn';
 import ImageAspectRatioIcon from '@material-ui/icons/ImageAspectRatio';
 import DashboardIcon from '@material-ui/icons/Dashboard';
+import AgriculturalYearFormPage from "./pages/agricultural-year/form";
+import DateRangeIcon from '@material-ui/icons/DateRange';
+import AgriculturalYearListPage from "./pages/agricultural-year/list";
 
 export const router = [
     {
@@ -18,26 +21,40 @@ export const router = [
         icon: <DashboardIcon />,
         component: <HomePage />
     },
+
     {
         path: '/form/farm',
         component: <FarmFormPage />
     },
     {
         path: '/list/farm',
-        text: 'Propriedades',
+        text: 'Propriedade',
         icon: <HomeIcon />,
         component: <FarmListPage />
     },
+
     {
         path: '/form/plot',
         component: <PlotFormPage />
     },
     {
         path: '/list/plot',
-        text: 'Talhões',
+        text: 'Talhão',
         icon: <ImageAspectRatioIcon />,
         component: <PlotListPage />
     },
+
+    {
+        path: '/form/agricultural-year',
+        component: <AgriculturalYearFormPage />
+    },
+    {
+        path: '/list/agricultural-year',
+        text: 'Ano Agrícola',
+        icon: <DateRangeIcon />,
+        component: <AgriculturalYearListPage />
+    },
+
     {
         path: '/form/chemical-analysis',
         component: <ChemicalAnalysisFormPage />

@@ -4,7 +4,7 @@ import {
     Box,
     Card, CardContent, CardHeader,
     Collapse, Grid,
-    IconButton, Typography
+    IconButton, LinearProgress, Typography
 } from '@material-ui/core';
 import {Close as CloseIcon} from '@material-ui/icons';
 import {
@@ -12,7 +12,7 @@ import {
     AlertTitle
 } from '@material-ui/lab';
 
-import FormFieldComponent from './fields';
+import FormFieldComponent, {FORM_FIELD_TYPES} from './fields';
 import FormButtonComponent from './buttons';
 import {useForm} from "react-hook-form";
 import {useHistory, useLocation} from "react-router-dom";
@@ -32,10 +32,12 @@ function useQuery() {
  * @returns Renderable field component.
  */
 export default function FormBuilderComponent({form, title}) {
+    const [render, setRender] = useState(false);
     const [openSnackBar, setOpenSnackBar] = useState(false);
+    const { control, register, handleSubmit, watch, setValue, reset, formState: { errors } } = useForm();
     const [severitySnackBar, setSeveritySnackBar] = useState('success');
 
-    const { register, handleSubmit, watch, setValue, reset, formState: { errors } } = useForm();
+
     let history = useHistory();
     let query = useQuery();
     const path = history?.location?.pathname.slice(6);
@@ -43,10 +45,16 @@ export default function FormBuilderComponent({form, title}) {
 
     const getDataToPut = useCallback(async (id) => {
         const response = await ApiService.get(`${path}/${id}/`);
-        if (response.status !== 200)
+        if (response.status !== 200){
+            setRender(true);
             return;
-        for (let [key, value] of Object.entries(response.data))
+        }
+
+        console.log('getDataToPut')
+        for (let [key, value] of Object.entries(response.data)){
             setValue(key, value);
+        }
+        setRender(true);
 
     },[])
 
@@ -72,14 +80,18 @@ export default function FormBuilderComponent({form, title}) {
 
     const renderFields = () => {
         var fields = [];
-        for (var formFields of form.fields) {
+        for (let field of form.fields) {
+
+            // field.defaultValue = watch(field.name) || field.defaultValue;
+
             fields.push(<FormFieldComponent
-                key={formFields?.id}
+                key={field?.name}
                 setValue={setValue}
                 watch={watch}
-                field={formFields}
+                field={field}
                 register={register}
                 errors={errors}
+                control={control}
             />);
         }
         return (fields);
@@ -96,6 +108,8 @@ export default function FormBuilderComponent({form, title}) {
     useEffect(()=>{
         if (objectId)
             getDataToPut(objectId);
+        else
+            setRender(true);
 
         return reset()
     },[]);
@@ -103,6 +117,7 @@ export default function FormBuilderComponent({form, title}) {
     return (
         <Box width={1} display={'flex'} justifyContent={'center'}>
             <Box maxWidth={1000}>
+                {!render && <LinearProgress />}
                 <Card>
                     <CardContent>
                         <Box mb={2}>
@@ -110,15 +125,15 @@ export default function FormBuilderComponent({form, title}) {
                                 {title}
                             </Typography>
                         </Box>
-                        <form onSubmit={handleSubmit(submitForm)}
-                              autoComplete={form.autoComplete?'on':'off'}
-                              id={form.id}
-                              name={form.name}>
+                        {render && <form onSubmit={handleSubmit(submitForm)}
+                               autoComplete={form.autoComplete ? 'on' : 'off'}
+                               id={form.id}
+                               name={form.name}>
                             <Grid container spacing={2}>
                                 {renderFields()}
                             </Grid>
                             <Box mt={2} display={'flex'} justifyContent={'flex-end'}>{renderButtons()}</Box>
-                        </form>
+                        </form>}
                     </CardContent>
                     <SnackBarComponent open={openSnackBar} severity={severitySnackBar}/>
                 </Card>
