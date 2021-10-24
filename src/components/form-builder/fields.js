@@ -99,13 +99,6 @@ export default function FormFieldComponent({field, register, errors, setValue, w
     const autoCompleteField = () => {
         return (
             <Grid item xs={12} sm={4} lg={3}>
-                {/*<AutocompleteAsynchronous*/}
-                {/*    {...field}*/}
-                {/*    watch={watch}*/}
-                {/*    register={register}*/}
-                {/*    control={control}*/}
-                {/*    setMainValue={setValue}*/}
-                {/*/>*/}
                 <AutoCompleteField
                     setValue={setValue}
                     watch={watch}
@@ -118,17 +111,17 @@ export default function FormFieldComponent({field, register, errors, setValue, w
     const selectField = () => {
         return (
             <Grid item xs={12} sm={4} lg={3}>
-                {/*{field?.options && <SelectField watch={watch} {...field} setValue={setValue}/>}*/}
-                <Autocomplete
-                    // value={watch(field.name)}
-                    // value={field?.options.filter(option => option.value === watch(field.name))[0]}
-                    onChange={(e, value) => setValue(field.name, value?.value)}
-                    id={field.name}
-                    options={field.options}
-                    getOptionLabel={(option) => option.title}
-                    fullWidth
-                    renderInput={(params) => <TextField {...params} label={field.label} variant="outlined" />}
-                />
+                <SelectField watch={watch} {...field} setValue={setValue}/>
+                {/*<Autocomplete*/}
+                {/*    value={watch(field.name)}*/}
+                {/*    // value={field?.options.filter(option => option.value === watch(field.name))[0]}*/}
+                {/*    onChange={(e, value) => setValue(field.name, value?.value)}*/}
+                {/*    id={field.name}*/}
+                {/*    options={field.options}*/}
+                {/*    getOptionLabel={(option) => option.title}*/}
+                {/*    fullWidth*/}
+                {/*    renderInput={(params) => <TextField {...params} label={field.label} variant="outlined" />}*/}
+                {/*/>*/}
             </Grid>
         )
     }

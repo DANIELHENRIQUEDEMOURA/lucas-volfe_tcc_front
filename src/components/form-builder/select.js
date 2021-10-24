@@ -3,35 +3,28 @@ import TextField from '@material-ui/core/TextField';
 import Autocomplete from '@material-ui/lab/Autocomplete';
 import {Box} from "@material-ui/core";
 
-export default function SelectField({watch, label, options, setValue, name}) {
-    const [value, setVal] = useState();
+export default function SelectField({watch, label, options, setValue, name, defaultValue}) {
+    const [value, setValueSelect] = useState(true);
 
-    // useEffect(() => {
-    //     // console.log(watch(), options, name)
-    //     // console.log(options.filter(option => option.value === watch(name)))
-    //
-    //     setVal(options.filter(option => option.value === watch(name))[0]);
-    // }, [])
-    // console.log(watch(), options, name)
-
-    // console.log(watch(name), options, name)
-    // console.log(options.filter(option => option.value === watch(name)))
+    useEffect(()=>{
+        setValueSelect(options.filter(option => option.value === watch(name))[0])
+    },[])
 
     return (<Box>
-            <Autocomplete
-                // value={watch(name)}
-                // value={value}
-                value={options.filter(option => option.value === watch(name))[0]}
+            {value && <Autocomplete
+                value={value}
+                defaultValue={defaultValue}
                 onChange={(e, v) => {
-                    // setVal(v);
                     setValue(name, v?.value);
+                    setValueSelect(v);
                 }}
                 id={name}
                 options={options}
                 getOptionLabel={(option) => option.title}
                 fullWidth
                 renderInput={(params) => <TextField {...params} label={label} variant="outlined" />}
-            />
+            /> }
+
     </Box>
 
     );

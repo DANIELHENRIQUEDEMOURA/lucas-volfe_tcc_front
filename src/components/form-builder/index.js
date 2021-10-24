@@ -50,7 +50,6 @@ export default function FormBuilderComponent({form, title}) {
             return;
         }
 
-        console.log('getDataToPut')
         for (let [key, value] of Object.entries(response.data)){
             setValue(key, value);
         }
