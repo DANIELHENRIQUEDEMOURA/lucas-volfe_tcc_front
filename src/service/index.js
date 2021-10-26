@@ -1,6 +1,8 @@
 import axios from "axios";
 
 
+// const URL_BASE = process.env.REACT_APP_API_URL
+const URL_BASE = 'http://127.0.0.1:8000/api/'
 const CancelToken = axios.CancelToken;
 const source = CancelToken.source();
 
@@ -18,7 +20,7 @@ const fetchApi = async (data, path, method='GET', params={}) => {
             method,
             params,
             cancelToken: source.token,
-            url: `${process.env.REACT_APP_BACK_URL + path}/`
+            url: `${URL_BASE + path}/`
         });
         return response;
 

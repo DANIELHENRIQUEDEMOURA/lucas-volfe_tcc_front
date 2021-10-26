@@ -2,28 +2,16 @@ import React from 'react';
 import {makeStyles} from '@material-ui/core/styles';
 import {
     Collapse,
-    IconButton,
-    Typography,
-    FormControl
+    IconButton
 } from '@material-ui/core';
-import {
-    Close as CloseIcon,
-    Delete as DeleteIcon
-} from '@material-ui/icons';
+import {Close as CloseIcon} from '@material-ui/icons';
 import {
     Alert,
     AlertTitle
 } from '@material-ui/lab';
-import { useHistory } from "react-router-dom";
 
 import FormFieldComponent from './fields';
 import FormButtonComponent from './buttons';
-import ApiService from "../../service";
-
-export const FORM_BUILDER_STATE = {
-    INSERT: 'insert',
-    UPDATE: 'update'
-}
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -44,14 +32,12 @@ const useStyles = makeStyles((theme) => ({
  * @param json field 
  * @returns Renderable field component.
  */
-export default function FormBuilderComponent({form, formData}) {
-    let history = useHistory();
-    const formState = (formData)?FORM_BUILDER_STATE.UPDATE:FORM_BUILDER_STATE.INSERT;
+export default function FormBuilderComponent({form}) {
     const classes = useStyles();
     const [open, setOpen] = React.useState(false);
     const [submitResult, setSubmitResult] = React.useState({});
 
-    const getFormValues = (targetElements) => {
+    const getSubmittedValues = (targetElements) => {
         let returnedValues = {};
 
         for (var element of targetElements) {
@@ -83,19 +69,6 @@ export default function FormBuilderComponent({form, formData}) {
         setOpen(true);
     }
 
-    const handleDeleteSuccess = (result) => {
-        history.goBack();
-    }
-    
-    const handleDeleteError = (error) => {
-        setSubmitResult({
-            severity: 'error',
-            title: 'Erro!',
-            message: error.message??'Erro ao excluir os dados.'
-        });
-        setOpen(true);
-    }
-
     const setFieldErrors = (fieldErrors) => {
         
         for (var error in fieldErrors) {
@@ -106,29 +79,24 @@ export default function FormBuilderComponent({form, formData}) {
 
     const submitForm = (event) => {
         event.preventDefault();
-        let values = getFormValues(event.target.elements);
-        ApiService.post(JSON.stringify(values), form.action)
+        let values = getSubmittedValues(event.target.elements);
+        let requestOptions = {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(values)
+        };
+        fetch(`${process.env.REACT_APP_FRONT_URL}/${form.action}`, requestOptions)
+            .then(response => response.json())
             .then(
                 handleSubmitSuccess,
                 handleSubmitError
             );
     }
 
-    const deleteRegistry = () => {
-        
-        if (formState == FORM_BUILDER_STATE.UPDATE) {
-            ApiService.delete(formData[form.deleteKey], form.action)
-                .then(
-                    handleDeleteSuccess,
-                    handleDeleteError
-                );
-        }
-    }
-
     const renderFields = () => {
         var fields = [];
         for (var formFields of form.fields) {
-            fields.push(<FormFieldComponent field={formFields} formData={formData} />);
+            fields.push(<FormFieldComponent field={formFields} />);
         }
         return (fields);
     }
@@ -158,18 +126,6 @@ export default function FormBuilderComponent({form, formData}) {
                     {submitResult.message}
                 </Alert>
             </Collapse>
-            <Typography variant="h6" className={classes.root}>
-                {(formState==FORM_BUILDER_STATE.INSERT?"Cadastrar":"Editar")}
-                {formState==FORM_BUILDER_STATE.INSERT?null:(
-                <IconButton
-                    aria-label="close"
-                    color="inherit"
-                    size="small"
-                    onClick={deleteRegistry}>
-                    <DeleteIcon fontSize="inherit" />
-                </IconButton>
-                )}
-            </Typography>
             <form onSubmit={submitForm}
                 className={classes.root}
                 autoComplete={form.autoComplete?'on':'off'}
