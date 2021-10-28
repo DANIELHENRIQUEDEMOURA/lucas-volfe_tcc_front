@@ -112,6 +112,7 @@ export default function TemplateComponent({useAuth, content}) {
 
     const handleClose = () => {
         setAnchorEl(null);
+        localStorage.removeItem('AuthorizationToken');
         auth.signout(() => history.push("/"));
     };
 

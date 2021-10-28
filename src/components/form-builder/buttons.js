@@ -5,6 +5,8 @@ import {
 } from '@material-ui/core';
 import Alert from '@material-ui/lab/Alert';
 import { useHistory } from "react-router-dom";
+import {makeStyles} from "@material-ui/core/styles";
+import Box from "@material-ui/core/Box";
 
 export const FORM_BUTTON_TYPES = {
     SUBMIT: 'submit',
@@ -15,9 +17,9 @@ export const FORM_BUTTON_TYPES = {
 
 export const DEFAULT_BUTTON_SET = [
     {
-        name: 'submit',
-        label: 'Enviar',
-        type: FORM_BUTTON_TYPES.SUBMIT,
+        name: 'cancel',
+        label: 'Cancelar',
+        type: FORM_BUTTON_TYPES.CANCEL,
     },
     {
         name: 'clear',
@@ -25,9 +27,9 @@ export const DEFAULT_BUTTON_SET = [
         type: FORM_BUTTON_TYPES.CLEAR
     },
     {
-        name: 'cancel',
-        label: 'Cancelar',
-        type: FORM_BUTTON_TYPES.CANCEL,
+        name: 'submit',
+        label: 'Enviar',
+        type: FORM_BUTTON_TYPES.SUBMIT,
     }
 ]
 
@@ -52,46 +54,55 @@ export default function FormButtonComponent({button}) {
         if(button === undefined || button.length < 1) return (<Alert severity="info">Não há botões configurados para esse formulário.</Alert>);
 
         switch (button.type) {
-            case FORM_BUTTON_TYPES.SUBMIT: return renderSubmitButton();break;
-            case FORM_BUTTON_TYPES.CLEAR: return renderClearButton();break;
-            case FORM_BUTTON_TYPES.CANCEL: return renderCancelButton();break;
-            case FORM_BUTTON_TYPES.CUSTOM: return renderCustomButton();break;
+            case FORM_BUTTON_TYPES.SUBMIT: return renderSubmitButton();
+            case FORM_BUTTON_TYPES.CLEAR: return renderClearButton();
+            case FORM_BUTTON_TYPES.CANCEL: return renderCancelButton();
+            case FORM_BUTTON_TYPES.CUSTOM: return renderCustomButton();
             default: return (<Alert severity="error">Erro ao renderizar botão do formulário!</Alert>);
         }
     }
 
     const renderSubmitButton = () => {
         return (
-            <Button
-                id={button.name}
-                variant="contained"
-                color="primary"
-                type="submit">
-                {button.label}
-            </Button>
+            <Box ml={2}>
+                <Button
+                    id={button.name}
+                    variant="contained"
+                    color="primary"
+                    type="submit">
+                    {button.label}
+                </Button>
+            </Box>
+
         );
     }
 
     const renderClearButton = () => {
         return (
-            <Button
-                id={button.name}
-                variant="contained"
-                type="reset">
-                {button.label}
-            </Button>
+            <Box ml={2}>
+                <Button
+                    id={button.name}
+                    variant="contained"
+                    type="reset">
+                    {button.label}
+                </Button>
+            </Box>
+
         );
     }
 
     const renderCancelButton = () => {        
         return (
-            <Button
-                id={button.name}
-                variant="contained"
-                color="secondary"
-                onClick={cancelForm}>
-                {button.label}
-            </Button>
+            <Box ml={2}>
+                <Button
+                    id={button.name}
+                    variant="contained"
+                    color="secondary"
+                    onClick={cancelForm}>
+                    {button.label}
+                </Button>
+            </Box>
+
         );
     }
 

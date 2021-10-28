@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import TableComponent from "../../../components/table";
 import ApiService from "../../../service";
 
@@ -8,51 +8,32 @@ export default function FarmListPage (){
     const columns = [
         {
             name: "name",
-            label: "Name",
-            options: {
-                filter: true,
-                sort: true,
-            }
+            label: "Nome",
         },
         {
-            name: "company",
-            label: "Company",
-            options: {
-                filter: true,
-                sort: false,
-            }
+            name: "owner",
+            label: "Proprietário",
         },
         {
             name: "city",
-            label: "City",
-            options: {
-                filter: true,
-                sort: false,
-            }
-        },
-        {
-            name: "state",
-            label: "State",
-            options: {
-                filter: true,
-                sort: false,
-            }
-        },
+            label: "Cidade",
+        }
     ];
 
-    useEffect(async ()=>{
-        setData(await ApiService.get('farm'));
-    }, []);
+    const getData = useCallback(async () => {
+        let response = await ApiService.get('farm/')
+        if (response?.status === 200)
+            setData(response?.data)
+    }, [])
 
-    console.log(data);
+    useEffect(()=>{
+        getData();
+    }, [getData]);
+
 
     return <TableComponent
         columns={columns}
-        data={[
-            { name: "Joe James", company: "Test Corp", city: "Yonkers", state: "NY" },
-            { name: "John Walsh", company: "Test Corp", city: "Hartford", state: "CT" },
-            { name: "Bob Herm", company: "Test Corp", city: "Tampa", state: "FL" },
-            { name: "James Houston", company: "Test Corp", city: "Dallas", state: "TX" },
-        ]}
+        data={data}
+        title={'Propriedades'}
     />
 }
