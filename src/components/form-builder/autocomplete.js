@@ -6,7 +6,7 @@ import Autocomplete from '@material-ui/lab/Autocomplete';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import {makeStyles} from "@material-ui/core/styles";
 import ApiService from "../../service";
-
+import { Controller } from "react-hook-form";
 
 const useStyles = makeStyles((theme) => ({
     w100: {
@@ -26,7 +26,9 @@ export default function AutoCompleteField(
     path,
     setValue,
     register,
-    validators={}
+    validators={},
+    control,
+    errors
 }
 ) {
     const [open, setOpen] = useState(false);
@@ -54,41 +56,50 @@ export default function AutoCompleteField(
     }
 
     return (
-        <Autocomplete
-            value={value}
+        <Controller
+            name={name}
+            control={control}
             defaultValue={defaultValue}
-            inputValue={inputValue}
-            onInputChange={(event, newInputValue) => {
-                setInputValue(newInputValue);
-            }}
-            onChange={(event, newValue) => {
-                setValue(name, newValue);
-                setValueAutoComplete(newValue);
-            }}
-            className={classes.w100}
-            open={open}
-            onOpen={updateAutoComplete}
-            onClose={()=>onClose()}
-            getOptionSelected={(option, value) => option.name === value.name}
-            getOptionLabel={(option) => option[optionKey]}
-            options={options}
-            loading={loading}
-            renderInput={(params) => (
-                <TextField
-                    {...params}
-                    label={label}
-                    variant="outlined"
-                    InputProps={{
-                        ...params.InputProps,
-                        endAdornment: (
-                            <React.Fragment>
-                                {loading ? <CircularProgress color="inherit" size={20} /> : null}
-                                {params.InputProps.endAdornment}
-                            </React.Fragment>
-                        ),
-                    }}
-                />
-            )}
+            rules={validators}
+            render={({ field }) => <Autocomplete
+                value={value}
+                defaultValue={defaultValue}
+                inputValue={inputValue}
+                onInputChange={(event, newInputValue) => {
+                    setInputValue(newInputValue);
+                }}
+                onChange={(event, newValue) => {
+                    setValue(name, newValue);
+                    setValueAutoComplete(newValue);
+                }}
+                className={classes.w100}
+                open={open}
+                onOpen={updateAutoComplete}
+                onClose={()=>onClose()}
+                getOptionSelected={(option, value) => option.name === value.name}
+                getOptionLabel={(option) => option[optionKey]}
+                options={options}
+                loading={loading}
+                renderInput={(params) => (
+                    <TextField
+                        {...params}
+                        label={label}
+                        variant="outlined"
+                        error={!!errors[name]}
+                        helperText={errors[name]?.message}
+                        InputProps={{
+                            ...params.InputProps,
+                            endAdornment: (
+                                <React.Fragment>
+                                    {loading ? <CircularProgress color="inherit" size={20} /> : null}
+                                    {params.InputProps.endAdornment}
+                                </React.Fragment>
+                            ),
+                        }}
+                    />
+                )}
+            />}
         />
+
     );
 }

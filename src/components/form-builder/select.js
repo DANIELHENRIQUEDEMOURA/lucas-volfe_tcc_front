@@ -3,8 +3,8 @@ import TextField from '@material-ui/core/TextField';
 import Autocomplete from '@material-ui/lab/Autocomplete';
 import {Box} from "@material-ui/core";
 
-export default function SelectField({watch, label, options, setValue, name, defaultValue}) {
-    const [value, setValueSelect] = useState(true);
+export default function SelectField({watch, label, options, setValue, name, defaultValue=true}) {
+    const [value, setValueSelect] = useState(defaultValue);
 
     useEffect(()=>{
         const val = options.filter(option => option.value === watch(name));

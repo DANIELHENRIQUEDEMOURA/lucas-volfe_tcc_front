@@ -11,6 +11,7 @@ import {makeStyles} from "@material-ui/core/styles";
 import AutoCompleteField from "./autocomplete";
 import {Autocomplete} from "@material-ui/lab";
 import SelectField from "./select";
+import DatePickerField from "./datepicker";
 
 export const FORM_FIELD_TYPES = {
     SELECT: 'select',
@@ -80,18 +81,7 @@ export default function FormFieldComponent({field, register, errors, setValue, w
     const renderDateField = () => {
         return (
             <Grid item xs={12} sm={4} lg={3}>
-                <MuiPickersUtilsProvider utils={DateFnsUtils} locale={ptBR}>
-                    <KeyboardDatePicker
-                        disabled={field.readOnly}
-                        variant={'inline'}
-                        inputVariant="outlined"
-                        format="dd/MM/yyyy"
-                        label={field.label || field.name}
-                        value={watch(field.name) || field?.defaultValue}
-                        onChange={(date, value) => setValue(field.name, date)}
-                        className={classes.w100}
-                    />
-                </MuiPickersUtilsProvider>
+                <DatePickerField {...field} watch={watch} setValue={setValue} />
             </Grid>
         );
     }
@@ -102,7 +92,9 @@ export default function FormFieldComponent({field, register, errors, setValue, w
                 <AutoCompleteField
                     setValue={setValue}
                     watch={watch}
+                    control={control}
                     register={register}
+                    errors={errors}
                     {...field}/>
             </Grid>
         );

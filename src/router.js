@@ -10,10 +10,14 @@ import PlotListPage from "./pages/plot/list";
 import GridOnIcon from '@material-ui/icons/GridOn';
 import ImageAspectRatioIcon from '@material-ui/icons/ImageAspectRatio';
 import DashboardIcon from '@material-ui/icons/Dashboard';
+import GroupWorkIcon from '@material-ui/icons/GroupWork';
 import AgriculturalYearFormPage from "./pages/agricultural-year/form";
 import DateRangeIcon from '@material-ui/icons/DateRange';
 import AgriculturalYearListPage from "./pages/agricultural-year/list";
-
+import GridFormPage from "./pages/grid/form";
+import GridListPage from "./pages/grid/list";
+import PhysicalLabReportFormPage from "./pages/physical-lab-report/form";
+import PhysicalLabReportListPage from "./pages/physical-lab-report/list";
 export const router = [
     {
         path: '/home',
@@ -53,6 +57,28 @@ export const router = [
         text: 'Ano Agrícola',
         icon: <DateRangeIcon />,
         component: <AgriculturalYearListPage />
+    },
+
+    {
+        path: '/form/grid',
+        component: <GridFormPage />
+    },
+    {
+        path: '/list/grid',
+        text: 'Grid',
+        icon: <GridOnIcon />,
+        component: <GridListPage />
+    },
+
+    {
+        path: '/form/physical-lab-report',
+        component: <PhysicalLabReportFormPage />
+    },
+    {
+        path: '/list/physical-lab-report',
+        text: 'Laudo laboratório físico',
+        icon: <GroupWorkIcon />,
+        component: <PhysicalLabReportListPage />
     },
 
     {
