@@ -87,7 +87,7 @@ export default function FormFieldComponent({field, register, errors, setValue, w
                         inputVariant="outlined"
                         format="dd/MM/yyyy"
                         label={field.label || field.name}
-                        value={watch(field.name)}
+                        value={watch(field.name) || field?.defaultValue}
                         onChange={(date, value) => setValue(field.name, date)}
                         className={classes.w100}
                     />
@@ -112,16 +112,6 @@ export default function FormFieldComponent({field, register, errors, setValue, w
         return (
             <Grid item xs={12} sm={4} lg={3}>
                 <SelectField watch={watch} {...field} setValue={setValue}/>
-                {/*<Autocomplete*/}
-                {/*    value={watch(field.name)}*/}
-                {/*    // value={field?.options.filter(option => option.value === watch(field.name))[0]}*/}
-                {/*    onChange={(e, value) => setValue(field.name, value?.value)}*/}
-                {/*    id={field.name}*/}
-                {/*    options={field.options}*/}
-                {/*    getOptionLabel={(option) => option.title}*/}
-                {/*    fullWidth*/}
-                {/*    renderInput={(params) => <TextField {...params} label={field.label} variant="outlined" />}*/}
-                {/*/>*/}
             </Grid>
         )
     }

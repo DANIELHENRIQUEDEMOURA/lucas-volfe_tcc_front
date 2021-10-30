@@ -1,7 +1,8 @@
 import * as React from 'react';
 import {useCallback, useEffect, useState} from "react";
-import TableComponent from "../../../components/table";
+import TableComponent, {OptionsColumn} from "../../../components/table";
 import ApiService from "../../../service";
+import {PlantingType} from "../form/options";
 
 export default function AgriculturalYearListPage (){
     const [data, setData] = useState([]);
@@ -9,10 +10,12 @@ export default function AgriculturalYearListPage (){
         {
             name: "plot",
             label: "Talhão",
+            options: {customBodyRender: (value)=>(<span>{value?.identifier}</span>)}
         },
         {
             name: "planting_type",
             label: "Tipo de plantio",
+            options: {customBodyRender: (value)=>OptionsColumn(value, PlantingType)},
         },
         {
             name: "seed",

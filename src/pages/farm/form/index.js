@@ -35,7 +35,8 @@ export default function FarmFormPage() {
                 name: 'city',
                 label: 'Cidade',
                 description: 'Cidade da propriedade',
-                type: FORM_FIELD_TYPES.TEXT
+                type: FORM_FIELD_TYPES.TEXT,
+                defaultValue: 'Chapecó'
             },
         ],
         buttons: DEFAULT_BUTTON_SET //ARRAY WITH THE BUTTONS TO ADD (SEE FormButtonComponent TO FIND DOC)

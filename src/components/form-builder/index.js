@@ -63,7 +63,7 @@ export default function FormBuilderComponent({form, title}) {
     }
     
     const handleSubmitError = (error) => {
-        setSeveritySnackBar('danger');
+        setSeveritySnackBar('error');
         setOpenSnackBar(true);
     }
 
@@ -80,8 +80,8 @@ export default function FormBuilderComponent({form, title}) {
     const renderFields = () => {
         var fields = [];
         for (let field of form.fields) {
-
-            // field.defaultValue = watch(field.name) || field.defaultValue;
+            // if (field.hasOwnProperty('defaultValue') && !watch(field.name))
+            //     setValue(field.name, field.defaultValue);
 
             fields.push(<FormFieldComponent
                 key={field?.name}
@@ -111,7 +111,7 @@ export default function FormBuilderComponent({form, title}) {
             setRender(true);
 
         return reset()
-    },[]);
+    },[form]);
 
     return (
         <Box width={1} display={'flex'} justifyContent={'center'}>

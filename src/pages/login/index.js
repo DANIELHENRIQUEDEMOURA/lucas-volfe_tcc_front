@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import Avatar from '@material-ui/core/Avatar';
 import Button from '@material-ui/core/Button';
 import CssBaseline from '@material-ui/core/CssBaseline';
@@ -14,6 +14,7 @@ import Container from '@material-ui/core/Container';
 import {Link, useHistory, useLocation} from "react-router-dom";
 import ApiService from "../../service";
 import {useForm} from "react-hook-form";
+import SnackBarComponent from "../../components/shared/snack-bar";
 
 
 const useStyles = makeStyles((theme) => ({
@@ -37,6 +38,8 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 export default function LoginPage({useAuth}) {
+    const [snackBarMessage, setSnackBarMessage] = useState('');
+    const [snackBarOpen, setSnackBarOpen] = useState(false);
     const { register, handleSubmit, watch, formState: { errors } } = useForm();
     const classes = useStyles();
     let history = useHistory();
@@ -44,7 +47,11 @@ export default function LoginPage({useAuth}) {
 
     const onSubmit = async (data) => {
         let response = await ApiService.post(data, 'login/');
-        if (response?.status !== 200) return;
+        debugger
+        if (response?.status !== 200) {
+
+            return
+        }
         localStorage.setItem('AuthorizationToken', response.data.token);
 
         auth.signin(() => {
@@ -62,6 +69,7 @@ export default function LoginPage({useAuth}) {
                 <Typography component="h1" variant="h5">
                     Login
                 </Typography>
+                <SnackBarComponent severity={'error'} message={snackBarMessage} open={snackBarOpen}  />
                 <form className={classes.form} onSubmit={handleSubmit(onSubmit)}>
                     <Grid container spacing={2}>
                         <Grid item xs={12}>

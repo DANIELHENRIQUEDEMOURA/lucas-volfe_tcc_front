@@ -38,13 +38,13 @@ export default function AutoCompleteField(
 
     const updateAutoComplete = async () => {
 
-        if (!inputValue || inputValue?.length < 2) return;
+        if (!inputValue || inputValue?.length < 1) return;
 
         setOpen(true);
         setLoading(true);
         const result = await ApiService.get(`${path}`, {searchTerm: inputValue});
         setLoading(false);
-        if (result.status !== 200) return;
+        if (result?.status !== 200) return;
         setOptions(result.data);
     }
 

@@ -7,7 +7,10 @@ export default function SelectField({watch, label, options, setValue, name, defa
     const [value, setValueSelect] = useState(true);
 
     useEffect(()=>{
-        setValueSelect(options.filter(option => option.value === watch(name))[0])
+        const val = options.filter(option => option.value === watch(name));
+        if (val.length > 0)
+            setValueSelect(val[0]);
+
     },[])
 
     return (<Box>
@@ -15,8 +18,9 @@ export default function SelectField({watch, label, options, setValue, name, defa
                 value={value}
                 defaultValue={defaultValue}
                 onChange={(e, v) => {
+                    // if (!v) v.value = {};
                     setValue(name, v?.value);
-                    setValueSelect(v);
+                    setValueSelect(v || []);
                 }}
                 id={name}
                 options={options}
@@ -25,7 +29,6 @@ export default function SelectField({watch, label, options, setValue, name, defa
                 renderInput={(params) => <TextField {...params} label={label} variant="outlined" />}
             /> }
 
-    </Box>
-
+        </Box>
     );
 }

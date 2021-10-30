@@ -16,7 +16,7 @@ export default function AgriculturalYearFormPage() {
                 name: 'plot',
                 label: 'Talhão',
                 type: FORM_FIELD_TYPES.AUTOCOMPLETE,
-                path: 'plot/search-plot-by-identifier',
+                path: 'plot/search-plot-by-name',
                 optionKey: 'identifier'
             },
             {
@@ -33,17 +33,20 @@ export default function AgriculturalYearFormPage() {
             {
                 name: 'harvested_bags',
                 label: 'Sacas colhidas',
-                type: FORM_FIELD_TYPES.NUMBER
+                type: FORM_FIELD_TYPES.NUMBER,
+                defaultValue: 0
             },
             {
                 name: 'planting_date',
                 label: 'Data plantio',
-                type: FORM_FIELD_TYPES.DATE
+                type: FORM_FIELD_TYPES.DATE,
+                defaultValue: null
             },
             {
                 name: 'hasvest_date',
                 label: 'Data colheita',
-                type: FORM_FIELD_TYPES.DATE
+                type: FORM_FIELD_TYPES.DATE,
+                defaultValue: null
             },
         ],
         buttons: DEFAULT_BUTTON_SET
