@@ -17,7 +17,6 @@ export default function PhysicalLabReportFormPage() {
                 validators: {
                     required: validators.required(),
                 },
-                defaultValue: new Date()
             },
             {
                 name: 'register_date',
@@ -80,5 +79,5 @@ export default function PhysicalLabReportFormPage() {
         buttons: DEFAULT_BUTTON_SET //ARRAY WITH THE BUTTONS TO ADD (SEE FormButtonComponent TO FIND DOC)
     }
 
-    return <FormBuilderComponent form={formMock} title={'Cadastro de propriedade'}/>
+    return <FormBuilderComponent form={formMock} title={'Cadastro de Análise Física'}/>
 }

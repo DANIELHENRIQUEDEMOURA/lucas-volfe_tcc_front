@@ -18,6 +18,12 @@ import GridFormPage from "./pages/grid/form";
 import GridListPage from "./pages/grid/list";
 import PhysicalLabReportFormPage from "./pages/physical-lab-report/form";
 import PhysicalLabReportListPage from "./pages/physical-lab-report/list";
+import BiologicalLabReportFormPage from "./pages/biological-lab-report/form";
+import BiologicalLabReportListPage from "./pages/biological-lab-report/list";
+import BallotIcon from '@material-ui/icons/Ballot';
+
+
+
 export const router = [
     {
         path: '/home',
@@ -82,12 +88,23 @@ export const router = [
     },
 
     {
-        path: '/form/chemical-analysis',
+        path: '/form/biological-lab-report',
+        component: <BiologicalLabReportFormPage />
+    },
+    {
+        path: '/list/biological-lab-report',
+        text: 'Laudo laboratório biológico',
+        icon: <BallotIcon />,
+        component: <BiologicalLabReportListPage />
+    },
+
+    {
+        path: '/form/chemical-lab-report',
         component: <ChemicalAnalysisFormPage />
     },
     {
-        path: '/list/chemical-analysis',
-        text: 'Aálise Química',
+        path: '/list/chemical-lab-report',
+        text: 'Análise Química',
         icon: <AssessmentIcon />,
         component: <ChemicalAnalysisListPage />
     }

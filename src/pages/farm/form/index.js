@@ -6,8 +6,8 @@ import validators from "../../../components/form-builder/validators";
 
 export default function FarmFormPage() {
     const formMock = {
-        id: 'form-test',
-        name: 'form-test',
+        id: 'form',
+        name: 'form',
         action: 'save-home',
         fields: [
             {
@@ -39,7 +39,7 @@ export default function FarmFormPage() {
                 defaultValue: 'Chapecó'
             },
         ],
-        buttons: DEFAULT_BUTTON_SET //ARRAY WITH THE BUTTONS TO ADD (SEE FormButtonComponent TO FIND DOC)
+        buttons: DEFAULT_BUTTON_SET
     }
 
     return <FormBuilderComponent form={formMock} title={'Cadastro de propriedade'}/>

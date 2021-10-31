@@ -3,8 +3,26 @@ import {FORM_FIELD_TYPES} from "../../../components/form-builder/fields";
 import {DEFAULT_BUTTON_SET} from "../../../components/form-builder/buttons";
 import FormBuilderComponent from "../../../components/form-builder";
 import validators from "../../../components/form-builder/validators";
+import {useForm} from "react-hook-form";
+import {useCallback, useState} from "react";
+import ApiService from "../../../service";
 
 export default function ChemicalAnalysisFormPage() {
+    const [gridOptions, setGridOptions] = useState([]);
+
+    const onChangeFarm = useCallback(async (watch, setValue) => {
+        console.log(watch())
+        const response = await ApiService.get('grid/search-grid-by-farm',{id: watch('farm').id})
+        if (response?.status !== 200) return;
+        setGridOptions(response.data);
+        console.log(response)
+    }, [])
+
+    const onChange = (watch, setValue)=>{
+        if(watch('farm'))
+            onChangeFarm(watch, setValue);
+    }
+
     const formMock = {
         id: 'chemical-analysis',
         name: 'chemical-analysis',
@@ -15,13 +33,26 @@ export default function ChemicalAnalysisFormPage() {
                 label: 'Farm',
                 type: FORM_FIELD_TYPES.AUTOCOMPLETE,
                 path: 'farm/search-farm-by-name',
-                optionKey: 'name'
+                optionKey: 'name',
+                onChange
             },
             {
                 name: 'grid',
                 label: 'Grid',
-                type: FORM_FIELD_TYPES.AUTOCOMPLETE,
-                path: 'grid/search-grid-by-name'
+                type: FORM_FIELD_TYPES.SELECT,
+                options: gridOptions,
+                optionValue: 'id',
+                optionTitle: 'identifier',
+            },
+            {
+                name: 'name_lab',
+                label: 'Nome do laboratório',
+                type: FORM_FIELD_TYPES.TEXT,
+            },
+            {
+                name: 'register_date',
+                label: 'Data de registro',
+                type: FORM_FIELD_TYPES.DATE,
             },
             {
                 name: 'analysis_date',
@@ -31,6 +62,22 @@ export default function ChemicalAnalysisFormPage() {
             {
                 name: 'number_lab',
                 label: 'Número laboratório',
+                type: FORM_FIELD_TYPES.TEXT
+            },
+            {
+                name: 'report_number_lab',
+                label: "número de relatório do laboratório",
+                validators: {
+                    required: validators.required(),
+                },
+                type: FORM_FIELD_TYPES.TEXT
+            },
+            {
+                name: 'sample_number_lab',
+                label: "número da amostra do laboratório",
+                validators: {
+                    required: validators.required(),
+                },
                 type: FORM_FIELD_TYPES.TEXT
             },
 
@@ -82,8 +129,11 @@ export default function ChemicalAnalysisFormPage() {
                 type: FORM_FIELD_TYPES.NUMBER
             },
         ],
-        buttons: DEFAULT_BUTTON_SET //ARRAY WITH THE BUTTONS TO ADD (SEE FormButtonComponent TO FIND DOC)
+        buttons: DEFAULT_BUTTON_SET,
+        onChange: onChange
     }
 
-    return <FormBuilderComponent form={formMock}/>
+    return <FormBuilderComponent
+        form={formMock}
+    />
 }

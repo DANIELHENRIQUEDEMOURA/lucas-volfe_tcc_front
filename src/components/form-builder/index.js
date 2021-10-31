@@ -31,7 +31,7 @@ function useQuery() {
  * @param json field 
  * @returns Renderable field component.
  */
-export default function FormBuilderComponent({form, title}) {
+export default function FormBuilderComponent({form, title, }) {
     const [render, setRender] = useState(false);
     const [openSnackBar, setOpenSnackBar] = useState(false);
     const { control, register, handleSubmit, watch, setValue, reset, formState: { errors } } = useForm();
@@ -80,9 +80,6 @@ export default function FormBuilderComponent({form, title}) {
     const renderFields = () => {
         var fields = [];
         for (let field of form.fields) {
-            // if (field.hasOwnProperty('defaultValue') && !watch(field.name))
-            //     setValue(field.name, field.defaultValue);
-
             fields.push(<FormFieldComponent
                 key={field?.name}
                 setValue={setValue}
@@ -110,9 +107,12 @@ export default function FormBuilderComponent({form, title}) {
         else
             setRender(true);
 
+        // if (form.hasOwnProperty('onChange')){
+        //     form.onChange(watch, setValue)
+        // }
+
         return reset()
     },[form]);
-
     return (
         <Box width={1} display={'flex'} justifyContent={'center'}>
             <Box maxWidth={1000}>

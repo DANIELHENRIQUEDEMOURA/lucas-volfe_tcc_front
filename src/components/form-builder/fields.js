@@ -43,6 +43,8 @@ export default function FormFieldComponent({field, register, errors, setValue, w
     const renderFields = () => {
 
         if(field === undefined || field.length < 1) return (<Alert severity="info">Não há campos configurados para esse formulário.</Alert>);
+        if (field.hasOwnProperty('onChange'))
+            field?.onChange(watch, setValue);
 
         switch (field.type) {
             case FORM_FIELD_TYPES.TEXT:

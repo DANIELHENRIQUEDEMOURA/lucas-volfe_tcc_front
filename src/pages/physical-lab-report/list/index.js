@@ -56,6 +56,6 @@ export default function PhysicalLabReportListPage (){
     return <TableComponent
         columns={columns}
         data={data}
-        title={'Laudo laboratório físico'}
+        title={'Análises Físicas'}
     />
 }
