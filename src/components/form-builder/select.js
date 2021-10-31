@@ -5,9 +5,9 @@ import {Box} from "@material-ui/core";
 
 export default function SelectField(
     {
-        watch, label, options, setValue, name, optionValue='value', optionTitle='title', defaultValue=true
+        watch, label, options, setValue, name, errors, optionValue='value', optionTitle='title', defaultValue=true
     }) {
-    const [value, setValueSelect] = useState(defaultValue);
+    const [value, setValueSelect] = useState(watch(name) || defaultValue);
 
     useEffect(()=>{
         const val = options.filter(option => option[optionValue] === watch(name));
@@ -22,14 +22,20 @@ export default function SelectField(
                 defaultValue={defaultValue}
                 onChange={(e, v) => {
                     // if (!v) v.value = {};
-                    setValue(name, v[optionValue]);
+                    setValue(name, optionValue ? v[optionValue] : v);
                     setValueSelect(v || []);
                 }}
                 id={name}
                 options={options}
                 getOptionLabel={(option) => String(option[optionTitle] || '')}
                 fullWidth
-                renderInput={(params) => <TextField {...params} label={label} variant="outlined" />}
+                renderInput={(params) => <TextField
+                    {...params}
+                    label={label}
+                    error={!!errors[name]}
+                    helperText={errors[name]?.message}
+                    variant="outlined"
+                />}
             /> }
 
         </Box>

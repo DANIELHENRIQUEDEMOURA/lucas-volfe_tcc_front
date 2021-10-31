@@ -105,7 +105,7 @@ export default function FormFieldComponent({field, register, errors, setValue, w
     const selectField = () => {
         return (
             <Grid item xs={12} sm={4} lg={3}>
-                <SelectField watch={watch} {...field} setValue={setValue}/>
+                <SelectField watch={watch} {...field} setValue={setValue} errors={errors}/>
             </Grid>
         )
     }

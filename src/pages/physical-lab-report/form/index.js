@@ -1,15 +1,46 @@
 import * as React from 'react';
 import {FORM_FIELD_TYPES} from "../../../components/form-builder/fields";
 import {DEFAULT_BUTTON_SET} from "../../../components/form-builder/buttons";
-import FormBuilderComponent from "../../../components/form-builder";
+import FormBuilderComponent, {useQuery} from "../../../components/form-builder";
 import validators from "../../../components/form-builder/validators";
+import {useCallback, useState} from "react";
+import ApiService from "../../../service";
 
 export default function PhysicalLabReportFormPage() {
+    const [gridOptions, setGridOptions] = useState([]);
+
+    const onChangeFarm = useCallback(async (watch, setValue) => {
+        const response = await ApiService.get('grid/search-grid-by-farm',{id: watch('farm').id})
+        if (response?.status !== 200) return;
+        setGridOptions(response.data);
+    }, [])
+
+    const onChange = (watch, setValue)=>{
+        if(watch('farm'))
+            onChangeFarm(watch, setValue);
+    }
+
     const formMock = {
         id: 'form',
         name: 'form',
         action: 'save-home',
         fields: [
+            {
+                name: 'farm',
+                label: 'Farm',
+                type: FORM_FIELD_TYPES.AUTOCOMPLETE,
+                path: 'farm/search-farm-by-name',
+                optionKey: 'name',
+                onChange
+            },
+            {
+                name: 'grid',
+                label: 'Grid',
+                type: FORM_FIELD_TYPES.SELECT,
+                options: gridOptions,
+                optionValue: false,
+                optionTitle: 'identifier',
+            },
             {
                 name: 'analysis_date',
                 label: "Data análise",
@@ -25,7 +56,7 @@ export default function PhysicalLabReportFormPage() {
                 validators: {
                     required: validators.required(),
                 },
-                defaultValue: new Date()
+                // defaultValue: new Date()
             },
             {
                 name: 'name_lab',

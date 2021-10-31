@@ -11,11 +11,9 @@ export default function ChemicalAnalysisFormPage() {
     const [gridOptions, setGridOptions] = useState([]);
 
     const onChangeFarm = useCallback(async (watch, setValue) => {
-        console.log(watch())
         const response = await ApiService.get('grid/search-grid-by-farm',{id: watch('farm').id})
         if (response?.status !== 200) return;
         setGridOptions(response.data);
-        console.log(response)
     }, [])
 
     const onChange = (watch, setValue)=>{

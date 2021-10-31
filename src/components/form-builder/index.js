@@ -19,7 +19,7 @@ import {useHistory, useLocation} from "react-router-dom";
 import ApiService from "../../service";
 import SnackBarComponent from "../shared/snack-bar";
 
-function useQuery() {
+export function useQuery() {
     return new URLSearchParams(useLocation().search);
 }
 
@@ -106,10 +106,6 @@ export default function FormBuilderComponent({form, title, }) {
             getDataToPut(objectId);
         else
             setRender(true);
-
-        // if (form.hasOwnProperty('onChange')){
-        //     form.onChange(watch, setValue)
-        // }
 
         return reset()
     },[form]);

@@ -21,7 +21,9 @@ import PhysicalLabReportListPage from "./pages/physical-lab-report/list";
 import BiologicalLabReportFormPage from "./pages/biological-lab-report/form";
 import BiologicalLabReportListPage from "./pages/biological-lab-report/list";
 import BallotIcon from '@material-ui/icons/Ballot';
-
+import SoilAnalysisFormPage from "./pages/soil-analysis/form";
+import SoilAnalysisListPage from "./pages/soil-analysis/list";
+import TimelineIcon from '@material-ui/icons/Timeline';
 
 
 export const router = [
@@ -104,8 +106,19 @@ export const router = [
     },
     {
         path: '/list/chemical-lab-report',
-        text: 'Análise Química',
+        text: 'Laudo laboratório químico',
         icon: <AssessmentIcon />,
         component: <ChemicalAnalysisListPage />
-    }
+    },
+
+    {
+        path: '/form/soil-analysis',
+        component: <SoilAnalysisFormPage />
+    },
+    {
+        path: '/list/soil-analysis',
+        text: 'Análise Solo',
+        icon: <TimelineIcon />,
+        component: <SoilAnalysisListPage />
+    },
 ]

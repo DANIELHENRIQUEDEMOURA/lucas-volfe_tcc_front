@@ -18,8 +18,12 @@ export default function DatePickerField({watch, label, setValue, name, defaultVa
     const classes = useStyles();
 
     useEffect(()=> {
-        setValueDatePicker(null);
-    }, [])
+        if (watch(name))
+            setValue(name, watch(name).slice(0,10).split('-').reverse().join('/'));
+        else
+            setValue(name, new Date().toLocaleDateString())
+
+    }, [name])
 
     return (<MuiPickersUtilsProvider utils={DateFnsUtils} locale={ptBR}>
             <KeyboardDatePicker
