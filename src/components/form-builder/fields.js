@@ -4,14 +4,12 @@ import {
     TextField,
 } from '@material-ui/core';
 import Alert from '@material-ui/lab/Alert';
-import {KeyboardDatePicker, MuiPickersUtilsProvider} from "@material-ui/pickers";
-import DateFnsUtils from "@date-io/date-fns";
-import {ptBR} from "date-fns/locale";
 import {makeStyles} from "@material-ui/core/styles";
 import AutoCompleteField from "./autocomplete";
-import {Autocomplete} from "@material-ui/lab";
 import SelectField from "./select";
 import DatePickerField from "./datepicker";
+import renderNumberFormatField from "./number-format";
+import RenderNumberFormatField from "./number-format";
 
 export const FORM_FIELD_TYPES = {
     SELECT: 'select',
@@ -48,9 +46,11 @@ export default function FormFieldComponent({field, register, errors, setValue, w
 
         switch (field.type) {
             case FORM_FIELD_TYPES.TEXT:
-            case FORM_FIELD_TYPES.NUMBER:
             case FORM_FIELD_TYPES.EMAIL:
+            // case FORM_FIELD_TYPES.NUMBER:
                 return renderTextField();
+            case FORM_FIELD_TYPES.NUMBER:
+                return renderNumberField();
             case FORM_FIELD_TYPES.DATE:
                 return renderDateField();
             case FORM_FIELD_TYPES.AUTOCOMPLETE:
@@ -76,6 +76,14 @@ export default function FormFieldComponent({field, register, errors, setValue, w
                     variant="outlined"
                     fullWidth
                 />
+            </Grid>
+        );
+    }
+
+    const renderNumberField = () => {
+        return (
+            <Grid item xs={12} sm={4} lg={3}>
+                <RenderNumberFormatField {...field} setValue={setValue} watch={watch} register={register} />
             </Grid>
         );
     }

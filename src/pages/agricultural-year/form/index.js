@@ -11,16 +11,16 @@ export default function AgriculturalYearFormPage() {
         name: 'AgriculturalYear',
         action: 'save-home',
         fields: [
-            {
-                name: 'plot',
-                label: 'Talhão',
-                type: FORM_FIELD_TYPES.AUTOCOMPLETE,
-                path: 'plot/search-plot-by-name',
-                optionKey: 'identifier',
-                validators: {
-                    required: validators.required(),
-                }
-            },
+            // {
+            //     name: 'plot',
+            //     label: 'Talhão',
+            //     type: FORM_FIELD_TYPES.AUTOCOMPLETE,
+            //     path: 'plot/search-plot-by-name',
+            //     optionKey: 'identifier',
+            //     validators: {
+            //         required: validators.required(),
+            //     }
+            // },
             {
                 name: 'planting_type',
                 label: 'Tipo ano agrícola',
@@ -42,13 +42,13 @@ export default function AgriculturalYearFormPage() {
                 name: 'planting_date',
                 label: 'Data plantio',
                 type: FORM_FIELD_TYPES.DATE,
-                defaultValue: null
+                // defaultValue: null
             },
             {
                 name: 'hasvest_date',
                 label: 'Data colheita',
                 type: FORM_FIELD_TYPES.DATE,
-                defaultValue: null
+                // defaultValue: null
             },
         ],
         buttons: DEFAULT_BUTTON_SET

@@ -7,11 +7,11 @@ import {PlantingType} from "../form/options";
 export default function AgriculturalYearListPage (){
     const [data, setData] = useState([]);
     const columns = [
-        {
-            name: "plot",
-            label: "Talhão",
-            options: {customBodyRender: (value)=>(<span>{value?.identifier}</span>)}
-        },
+        // {
+        //     name: "plot",
+        //     label: "Talhão",
+        //     options: {customBodyRender: (value)=>(<span>{value?.identifier}</span>)}
+        // },
         {
             name: "planting_type",
             label: "Tipo de plantio",

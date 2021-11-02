@@ -47,7 +47,6 @@ export default function LoginPage({useAuth}) {
 
     const onSubmit = async (data) => {
         let response = await ApiService.post(data, 'login/');
-        debugger
         if (response?.status !== 200) {
 
             return

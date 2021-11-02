@@ -22,7 +22,7 @@ export default function SelectField(
                 defaultValue={defaultValue}
                 onChange={(e, v) => {
                     // if (!v) v.value = {};
-                    setValue(name, optionValue ? v[optionValue] : v);
+                    setValue(name, optionValue && v?.hasOwnProperty(optionValue) ? v[optionValue] : v);
                     setValueSelect(v || []);
                 }}
                 id={name}

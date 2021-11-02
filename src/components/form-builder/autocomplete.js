@@ -22,10 +22,8 @@ export default function AutoCompleteField(
     watch,
     label,
     name,
-    placeholder,
     path,
     setValue,
-    register,
     validators={},
     control,
     errors
