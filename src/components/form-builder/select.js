@@ -3,11 +3,17 @@ import TextField from '@material-ui/core/TextField';
 import Autocomplete from '@material-ui/lab/Autocomplete';
 import {Box} from "@material-ui/core";
 
-export default function SelectField({watch, label, options, setValue, name, defaultValue}) {
-    const [value, setValueSelect] = useState(true);
+export default function SelectField(
+    {
+        watch, label, options, setValue, name, errors, optionValue='value', optionTitle='title', defaultValue=true
+    }) {
+    const [value, setValueSelect] = useState(watch(name) || defaultValue);
 
     useEffect(()=>{
-        setValueSelect(options.filter(option => option.value === watch(name))[0])
+        const val = options.filter(option => option[optionValue] === watch(name));
+        if (val.length > 0)
+            setValueSelect(val[0]);
+
     },[])
 
     return (<Box>
@@ -15,17 +21,23 @@ export default function SelectField({watch, label, options, setValue, name, defa
                 value={value}
                 defaultValue={defaultValue}
                 onChange={(e, v) => {
-                    setValue(name, v?.value);
-                    setValueSelect(v);
+                    // if (!v) v.value = {};
+                    setValue(name, optionValue ? v[optionValue] : v);
+                    setValueSelect(v || []);
                 }}
                 id={name}
                 options={options}
-                getOptionLabel={(option) => option.title}
+                getOptionLabel={(option) => String(option[optionTitle] || '')}
                 fullWidth
-                renderInput={(params) => <TextField {...params} label={label} variant="outlined" />}
+                renderInput={(params) => <TextField
+                    {...params}
+                    label={label}
+                    error={!!errors[name]}
+                    helperText={errors[name]?.message}
+                    variant="outlined"
+                />}
             /> }
 
-    </Box>
-
+        </Box>
     );
 }

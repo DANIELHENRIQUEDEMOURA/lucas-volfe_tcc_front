@@ -19,7 +19,7 @@ import {useHistory, useLocation} from "react-router-dom";
 import ApiService from "../../service";
 import SnackBarComponent from "../shared/snack-bar";
 
-function useQuery() {
+export function useQuery() {
     return new URLSearchParams(useLocation().search);
 }
 
@@ -31,7 +31,7 @@ function useQuery() {
  * @param json field 
  * @returns Renderable field component.
  */
-export default function FormBuilderComponent({form, title}) {
+export default function FormBuilderComponent({form, title, }) {
     const [render, setRender] = useState(false);
     const [openSnackBar, setOpenSnackBar] = useState(false);
     const { control, register, handleSubmit, watch, setValue, reset, formState: { errors } } = useForm();
@@ -63,7 +63,7 @@ export default function FormBuilderComponent({form, title}) {
     }
     
     const handleSubmitError = (error) => {
-        setSeveritySnackBar('danger');
+        setSeveritySnackBar('error');
         setOpenSnackBar(true);
     }
 
@@ -80,9 +80,6 @@ export default function FormBuilderComponent({form, title}) {
     const renderFields = () => {
         var fields = [];
         for (let field of form.fields) {
-
-            // field.defaultValue = watch(field.name) || field.defaultValue;
-
             fields.push(<FormFieldComponent
                 key={field?.name}
                 setValue={setValue}
@@ -111,8 +108,7 @@ export default function FormBuilderComponent({form, title}) {
             setRender(true);
 
         return reset()
-    },[]);
-
+    },[form]);
     return (
         <Box width={1} display={'flex'} justifyContent={'center'}>
             <Box maxWidth={1000}>

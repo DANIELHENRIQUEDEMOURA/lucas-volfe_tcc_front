@@ -11,6 +11,7 @@ import {makeStyles} from "@material-ui/core/styles";
 import AutoCompleteField from "./autocomplete";
 import {Autocomplete} from "@material-ui/lab";
 import SelectField from "./select";
+import DatePickerField from "./datepicker";
 
 export const FORM_FIELD_TYPES = {
     SELECT: 'select',
@@ -42,6 +43,8 @@ export default function FormFieldComponent({field, register, errors, setValue, w
     const renderFields = () => {
 
         if(field === undefined || field.length < 1) return (<Alert severity="info">Não há campos configurados para esse formulário.</Alert>);
+        if (field.hasOwnProperty('onChange'))
+            field?.onChange(watch, setValue);
 
         switch (field.type) {
             case FORM_FIELD_TYPES.TEXT:
@@ -80,18 +83,7 @@ export default function FormFieldComponent({field, register, errors, setValue, w
     const renderDateField = () => {
         return (
             <Grid item xs={12} sm={4} lg={3}>
-                <MuiPickersUtilsProvider utils={DateFnsUtils} locale={ptBR}>
-                    <KeyboardDatePicker
-                        disabled={field.readOnly}
-                        variant={'inline'}
-                        inputVariant="outlined"
-                        format="dd/MM/yyyy"
-                        label={field.label || field.name}
-                        value={watch(field.name)}
-                        onChange={(date, value) => setValue(field.name, date)}
-                        className={classes.w100}
-                    />
-                </MuiPickersUtilsProvider>
+                <DatePickerField {...field} watch={watch} setValue={setValue} />
             </Grid>
         );
     }
@@ -102,7 +94,9 @@ export default function FormFieldComponent({field, register, errors, setValue, w
                 <AutoCompleteField
                     setValue={setValue}
                     watch={watch}
+                    control={control}
                     register={register}
+                    errors={errors}
                     {...field}/>
             </Grid>
         );
@@ -111,17 +105,7 @@ export default function FormFieldComponent({field, register, errors, setValue, w
     const selectField = () => {
         return (
             <Grid item xs={12} sm={4} lg={3}>
-                <SelectField watch={watch} {...field} setValue={setValue}/>
-                {/*<Autocomplete*/}
-                {/*    value={watch(field.name)}*/}
-                {/*    // value={field?.options.filter(option => option.value === watch(field.name))[0]}*/}
-                {/*    onChange={(e, value) => setValue(field.name, value?.value)}*/}
-                {/*    id={field.name}*/}
-                {/*    options={field.options}*/}
-                {/*    getOptionLabel={(option) => option.title}*/}
-                {/*    fullWidth*/}
-                {/*    renderInput={(params) => <TextField {...params} label={field.label} variant="outlined" />}*/}
-                {/*/>*/}
+                <SelectField watch={watch} {...field} setValue={setValue} errors={errors}/>
             </Grid>
         )
     }

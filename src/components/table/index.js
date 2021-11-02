@@ -20,7 +20,6 @@ const ToDecimal = (value) => Number(value).toLocaleString('pt-BR', {
 });
 
 export const FormatDate = (value) => value ? format(value, 'DD/MM/YYYY'):null;
-// export const FormatDate = (value) => value ? moment(value).format('DD/MM/YYYY'):null;
 
 export const BooleanColumn = (value) => (<Switch checked={value} color={'primary'}/>);
 export const CurrencyColumn = (value) => (<span>R$ {ToDecimal(value)}</span>);

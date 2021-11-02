@@ -10,9 +10,21 @@ import PlotListPage from "./pages/plot/list";
 import GridOnIcon from '@material-ui/icons/GridOn';
 import ImageAspectRatioIcon from '@material-ui/icons/ImageAspectRatio';
 import DashboardIcon from '@material-ui/icons/Dashboard';
+import GroupWorkIcon from '@material-ui/icons/GroupWork';
 import AgriculturalYearFormPage from "./pages/agricultural-year/form";
 import DateRangeIcon from '@material-ui/icons/DateRange';
 import AgriculturalYearListPage from "./pages/agricultural-year/list";
+import GridFormPage from "./pages/grid/form";
+import GridListPage from "./pages/grid/list";
+import PhysicalLabReportFormPage from "./pages/physical-lab-report/form";
+import PhysicalLabReportListPage from "./pages/physical-lab-report/list";
+import BiologicalLabReportFormPage from "./pages/biological-lab-report/form";
+import BiologicalLabReportListPage from "./pages/biological-lab-report/list";
+import BallotIcon from '@material-ui/icons/Ballot';
+import SoilAnalysisFormPage from "./pages/soil-analysis/form";
+import SoilAnalysisListPage from "./pages/soil-analysis/list";
+import TimelineIcon from '@material-ui/icons/Timeline';
+
 
 export const router = [
     {
@@ -56,13 +68,57 @@ export const router = [
     },
 
     {
-        path: '/form/chemical-analysis',
+        path: '/form/grid',
+        component: <GridFormPage />
+    },
+    {
+        path: '/list/grid',
+        text: 'Grid',
+        icon: <GridOnIcon />,
+        component: <GridListPage />
+    },
+
+    {
+        path: '/form/physical-lab-report',
+        component: <PhysicalLabReportFormPage />
+    },
+    {
+        path: '/list/physical-lab-report',
+        text: 'Laudo laboratório físico',
+        icon: <GroupWorkIcon />,
+        component: <PhysicalLabReportListPage />
+    },
+
+    {
+        path: '/form/biological-lab-report',
+        component: <BiologicalLabReportFormPage />
+    },
+    {
+        path: '/list/biological-lab-report',
+        text: 'Laudo laboratório biológico',
+        icon: <BallotIcon />,
+        component: <BiologicalLabReportListPage />
+    },
+
+    {
+        path: '/form/chemical-lab-report',
         component: <ChemicalAnalysisFormPage />
     },
     {
-        path: '/list/chemical-analysis',
-        text: 'Aálise Química',
+        path: '/list/chemical-lab-report',
+        text: 'Laudo laboratório químico',
         icon: <AssessmentIcon />,
         component: <ChemicalAnalysisListPage />
-    }
+    },
+
+    {
+        path: '/form/soil-analysis',
+        component: <SoilAnalysisFormPage />
+    },
+    {
+        path: '/list/soil-analysis',
+        text: 'Análise Solo',
+        icon: <TimelineIcon />,
+        component: <SoilAnalysisListPage />
+    },
 ]
