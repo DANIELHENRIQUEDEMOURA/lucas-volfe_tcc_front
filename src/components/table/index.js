@@ -28,7 +28,7 @@ export const DateColumn = (value) => FormatDate(value);
 export const OptionsColumn = (value, options) => (options.filter(op=>op.value === value)[0]?.title);
 
 const TableComponent = ({
-    title, data, columns, canDelete=true, enableEditAction=true,
+    title, data, columns, canDelete=true, enableEditAction=true, customAction
 }) => {
     const classes = useStyles();
     const [dataTable, setDataTable] = useState([]);
@@ -37,6 +37,7 @@ const TableComponent = ({
     const location = useLocation();
     let history = useHistory();
     let path = history?.location?.pathname.slice(6);
+    customAction = customAction??{"action": null, "icon": null,"label": null};
 
     const deleteItemAction = async (listIds) => {
         for (let index in listIds)
@@ -57,9 +58,9 @@ const TableComponent = ({
                 data={dataTable}
                 deleteItemAction={deleteItemAction}
                 enableEditAction={enableEditAction}
-                enableCustomAction={null}
-                customActionIcon={null}
-                customActionLabel={null}
+                enableCustomAction={customAction.action}
+                customActionIcon={customAction.icon}
+                customActionLabel={customAction.label}
             />
     }
 

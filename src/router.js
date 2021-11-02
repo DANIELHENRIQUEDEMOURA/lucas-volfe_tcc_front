@@ -23,6 +23,8 @@ import BiologicalLabReportListPage from "./pages/biological-lab-report/list";
 import BallotIcon from '@material-ui/icons/Ballot';
 import SoilAnalysisFormPage from "./pages/soil-analysis/form";
 import SoilAnalysisListPage from "./pages/soil-analysis/list";
+import RecommendationReportPage from "./pages/recommendation/report";
+import RecommendationListPage from "./pages/recommendation/list";
 import TimelineIcon from '@material-ui/icons/Timeline';
 import PausePresentationIcon from '@material-ui/icons/PausePresentation';
 import RecommendationPage from "./pages/recommendation";
@@ -113,20 +115,31 @@ export const router = [
     },
 
     {
+        path: '/form/soil-analysis',
+        component: <SoilAnalysisFormPage />
+    },
+    {
+        path: '/list/soil-analysis',
+        text: 'Análise Solo',
+        icon: <TimelineIcon />,
+        component: <SoilAnalysisListPage />
+    },
+
+
+    {
         path: '/recommendation',
         text: 'Recomendação',
         icon: <PausePresentationIcon />,
         component: <RecommendationPage />
     },
-
-    // {
-    //     path: '/form/soil-analysis',
-    //     component: <SoilAnalysisFormPage />
-    // },
-    // {
-    //     path: '/list/soil-analysis',
-    //     text: 'Análise Solo',
-    //     icon: <TimelineIcon />,
-    //     component: <SoilAnalysisListPage />
-    // },
+    {
+        path: '/report/recommendation',
+        component: <RecommendationReportPage />
+    },
+    {
+        path: '/list/recommendation',
+        text: 'Recomendações',
+        icon: <BallotIcon />,
+        component: <RecommendationListPage />
+    },
 ]
