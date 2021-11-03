@@ -11,7 +11,7 @@ export default function ChemicalAnalysisListPage (){
         {name: 'name_lab', label: 'Nome do laboratório'},
         {name: 'register_date', label: 'Data de registro'},
         {name: 'analysis_date', label: 'Data análise'},
-        {name: 'number_lab', label: 'Número laboratório'},
+        // {name: 'number_lab', label: 'Número laboratório'}, redundante esse aqui ele é o mesmo que o de baixo
         {name: 'report_number_lab', label: "número de relatório do laboratório"},
         {name: 'sample_number_lab', label: "número da amostra do laboratório"},
     ];

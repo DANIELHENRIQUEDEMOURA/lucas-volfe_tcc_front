@@ -14,7 +14,7 @@ export default function SoilAnalysisFormPage() {
                 name: "grid",
                 label: "Grid",
                 type: FORM_FIELD_TYPES.AUTOCOMPLETE,
-                path: 'plot/search-plot-by-name',
+                path: 'plot/search-by-name',
                 optionKey: 'identifier',
                 validators: {
                     required: validators.required(),

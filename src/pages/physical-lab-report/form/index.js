@@ -10,7 +10,7 @@ export default function PhysicalLabReportFormPage() {
     const [gridOptions, setGridOptions] = useState([]);
 
     const onChangeFarm = useCallback(async (watch, setValue) => {
-        const response = await ApiService.get('grid/search-grid-by-farm',{id: watch('farm').id})
+        const response = await ApiService.get('grid/search-by-farm',{id: watch('farm').id})
         if (response?.status !== 200) return;
         setGridOptions(response.data);
     }, [])
@@ -29,7 +29,7 @@ export default function PhysicalLabReportFormPage() {
                 name: 'farm',
                 label: 'Farm',
                 type: FORM_FIELD_TYPES.AUTOCOMPLETE,
-                path: 'farm/search-farm-by-name',
+                path: 'farm/search-by-name',
                 optionKey: 'name',
                 onChange
             },

@@ -11,7 +11,7 @@ export default function ChemicalAnalysisFormPage() {
     const [gridOptions, setGridOptions] = useState([]);
 
     const onChangeFarm = useCallback(async (watch, setValue) => {
-        const response = await ApiService.get('grid/search-grid-by-farm',{id: watch('farm').id})
+        const response = await ApiService.get('grid/search-by-farm',{id: watch('farm').id})
         if (response?.status !== 200) return;
         setGridOptions(response.data);
     }, [])
@@ -30,7 +30,7 @@ export default function ChemicalAnalysisFormPage() {
                 name: 'farm',
                 label: 'Farm',
                 type: FORM_FIELD_TYPES.AUTOCOMPLETE,
-                path: 'farm/search-farm-by-name',
+                path: 'farm/search-by-name',
                 optionKey: 'name',
                 onChange
             },
@@ -57,11 +57,11 @@ export default function ChemicalAnalysisFormPage() {
                 label: 'Data análise',
                 type: FORM_FIELD_TYPES.DATE
             },
-            {
-                name: 'number_lab',
-                label: 'Número laboratório',
-                type: FORM_FIELD_TYPES.TEXT
-            },
+            // { reduntande esse aqui, ele é o mesmo que o de baixo
+            //     name: 'number_lab',
+            //     label: 'Número laboratório',
+            //     type: FORM_FIELD_TYPES.TEXT
+            // },
             {
                 name: 'report_number_lab',
                 label: "número de relatório do laboratório",

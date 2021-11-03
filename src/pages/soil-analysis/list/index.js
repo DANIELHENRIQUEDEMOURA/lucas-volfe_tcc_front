@@ -12,7 +12,7 @@ export default function SoilAnalysisListPage () {
         {
             name: "grid",
             label: "Grid",
-            options: {customBodyRender: (value)=>(<span>{value?.name}</span>)}
+            options: {customBodyRender: (value)=>(<span>{value?.identifier}</span>)}
         },
         {
             name: "physical_lab_report",
@@ -32,7 +32,7 @@ export default function SoilAnalysisListPage () {
         {
             name: "agricultural_year",
             label: "Ano Agrícola",
-            options: {customBodyRender: (value)=>(<span>{value?.name}</span>)}
+            options: {customBodyRender: (value)=>(<span>{value?.seed + ' - ' + value?.planting_date}</span>)}
         },
         {
             name: "register_date",

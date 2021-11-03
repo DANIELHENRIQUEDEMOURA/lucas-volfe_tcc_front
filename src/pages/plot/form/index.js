@@ -22,14 +22,14 @@ export default function PlotFormPage() {
                 name: 'agricultural_year',
                 label: 'Ano Agrícola',
                 type: FORM_FIELD_TYPES.AUTOCOMPLETE,
-                path: 'agricultural-year/search-by-name',
+                path: 'agricultural-year/search-by-user',
                 optionKey: 'name'
             },
             {
                 name: 'farm',
                 label: 'Propriedade',
                 type: FORM_FIELD_TYPES.AUTOCOMPLETE,
-                path: 'farm/search-farm-by-name',
+                path: 'farm/search-by-name',
                 optionKey: 'name'
             },
             {

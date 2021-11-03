@@ -3,3 +3,7 @@ export const PlantingType = [
     {title: 'Safrinha', value: 'off-season'},
 
 ];
+
+export const Seeds = [
+    {title: 'Milho', value: 'corn'},
+]
