@@ -2,35 +2,66 @@ import * as React from 'react';
 import {useCallback, useEffect, useState} from "react";
 import TableComponent from "../../../components/table";
 import ApiService from "../../../service";
+import PieChartIcon from "@material-ui/icons/PieChart";
+import {useHistory} from "react-router-dom";
 
-export default function SoilAnalysisListPage (){
+export default function SoilAnalysisListPage () {
     const [data, setData] = useState([]);
+    let history = useHistory();
     const columns = [
         {
             name: "grid",
             label: "Grid",
+            options: {customBodyRender: (value)=>(<span>{value?.name}</span>)}
         },
         {
             name: "physical_lab_report",
             label: "Análise Física",
+            options: {customBodyRender: (value)=>(<span>{value?.name}</span>)}
         },
         {
             name: "biological_lab_report",
             label: "Análise Biológica",
+            options: {customBodyRender: (value)=>(<span>{value?.name}</span>)}
         },
         {
             name: "chemical_lab_report",
             label: "Análise Química",
+            options: {customBodyRender: (value)=>(<span>{value?.name}</span>)}
         },
         {
             name: "agricultural_year",
             label: "Ano Agrícola",
+            options: {customBodyRender: (value)=>(<span>{value?.name}</span>)}
         },
         {
             name: "register_date",
             label: "Data de registro",
         }
     ];
+
+    const customAction = {
+        "action": async (listIds, values) => {
+            for (let index in listIds) {
+                let itemId = listIds[index];
+                let recommendationData = {
+                    "soil_analysis": {
+                        "id": itemId
+                    },
+                    "npk": "",
+                    "iqs": "",
+                    "soil_class": "",
+                    "date": (new Date(Date.now())).toLocaleDateString()
+                }
+                let response = await ApiService.post(recommendationData, 'recommendation/')
+                if (response?.status === 200) {
+                    history.push(history.location.pathname.replace('list', 'report')+`?id=${itemId}`);
+                }
+            }
+        },
+        "icon": (<PieChartIcon/>),
+        "label": "Gerar Relatório"
+    };
 
     const getData = useCallback(async () => {
         let response = await ApiService.get('soil-analysis/')
@@ -47,5 +78,6 @@ export default function SoilAnalysisListPage (){
         columns={columns}
         data={data}
         title={'Análises de solo'}
+        customAction={customAction}
     />
 }

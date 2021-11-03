@@ -197,7 +197,7 @@ export default function TemplateComponent({useAuth, content}) {
                 <Divider />
                 <List>
                     {router.map((item, index) => {
-                        if(item.path.includes('form') || item.path === '/') return;
+                        if(!item.path.includes('list') || item.path === '/') return;
                         return (
                             <ListItem
                                 button

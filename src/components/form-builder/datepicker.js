@@ -1,7 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import TextField from '@material-ui/core/TextField';
-import Autocomplete from '@material-ui/lab/Autocomplete';
-import {Box} from "@material-ui/core";
 import DateFnsUtils from "@date-io/date-fns";
 import {ptBR} from "date-fns/locale";
 import {KeyboardDatePicker, MuiPickersUtilsProvider} from "@material-ui/pickers";

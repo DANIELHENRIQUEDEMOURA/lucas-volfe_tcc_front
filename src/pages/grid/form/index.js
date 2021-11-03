@@ -13,7 +13,7 @@ export default function GridFormPage() {
             {
                 name: 'identifier',
                 label: 'Identiicador',
-                type: FORM_FIELD_TYPES.NUMBER
+                type: FORM_FIELD_TYPES.TEXT
             },
             {
                 name: 'plot',

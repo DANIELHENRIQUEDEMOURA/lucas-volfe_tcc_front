@@ -8,7 +8,7 @@ import {useHistory} from "react-router-dom";
 import CustomDialog from "../../shared/dialog";
 import ApiService from "../../../service";
 
-const CustomToolbarSelect = ({customActionLabel, deleteItemAction, selectedRows, data, editAction=true, customAction,
+const CustomToolbarSelect = ({customActionLabel, deleteItemAction, selectedRows, data, enableEditAction=true, enableCustomAction,
                                  customActionIcon,  canDelete=true}) => {
 
     const [openDeletedDialog, setOpenDeletedDialog] = useState(false);
@@ -35,7 +35,7 @@ const CustomToolbarSelect = ({customActionLabel, deleteItemAction, selectedRows,
                 history.push(history.location.pathname.replace('list', 'form')+`?id=${listIds[0]}`);
                 break;
             case 3: // CUSTOM
-                customAction(listIds, values)
+                enableCustomAction(listIds, values)
                 break;
             default:
                 return
@@ -49,13 +49,13 @@ const CustomToolbarSelect = ({customActionLabel, deleteItemAction, selectedRows,
 
     return (
         <div>
-            {customAction ? <Tooltip title={customActionLabel}>
+            {enableCustomAction ? <Tooltip title={customActionLabel}>
                 <IconButton onClick={()=>handleClick(3)}>
                     {customActionIcon ? customActionIcon : <PriorityHighIcon />}
                 </IconButton>
             </Tooltip>: null}
 
-            {selectedRows.data.length === 1 && editAction ? <Tooltip title={"Editar"}>
+            {selectedRows.data.length === 1 && enableEditAction ? <Tooltip title={"Editar"}>
                 <IconButton onClick={()=>handleClick(2)}>
                     <EditIcon />
                 </IconButton>

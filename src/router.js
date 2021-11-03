@@ -23,8 +23,10 @@ import BiologicalLabReportListPage from "./pages/biological-lab-report/list";
 import BallotIcon from '@material-ui/icons/Ballot';
 import SoilAnalysisFormPage from "./pages/soil-analysis/form";
 import SoilAnalysisListPage from "./pages/soil-analysis/list";
+import RecommendationListPage from "./pages/recommendation/list";
 import TimelineIcon from '@material-ui/icons/Timeline';
-
+import PausePresentationIcon from '@material-ui/icons/PausePresentation';
+import RecommendationPage from "./pages/recommendation";
 
 export const router = [
     {
@@ -46,17 +48,6 @@ export const router = [
     },
 
     {
-        path: '/form/plot',
-        component: <PlotFormPage />
-    },
-    {
-        path: '/list/plot',
-        text: 'Talhão',
-        icon: <ImageAspectRatioIcon />,
-        component: <PlotListPage />
-    },
-
-    {
         path: '/form/agricultural-year',
         component: <AgriculturalYearFormPage />
     },
@@ -65,6 +56,17 @@ export const router = [
         text: 'Ano Agrícola',
         icon: <DateRangeIcon />,
         component: <AgriculturalYearListPage />
+    },
+    {
+        path: '/form/plot',
+        component: <PlotFormPage />
+    },
+
+    {
+        path: '/list/plot',
+        text: 'Talhão',
+        icon: <ImageAspectRatioIcon />,
+        component: <PlotListPage />
     },
 
     {
@@ -120,5 +122,18 @@ export const router = [
         text: 'Análise Solo',
         icon: <TimelineIcon />,
         component: <SoilAnalysisListPage />
+    },
+
+    {
+        path: '/report/recommendation',
+        text: 'Recomendação',
+        icon: <PausePresentationIcon />,
+        component: <RecommendationPage />
+    },
+    {
+        path: '/list/recommendation',
+        text: 'Recomendações',
+        icon: <BallotIcon />,
+        component: <RecommendationListPage />
     },
 ]

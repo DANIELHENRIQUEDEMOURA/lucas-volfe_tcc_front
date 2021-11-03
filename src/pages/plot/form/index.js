@@ -19,6 +19,13 @@ export default function PlotFormPage() {
         action: 'save-home',
         fields: [
             {
+                name: 'agricultural_year',
+                label: 'Ano Agrícola',
+                type: FORM_FIELD_TYPES.AUTOCOMPLETE,
+                path: 'agricultural-year/search-by-name',
+                optionKey: 'name'
+            },
+            {
                 name: 'farm',
                 label: 'Propriedade',
                 type: FORM_FIELD_TYPES.AUTOCOMPLETE,
@@ -31,7 +38,7 @@ export default function PlotFormPage() {
                 validators: {
                     required: validators.required(),
                 },
-                type: FORM_FIELD_TYPES.NUMBER
+                type: FORM_FIELD_TYPES.TEXT
             },
             {
                 name: 'area_hectare',
