@@ -1,80 +1,47 @@
-import React, {useCallback, useState} from 'react';
-import {Box, Button, Grid, TextField} from "@material-ui/core";
-import FormBuilderComponent from "../../components/form-builder";
-import {FORM_FIELD_TYPES} from "../../components/form-builder/fields";
-import validators from "../../components/form-builder/validators";
-import {DEFAULT_BUTTON_SET, FORM_BUTTON_TYPES} from "../../components/form-builder/buttons";
-import ApiService from "../../service";
+import React, {useCallback, useState, useEffect} from 'react';
+import { useHistory, useLocation } from "react-router-dom";
+import { Grid } from "@material-ui/core";
 import ChemicalRecommendation from "./chemical-recommendation";
 import NpkRecommendation from "./npk-recommendation/npk-recommendation";
+import IqsRecommendation from "./soil-recommendation/iqs-recommendation";
+import SoilClassDefinition from "./soil-recommendation/soil-class-definition";
+import ApiService from "../../service/index";
+
+export function useQuery() {
+    return new URLSearchParams(useLocation().search);
+}
 
 export default function RecommendationPage() {
-    const [gridOptions, setGridOptions] = useState([]);
+    const [dataToShow, setDataToShow] = useState({"npk": {}, "iqs":{}, "soil_class":{}});
 
-    const onChangeFarm = useCallback(async (watch, setValue) => {
-        const response = await ApiService.get('grid/search-grid-by-farm',{id: watch('farm').id})
-        if (response?.status !== 200) return;
-        setGridOptions(response.data);
-    }, [])
+    let history = useHistory();
+    let query = useQuery();
+    const path = history?.location?.pathname.slice(8);
+    const objectId = query.get('id');
 
-    const getRecommendation = useCallback(async (data) => {
-        console.log(data, data?.grid?.id)
-        const response = await ApiService.get('grid/recommendation/'+ data?.grid?.id)
-        if (response?.status !== 200) return;
-    }, [])
+    const getDataToShow = useCallback(async (id) => {
+        const response = await ApiService.get(`${path}/${id}/`);
+        if (response?.status == 200)
+            setDataToShow(response.data);
+    },[])
 
-    const onChange = (watch, setValue)=>{
-        if(watch('farm'))
-            onChangeFarm(watch, setValue);
-    }
-
-    const formMock = {
-        id: 'form',
-        name: 'form',
-        action: 'save-home',
-        fields: [
-            {
-                name: 'farm',
-                label: 'Farm',
-                type: FORM_FIELD_TYPES.AUTOCOMPLETE,
-                path: 'farm/search-farm-by-name',
-                optionKey: 'name',
-                onChange
-            },
-            {
-                name: 'grid',
-                label: 'Grid',
-                type: FORM_FIELD_TYPES.SELECT,
-                options: gridOptions,
-                optionValue: false,
-                optionTitle: 'identifier',
-                validators: {
-                    required: validators.required(),
-                },
-            },
-        ],
-        buttons: [{
-            name: 'submit',
-            label: 'Enviar',
-            type: FORM_BUTTON_TYPES.SUBMIT,
-        }]
-    }
+    useEffect(()=>{
+        if (objectId)
+            getDataToShow(objectId);
+    }, [getDataToShow]);
 
     return <Grid container spacing={2}>
-        <Grid xs={12}>
-            <Box mb={2}>
-                <FormBuilderComponent
-                    title={'Selecione o grid'}
-                    form={formMock}
-                    onSubmit={(data)=>getRecommendation(data)}
-                />
-            </Box>
+        <Grid item xs={12}>
+            <NpkRecommendation data={dataToShow.npk}/>
         </Grid>
         <Grid item xs={12}>
-            <NpkRecommendation />
+            <ChemicalRecommendation data={dataToShow.npk}/>
         </Grid>
         <Grid item xs={12}>
-            <ChemicalRecommendation />
+            <IqsRecommendation data={dataToShow.iqs}/>
+        </Grid>
+        <Grid item xs={12}>
+            <SoilClassDefinition data={dataToShow.soil_class}/>
         </Grid>
     </Grid>
 }

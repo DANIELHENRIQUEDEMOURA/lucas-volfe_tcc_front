@@ -23,7 +23,6 @@ import BiologicalLabReportListPage from "./pages/biological-lab-report/list";
 import BallotIcon from '@material-ui/icons/Ballot';
 import SoilAnalysisFormPage from "./pages/soil-analysis/form";
 import SoilAnalysisListPage from "./pages/soil-analysis/list";
-import RecommendationReportPage from "./pages/recommendation/report";
 import RecommendationListPage from "./pages/recommendation/list";
 import TimelineIcon from '@material-ui/icons/Timeline';
 import PausePresentationIcon from '@material-ui/icons/PausePresentation';
@@ -125,16 +124,11 @@ export const router = [
         component: <SoilAnalysisListPage />
     },
 
-
     {
-        path: '/recommendation',
+        path: '/report/recommendation',
         text: 'Recomendação',
         icon: <PausePresentationIcon />,
         component: <RecommendationPage />
-    },
-    {
-        path: '/report/recommendation',
-        component: <RecommendationReportPage />
     },
     {
         path: '/list/recommendation',
