@@ -4,6 +4,7 @@ import TableComponent, {OptionsColumn} from "../../../components/table";
 import ApiService from "../../../service";
 import VisibilityIcon from "@material-ui/icons/Visibility";
 import {useHistory} from "react-router-dom";
+import RecommendationPage from "../index";
 
 export default function RecommendationReportPage (){
     const [data, setData] = useState([]);
@@ -56,12 +57,13 @@ export default function RecommendationReportPage (){
         "label": "Visualizar Relatório"
     }
 
+    return <RecommendationPage />
 
-    return <TableComponent
-        columns={columns}
-        data={data}
-        title={'Recomendações'}
-        enableEditAction={false}
-        customAction={customAction}
-    />
+    // return <TableComponent
+    //     columns={columns}
+    //     data={data}
+    //     title={'Recomendações'}
+    //     enableEditAction={false}
+    //     customAction={customAction}
+    // />
 }

@@ -12,7 +12,7 @@ const useStyles = makeStyles((theme) => ({
 
 export default function SoilClassBar({indexClass, chipLabel}) {
     const classes = useStyles();
-    indexClass = indexClass.replace(' ', '-');
+    indexClass = indexClass?.replace(' ', '-');
 
     return (
         <Box width={1}>

@@ -31,7 +31,7 @@ export function useQuery() {
  * @param json field 
  * @returns Renderable field component.
  */
-export default function FormBuilderComponent({form, title, onSubmit}) {
+export default function FormBuilderComponent({form, title, onSubmit, elevation=2}) {
     const [render, setRender] = useState(false);
     const [openSnackBar, setOpenSnackBar] = useState(false);
     const { control, register, handleSubmit, watch, setValue, reset, formState: { errors } } = useForm();
@@ -117,7 +117,7 @@ export default function FormBuilderComponent({form, title, onSubmit}) {
         <Box width={1} display={'flex'} justifyContent={'center'}>
             <Box width={1} maxWidth={1000}>
                 {!render && <LinearProgress />}
-                <Card>
+                <Card elevation={elevation}>
                     <CardContent>
                         <Box mb={2}>
                             <Typography component="h1" variant="h5">

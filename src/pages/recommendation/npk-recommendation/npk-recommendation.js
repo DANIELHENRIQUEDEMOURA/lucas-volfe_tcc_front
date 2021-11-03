@@ -1,15 +1,26 @@
-import React from 'react';
-import {Box, Card, CardContent, Grid, Typography} from "@material-ui/core";
+import React, {useCallback, useState} from 'react';
+import {Box, Card, CardContent, Grid, Tab, Tabs, Typography} from "@material-ui/core";
 import {FORM_FIELD_TYPES} from "../../../components/form-builder/fields";
 import validators from "../../../components/form-builder/validators";
 import {FORM_BUTTON_TYPES} from "../../../components/form-builder/buttons";
 import FormBuilderComponent from "../../../components/form-builder";
-import {nitrogenOptions, phosphateOptions, potashOptions} from "./options";
+import {nitrogenOptions, organicFertilizerOptions, phosphateOptions, potashOptions} from "./options";
+import ApiService from "../../../service";
+
+function a11yProps(index) {
+    return {
+        id: `simple-tab-${index}`,
+        'aria-controls': `simple-tabpanel-${index}`,
+    };
+}
 
 export default function NpkRecommendation({}) {
-    const formMock = {
-        id: 'form',
-        name: 'form',
+    const [npkValue, setNpkValue] = useState();
+    const [tabValue, setTabValue] = useState(0);
+
+    const fertilizers = {
+        id: 'fertilizers',
+        name: 'fertilizers',
         action: 'save-home',
         fields: [
             {
@@ -47,37 +58,118 @@ export default function NpkRecommendation({}) {
         }]
     }
 
-    return (
-        <Grid container spacing={2} alignItems={'stretch'}>
-            <Grid item xs={5}>
-                <FormBuilderComponent
-                    onSubmit={(data)=>console.log(data)}
-                    title={'Adubação Orgânica'}
-                    form={formMock} />
-            </Grid>
-            <Grid item xs={7}>
-                <Card style={{height: '100%'}}>
-                    <CardContent>
-                        <Grid container>
-                            <Grid item xs={6}>
-                                <Box mb={2}>
-                                    <Typography variant={'h5'}>Recomendação NPK</Typography>
-                                </Box>
-                                <Typography>Calcário Magnesiano: 1,87 T/ha</Typography>
-                                <Typography>NPK (9-33-12): 333 Kg</Typography>
-                            </Grid>
-                            <Grid item xs={6}>
-                                <Box mb={2}>
-                                    <Typography variant={'h5'}>Nutrientes Orgânicos</Typography>
-                                </Box>
-                                <Typography>Calcário Magnesiano: 1,87 T/ha</Typography>
-                                <Typography>NPK (9-33-12): 333 Kg</Typography>
-                            </Grid>
-                        </Grid>
+    const organic = {
+        id: 'organic',
+        name: 'organic',
+        action: 'save-home',
+        fields: [
+            {
+                name: 'organic_fertilizer_type',
+                label: 'Tipo de fertilizante orgânico',
+                type: FORM_FIELD_TYPES.SELECT,
+                options: organicFertilizerOptions,
+                validators: {
+                    required: validators.required(),
+                },
+            },
+            {
+                name: 'dry_matter',
+                label: 'Matéria seca',
+                type: FORM_FIELD_TYPES.NUMBER,
+                validators: {
+                    required: validators.required(),
+                },
+            },
+            {
+                name: 'p2o5_dry_matter',
+                label: 'Matéria seca P2O5',
+                type: FORM_FIELD_TYPES.NUMBER,
+                validators: {
+                    required: validators.required(),
+                },
+            },
+            {
+                name: 'k2o_dry_matter',
+                label: 'Matéria seca K2O',
+                type: FORM_FIELD_TYPES.NUMBER,
+                validators: {
+                    required: validators.required(),
+                },
+            },
+            {
+                name: 'n_dry_matter',
+                label: 'Matéria seca N',
+                type: FORM_FIELD_TYPES.NUMBER,
+                validators: {
+                    required: validators.required(),
+                },
+            },
+        ],
+        buttons: [{
+            name: 'submit',
+            label: 'Enviar',
+            type: FORM_BUTTON_TYPES.SUBMIT,
+        }]
+    }
 
-                    </CardContent>
-                </Card>
-            </Grid>
-        </Grid>
+    const onSubmit = useCallback(async (data) => {
+        data.soilAnalysisId = 2;
+        const response = await ApiService.post(data, 'organic-recommendation/');
+        if (response?.status !== 200) return;
+        setNpkValue(response.data);
+    }, [])
+
+    return (
+        <Card>
+            <CardContent>
+                <Grid container spacing={2} alignItems={'stretch'}>
+                    <Grid item xs={12}>
+                        <Tabs value={tabValue} onChange={(event, newValue)=>setTabValue(newValue)}>
+                            <Tab label="Fertilizantes mineriais" {...a11yProps(0)} />
+                            <Tab label="Adubação Orgânica" {...a11yProps(1)} />
+                        </Tabs>
+
+                        <FormBuilderComponent
+                            onSubmit={(data)=>onSubmit(data)}
+                            form={tabValue === 0 ? fertilizers : organic}
+                            elevation={0}
+                        />
+                    </Grid>
+                    <Grid item xs={12}>
+                        <Card style={{height: '100%'}} elevation={0}>
+                            <CardContent>
+                                <Grid container spacing={2}>
+                                    <Grid item xs={4}>
+                                        <Box mb={2}>
+                                            <Typography variant={'h5'}>Recomendação NPK</Typography>
+                                        </Box>
+                                        <Typography>Calcário {npkValue?.liming?.limestone_type}: {npkValue?.liming?.total_lime_to_apply_tn_hac} T/ha</Typography>
+                                        <Typography>NPK
+                                            ({npkValue?.npk?.formule}): {npkValue?.npk?.total_tn_hac} Kg</Typography>
+                                    </Grid>
+                                    <Grid item xs={4}>
+                                        <Box mb={2}>
+                                            <Typography variant={'h5'}>Fertilizantes mineriais</Typography>
+                                        </Box>
+                                        <Typography>Sulfato de amônio: 200 kg</Typography>
+                                        <Typography>Cloreto de potássio: 134 kg</Typography>
+                                        <Typography>Super simples: 656 kg</Typography>
+                                    </Grid>
+                                    <Grid item xs={4}>
+                                        <Box mb={2}>
+                                            <Typography variant={'h5'}>Adubação orgânica</Typography>
+                                        </Box>
+                                        <Typography>Sulfato de amônio: 200 kg</Typography>
+                                        <Typography>Cloreto de potássio: 134 kg</Typography>
+                                        <Typography>Super simples: 656 kg</Typography>
+                                    </Grid>
+                                </Grid>
+
+                            </CardContent>
+                        </Card>
+                    </Grid>
+                </Grid>
+            </CardContent>
+        </Card>
     )
 }
