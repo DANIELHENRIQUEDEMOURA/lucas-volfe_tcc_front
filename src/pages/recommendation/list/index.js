@@ -62,6 +62,7 @@ export default function RecommendationReportPage (){
         data={data}
         title={'Recomendações'}
         enableEditAction={false}
+        enableCreateAction={false}
         customAction={customAction}
     />
 }

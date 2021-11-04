@@ -43,6 +43,7 @@ export default function SoilAnalysisListPage () {
     const customAction = {
         "action": async (listIds, values) => {
             for (let index in listIds) {
+                let recommendationPath = 'recommendation';
                 let itemId = listIds[index];
                 let recommendationData = {
                     "soil_analysis": {
@@ -53,9 +54,10 @@ export default function SoilAnalysisListPage () {
                     "soil_class": "",
                     "date": (new Date(Date.now())).toLocaleDateString()
                 }
-                let response = await ApiService.post(recommendationData, 'recommendation/')
-                if (response?.status === 200) {
-                    history.push(history.location.pathname.replace('list', 'report')+`?id=${itemId}`);
+                let response = await ApiService.post(recommendationData, `${recommendationPath}/`)
+                if (response?.status == 200) {
+                    const idRecommendation = response.data.id;
+                    history.push(`/report/${recommendationPath}`+`?id=${idRecommendation}`);
                 }
             }
         },
