@@ -22,7 +22,7 @@ export default function GridFormPage() {
                     required: validators.required(),
                 },
                 type: FORM_FIELD_TYPES.AUTOCOMPLETE,
-                path: 'plot/search-plot-by-name',
+                path: 'plot/search-by-name',
                 optionKey: 'identifier'
             },
             {

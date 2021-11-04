@@ -57,13 +57,12 @@ export default function RecommendationReportPage (){
         "label": "Visualizar Relatório"
     }
 
-    return <RecommendationPage />
-
-    // return <TableComponent
-    //     columns={columns}
-    //     data={data}
-    //     title={'Recomendações'}
-    //     enableEditAction={false}
-    //     customAction={customAction}
-    // />
+    return <TableComponent
+        columns={columns}
+        data={data}
+        title={'Recomendações'}
+        enableEditAction={false}
+        enableCreateAction={false}
+        customAction={customAction}
+    />
 }

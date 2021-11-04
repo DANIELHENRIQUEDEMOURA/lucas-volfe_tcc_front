@@ -28,7 +28,7 @@ export const DateColumn = (value) => FormatDate(value);
 export const OptionsColumn = (value, options) => (options.filter(op=>op.value === value)[0]?.title);
 
 const TableComponent = ({
-    title, data, columns, canDelete=true, enableEditAction=true, customAction
+    title, data, columns, canDelete=true, enableEditAction=true, enableCreateAction=true, customAction
 }) => {
     const classes = useStyles();
     const [dataTable, setDataTable] = useState([]);
@@ -70,9 +70,9 @@ const TableComponent = ({
         <div className={classes.root}>
             <AppBar position="relative">
                 <Toolbar className={classes.appBar}>
-                    <IconButton color="inherit" component={Link} to={location.pathname.replace('list', 'form')}>
+                    {enableCreateAction && (<IconButton color="inherit" component={Link} to={location.pathname.replace('list', 'form')}>
                         <AddIcon />
-                    </IconButton>
+                    </IconButton>)}
                 </Toolbar>
             </AppBar>
             <MUIDataTable

@@ -10,7 +10,7 @@ export default function BiologicalLabReportFormPage() {
     const [gridOptions, setGridOptions] = useState([]);
 
     const onChangeFarm = useCallback(async (watch, setValue) => {
-        const response = await ApiService.get('grid/search-grid-by-farm',{id: watch('farm').id})
+        const response = await ApiService.get('grid/search-by-farm',{id: watch('farm').id})
         if (response?.status !== 200) return;
         setGridOptions(response.data);
     }, [])
@@ -29,7 +29,7 @@ export default function BiologicalLabReportFormPage() {
                 name: 'farm',
                 label: 'Farm',
                 type: FORM_FIELD_TYPES.AUTOCOMPLETE,
-                path: 'farm/search-farm-by-name',
+                path: 'farm/search-by-name',
                 optionKey: 'name',
                 onChange
             },
@@ -50,17 +50,15 @@ export default function BiologicalLabReportFormPage() {
                 type: FORM_FIELD_TYPES.DATE,
                 validators: {
                     required: validators.required(),
-                },
-                defaultValue: new Date()
+                }
             },
             {
                 name: 'register_date',
-                label: "Data do Registro",
+                label: "Data de registo",
                 type: FORM_FIELD_TYPES.DATE,
                 validators: {
                     required: validators.required(),
-                },
-                defaultValue: new Date()
+                }
             },
             {
                 name: 'name_lab',

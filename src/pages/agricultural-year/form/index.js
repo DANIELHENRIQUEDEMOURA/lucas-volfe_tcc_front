@@ -1,8 +1,8 @@
 import * as React from 'react';
-import {FORM_FIELD_TYPES} from "../../../components/form-builder/fields";
-import {DEFAULT_BUTTON_SET} from "../../../components/form-builder/buttons";
+import { FORM_FIELD_TYPES } from "../../../components/form-builder/fields";
+import { DEFAULT_BUTTON_SET } from "../../../components/form-builder/buttons";
 import FormBuilderComponent from "../../../components/form-builder";
-import {PlantingType} from "./options";
+import { PlantingType, Seeds } from "./options";
 import validators from "../../../components/form-builder/validators";
 
 export default function AgriculturalYearFormPage() {
@@ -15,7 +15,7 @@ export default function AgriculturalYearFormPage() {
             //     name: 'plot',
             //     label: 'Talhão',
             //     type: FORM_FIELD_TYPES.AUTOCOMPLETE,
-            //     path: 'plot/search-plot-by-name',
+            //     path: 'plot/search-by-name',
             //     optionKey: 'identifier',
             //     validators: {
             //         required: validators.required(),
@@ -30,7 +30,8 @@ export default function AgriculturalYearFormPage() {
             {
                 name: 'seed',
                 label: 'Semente',
-                type: FORM_FIELD_TYPES.TEXT
+                type: FORM_FIELD_TYPES.SELECT,
+                options: Seeds,
             },
             {
                 name: 'harvested_bags',
@@ -54,5 +55,5 @@ export default function AgriculturalYearFormPage() {
         buttons: DEFAULT_BUTTON_SET
     }
 
-    return <FormBuilderComponent form={formMock} title={'Cadastro de Ano Agrícola'}/>
+    return <FormBuilderComponent form={formMock} title={'Cadastro de Ano Agrícola'} />
 }
