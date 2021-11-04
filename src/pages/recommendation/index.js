@@ -21,14 +21,14 @@ export default function RecommendationPage() {
 
     const getDataToShow = useCallback(async (id) => {
         const response = await ApiService.get(`${path}/${id}/`);
-        if (response?.status == 200)
+        if (response?.status === 200)
             setDataToShow(response.data);
     },[])
 
     useEffect(()=>{
         if (objectId)
             getDataToShow(objectId);
-    }, [getDataToShow]);
+    }, [objectId]);
 
     return <Grid container spacing={2}>
         <Grid item xs={12}>

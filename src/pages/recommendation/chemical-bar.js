@@ -3,6 +3,7 @@ import { makeStyles } from '@material-ui/core/styles';
 import {Box, Chip} from "@material-ui/core";
 
 const useStyles = makeStyles((theme) => ({
+    w24: {width: '24px !important' },
     veryLow: {width: '10%', background: '#ff0023'},
     low: {width: '30%', background: '#ff6e3b'},
     medium: {width: '50%', background: '#fffc74'},
@@ -10,14 +11,18 @@ const useStyles = makeStyles((theme) => ({
     veryHigh: {width: '100%', background: '#33ae67'},
 }));
 
-export default function ChemicalBar({indexClass}) {
+export default function ChemicalBar({indexClass, legend=false}) {
     const classes = useStyles();
+    let classConfigs = [classes[indexClass]]
+
+    if (legend)
+        classConfigs.push(classes.w24)
 
     return (
         <Box width={1}>
             <Chip
                 size={'small'}
-                className={classes[indexClass]}
+                className={classConfigs}
             />
         </Box>
     );

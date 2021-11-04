@@ -17,6 +17,31 @@ export default function ChemicalRecommendation () {
                     Interpretação Química
                 </Typography>
                 <Grid container spacing={2}>
+                    <Grid item xs={12}>
+                        <Grid container spacing={2}>
+                            <Grid item>
+                                <Typography>Muito baixo</Typography>
+                                <ChemicalBar indexClass={'veryLow'} legend />
+                            </Grid>
+                            <Grid item>
+                                <Typography>Baixo</Typography>
+                                <ChemicalBar indexClass={'low'} legend />
+                            </Grid>
+                            <Grid item>
+                                <Typography>Médio</Typography>
+                                <ChemicalBar indexClass={'medium'} legend />
+                            </Grid>
+                            <Grid item>
+                                <Typography>Alto</Typography>
+                                <ChemicalBar indexClass={'high'} legend />
+                            </Grid>
+                            <Grid item>
+                                <Typography>Muito alto</Typography>
+                                <ChemicalBar indexClass={'veryHigh'} legend />
+                            </Grid>
+                        </Grid>
+
+                    </Grid>
                     <Grid item xs={6}>
                         <Typography>Argila (%): 1,00</Typography>
                         <ChemicalBar indexClass={'veryHigh'} />
