@@ -3,7 +3,8 @@ import NumberFormat from "react-number-format";
 import {Grid, TextField} from "@material-ui/core";
 
 const RenderNumberFormatField = ({register, watch, label, name, validators, setValue}) => {
-    const [value, setFieldValue] = useState(watch(name));
+    const [value, setFieldValue] = useState();
+
 
     const NumberFormatCustom = (props) => {
         const { inputRef, onChange, ...other } = props;

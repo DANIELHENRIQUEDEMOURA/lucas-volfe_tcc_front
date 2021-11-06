@@ -106,7 +106,7 @@ export default function FormBuilderComponent({form, title, onSubmit, elevation=2
     }
 
     useEffect(()=>{
-        if (objectId)
+        if (objectId && history?.location?.pathname.slice(5) === 'form')
             getDataToPut(objectId);
         else
             setRender(true);
