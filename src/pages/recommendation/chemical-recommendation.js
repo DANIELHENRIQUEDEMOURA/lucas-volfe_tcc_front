@@ -9,7 +9,19 @@ const data = [
     },
 ];
 
-export default function ChemicalRecommendation () {
+export default function ChemicalRecommendation ({organic_matter_class, clay_class, potassium_class, phosphor_class}) {
+
+    const prepClassifierValue = (value) => {
+        switch (value) {
+            case 'very_low':
+                return 'veryLow';
+            case 'very_high':
+                return 'veryHigh';
+            default:
+                return value;
+        }
+    }
+
     return (
         <Card>
             <CardContent>
@@ -43,20 +55,24 @@ export default function ChemicalRecommendation () {
 
                     </Grid>
                     <Grid item xs={6}>
-                        <Typography>Argila (%): 1,00</Typography>
-                        <ChemicalBar indexClass={'veryHigh'} />
+                        <Typography>Argila:</Typography>
+                        <ChemicalBar indexClass={
+                            clay_class === 1 ? 'veryHigh' :
+                            clay_class === 2 ? 'high' :
+                            clay_class === 3 ? 'medium' : 'low'
+                        } />
                     </Grid>
                     <Grid item xs={6}>
-                        <Typography>Boro (B, mg/dm³): 0,15</Typography>
-                        <ChemicalBar indexClass={'medium'} />
+                        <Typography>Potássio:</Typography>
+                        <ChemicalBar indexClass={prepClassifierValue(potassium_class)}/>
                     </Grid>
                     <Grid item xs={6}>
-                        <Typography>Enxofre (S, mg/dm³): 7,00</Typography>
-                        <ChemicalBar indexClass={'high'} />
+                        <Typography>Matéria orgânica:</Typography>
+                        <ChemicalBar indexClass={prepClassifierValue(organic_matter_class)} />
                     </Grid>
                     <Grid item xs={6}>
-                        <Typography>Enxofre (S, mg/dm³): 7,00</Typography>
-                        <ChemicalBar indexClass={'veryLow'} />
+                        <Typography>Fósforo:</Typography>
+                        <ChemicalBar indexClass={prepClassifierValue(phosphor_class)} />
                     </Grid>
                 </Grid>
             </CardContent>

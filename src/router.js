@@ -33,7 +33,7 @@ export const router = [
         path: '/home',
         text: 'Home Page',
         icon: <DashboardIcon />,
-        component: <HomePage />
+        // component: <HomePage />
     },
 
     {

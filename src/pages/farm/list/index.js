@@ -32,8 +32,24 @@ export default function FarmListPage (){
 
 
     return <TableComponent
-        columns={columns}
-        data={data}
+        columns={[
+            {
+                name: "name",
+                label: "Nome",
+            },
+            {
+                name: "owner",
+                label: "Proprietário",
+            },
+            {
+                name: "city",
+                label: "Cidade",
+            }
+        ]}
+        data={[
+            {name: 'Fazenda 1', owner: 'Joao A. B.', city: 'Chapecó'},
+            {name: 'Fazenda 2', owner: 'Pedro A. B.', city: 'Chapecó'},
+        ]}
         title={'Propriedades'}
     />
 }

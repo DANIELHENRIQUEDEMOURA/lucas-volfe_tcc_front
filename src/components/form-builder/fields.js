@@ -47,10 +47,10 @@ export default function FormFieldComponent({field, register, errors, setValue, w
         switch (field.type) {
             case FORM_FIELD_TYPES.TEXT:
             case FORM_FIELD_TYPES.EMAIL:
-            // case FORM_FIELD_TYPES.NUMBER:
-                return renderTextField();
             case FORM_FIELD_TYPES.NUMBER:
-                return renderNumberField();
+                return renderTextField();
+            // case FORM_FIELD_TYPES.NUMBER:
+            //     return renderNumberField();
             case FORM_FIELD_TYPES.DATE:
                 return renderDateField();
             case FORM_FIELD_TYPES.AUTOCOMPLETE:
