@@ -111,8 +111,10 @@ export default function FormFieldComponent({field, register, errors, setValue, w
     }
 
     const selectField = () => {
+        let sm = field?.fullWidth ? 12 : 4;
+        let lg = field?.fullWidth ? 12 : 3;
         return (
-            <Grid item xs={12} sm={4} lg={3}>
+            <Grid item xs={12} sm={sm} lg={lg}>
                 <SelectField watch={watch} {...field} setValue={setValue} control={control} errors={errors}/>
             </Grid>
         )

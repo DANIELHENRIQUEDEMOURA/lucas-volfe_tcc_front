@@ -22,7 +22,7 @@ export default function RecommendationReportPage (){
         {
             name: "npk",
             label: "NPK",
-            options: {customBodyRender: (value)=>(<span>{value?.npk?.formule?.join()}</span>)}
+            options: {customBodyRender: (value)=>(<span>{value?.npk?.formule?.join('-')}</span>)}
         },
         {
             name: "iqs",

@@ -32,7 +32,7 @@ export default function RecommendationPage() {
 
     return <Grid container spacing={2}>
         <Grid item xs={12}>
-            <NpkRecommendation {...dataToShow.npk}/>
+            <NpkRecommendation {...dataToShow}/>
             {/*<NpkRecommendation data={dataToShow.npk} {...dataToShow.npk} />*/}
         </Grid>
         <Grid item xs={12}>

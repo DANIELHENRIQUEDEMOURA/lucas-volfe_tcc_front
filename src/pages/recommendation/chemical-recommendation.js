@@ -54,7 +54,7 @@ export default function ChemicalRecommendation ({organic_matter_class, clay_clas
                         </Grid>
 
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid item xs={12} md={6}>
                         <Typography>Argila:</Typography>
                         <ChemicalBar indexClass={
                             clay_class === 1 ? 'veryHigh' :
@@ -62,15 +62,15 @@ export default function ChemicalRecommendation ({organic_matter_class, clay_clas
                             clay_class === 3 ? 'medium' : 'low'
                         } />
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid item xs={12} md={6}>
                         <Typography>Potássio:</Typography>
                         <ChemicalBar indexClass={prepClassifierValue(potassium_class)}/>
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid item xs={12} md={6}>
                         <Typography>Matéria orgânica:</Typography>
                         <ChemicalBar indexClass={prepClassifierValue(organic_matter_class)} />
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid item xs={12} md={6}>
                         <Typography>Fósforo:</Typography>
                         <ChemicalBar indexClass={prepClassifierValue(phosphor_class)} />
                     </Grid>

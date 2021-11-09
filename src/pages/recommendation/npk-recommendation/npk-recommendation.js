@@ -14,7 +14,7 @@ function a11yProps(index) {
     };
 }
 
-export default function NpkRecommendation({npk, mineral, liming}) {
+export default function NpkRecommendation({id, npk, soil_analysis}) {
     const [state, setstate] = useState();
     const [tabValue, setTabValue] = useState(0);
 
@@ -73,38 +73,7 @@ export default function NpkRecommendation({npk, mineral, liming}) {
                 validators: {
                     required: validators.required(),
                 },
-            },
-            {
-                name: 'dry_matter',
-                label: 'Matéria seca',
-                type: FORM_FIELD_TYPES.NUMBER,
-                validators: {
-                    required: validators.required(),
-                },
-            },
-            {
-                name: 'p2o5_dry_matter',
-                label: 'Matéria seca P2O5',
-                type: FORM_FIELD_TYPES.NUMBER,
-                validators: {
-                    required: validators.required(),
-                },
-            },
-            {
-                name: 'k2o_dry_matter',
-                label: 'Matéria seca K2O',
-                type: FORM_FIELD_TYPES.NUMBER,
-                validators: {
-                    required: validators.required(),
-                },
-            },
-            {
-                name: 'n_dry_matter',
-                label: 'Matéria seca N',
-                type: FORM_FIELD_TYPES.NUMBER,
-                validators: {
-                    required: validators.required(),
-                },
+                fullWidth: true
             },
         ],
         buttons: [{
@@ -115,33 +84,33 @@ export default function NpkRecommendation({npk, mineral, liming}) {
     }
 
     const onSubmit = useCallback(async (data) => {
-        data.soilAnalysisId = 10;
-        // const responseOrganic = await ApiService.post(data, 'organic-recommendation/');
-        // setNpkValue(responseMineral.data);
+        const response = data?.organic_fertilizer_type ? await ApiService.post(data, 'organic-recommendation/') :
+            await ApiService.post(data, 'mineral-recommendation/');
 
-        const responseMineral = await ApiService.post(data, 'mineral-recommendation/');
-        if (responseMineral?.status !== 200) return;
-        setstate(responseMineral.data);
-
+        if (response?.status !== 200) return;
+        setstate(response.data);
     }, [])
 
     return (
         <Card>
             <CardContent>
                 <Grid container spacing={2} alignItems={'stretch'}>
-                    <Grid item xs={12}>
+                    <Grid item xs={12} md={5}>
                         <Tabs value={tabValue} onChange={(event, newValue)=>setTabValue(newValue)}>
                             <Tab label="Fertilizantes mineriais" {...a11yProps(0)} />
                             <Tab label="Adubação Orgânica" {...a11yProps(1)} />
                         </Tabs>
 
                         <FormBuilderComponent
-                            onSubmit={(data)=>onSubmit(data)}
+                            onSubmit={(data)=>{
+                                data.recommendationId = id;
+                                onSubmit(data);
+                            }}
                             form={tabValue === 0 ? fertilizers : organic}
                             elevation={0}
                         />
                     </Grid>
-                    <Grid item xs={12}>
+                    <Grid item xs={12} md={7}>
                         <Card style={{height: '100%'}} elevation={0}>
                             <CardContent>
                                 <Grid container spacing={2}>
@@ -149,17 +118,17 @@ export default function NpkRecommendation({npk, mineral, liming}) {
                                         <Box mb={2}>
                                             <Typography variant={'h5'}>Recomendação NPK</Typography>
                                         </Box>
-                                        <Typography>Calcário: {liming?.limestone_type} {liming?.total_lime_to_apply_tn_hac} T/ha</Typography>
+                                        <Typography>Calcário: {npk?.liming?.limestone_type} {npk?.liming?.total_lime_to_apply_tn_hac} T/ha</Typography>
                                         <Typography>NPK
-                                            ({npk?.formule.join('-')}): {npk?.total_tn_hac} Kg</Typography>
+                                            ({npk?.npk?.formule.join('-')}): {npk?.npk?.total_tn_hac} Kg</Typography>
                                     </Grid>
-                                    {state?.mineral && tabValue === 0 ? <Grid item xs={6}>
+                                    {state?.mineral_fertilizer && tabValue === 0 ? <Grid item xs={6}>
                                             <Box mb={2}>
                                                 <Typography variant={'h5'}>Fertilizantes mineriais</Typography>
                                             </Box>
-                                            <Typography>{nitrogenOptions.find(op => op.value === Object.keys(state?.mineral?.n)[0]).title}: {Object.values(state?.mineral?.n)[0]} kg</Typography>
-                                            <Typography>{phosphateOptions.find(op => op.value === Object.keys(state?.mineral?.p)[0]).title}: {Object.values(state?.mineral?.p)[0]} kg</Typography>
-                                            <Typography>{potashOptions.find(op => op.value === Object.keys(state?.mineral?.k)[0]).title}: {Object.values(state?.mineral?.k)[0]} kg</Typography>
+                                            <Typography>{nitrogenOptions.find(op => op.value === Object.keys(state?.mineral_fertilizer?.n)[0]).title}: {Object.values(state?.mineral_fertilizer?.n)[0]} kg</Typography>
+                                            <Typography>{phosphateOptions.find(op => op.value === Object.keys(state?.mineral_fertilizer?.p)[0]).title}: {Object.values(state?.mineral_fertilizer?.p)[0]} kg</Typography>
+                                            <Typography>{potashOptions.find(op => op.value === Object.keys(state?.mineral_fertilizer?.k)[0]).title}: {Object.values(state?.mineral_fertilizer?.k)[0]} kg</Typography>
                                         </Grid>
                                         : state?.organic &&
                                         <Grid item xs={6}>
