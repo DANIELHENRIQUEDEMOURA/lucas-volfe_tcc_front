@@ -130,14 +130,14 @@ export default function NpkRecommendation({id, npk, soil_analysis}) {
                                             <Typography>{phosphateOptions.find(op => op.value === Object.keys(state?.mineral_fertilizer?.p)[0]).title}: {Object.values(state?.mineral_fertilizer?.p)[0]} kg</Typography>
                                             <Typography>{potashOptions.find(op => op.value === Object.keys(state?.mineral_fertilizer?.k)[0]).title}: {Object.values(state?.mineral_fertilizer?.k)[0]} kg</Typography>
                                         </Grid>
-                                        : state?.organic &&
+                                        : state?.organic_fertilizer && tabValue === 1  &&
                                         <Grid item xs={6}>
                                             <Box mb={2}>
                                                 <Typography variant={'h5'}>Adubação orgânica</Typography>
                                             </Box>
-                                            <Typography>Uréia: 200 kg</Typography>
-                                            <Typography>Cloreto de potássio: 134 kg</Typography>
-                                            <Typography>Super simples: 656 kg</Typography>
+                                            {/*<Typography>QD(N): {state?.organic_fertilizer?.qd_n} kg</Typography>*/}
+                                            {/*<Typography>QD(P): {state?.organic_fertilizer?.qd_p} kg</Typography>*/}
+                                            <Typography>QD(K): {state?.organic_fertilizer?.qd_k} kg</Typography>
                                         </Grid>}
                                 </Grid>
 
