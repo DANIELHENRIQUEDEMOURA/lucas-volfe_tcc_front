@@ -51,7 +51,7 @@ export default function BiologicalLabReportFormPage() {
                 validators: {
                     required: validators.required(),
                 },
-                defaultValue: new Date()
+                // defaultValue: new Date()
             },
             {
                 name: 'register_date',
@@ -60,7 +60,7 @@ export default function BiologicalLabReportFormPage() {
                 validators: {
                     required: validators.required(),
                 },
-                defaultValue: new Date()
+                // defaultValue: new Date()
             },
             {
                 name: 'name_lab',

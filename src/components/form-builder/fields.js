@@ -66,6 +66,9 @@ export default function FormFieldComponent({field, register, errors, setValue, w
             <Grid item xs={12} sm={4} lg={3}>
                 <TextField
                     {...register(field.name, field?.validators)}
+                    inputProps={{
+                        step: "0.01"
+                    }}
                     id={field.id}
                     name={field.name}
                     label={field.label}

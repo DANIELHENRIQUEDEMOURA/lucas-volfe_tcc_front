@@ -9,10 +9,12 @@ export default function BiologicalLabReportListPage (){
         {
             name: 'analysis_date',
             label: "Data de Análise",
+            options: {customBodyRender: (value)=> value?.slice(0,10)}
         },
         {
             name: 'register_date',
             label: "Data do Registro",
+            options: {customBodyRender: (value)=> value?.slice(0,10)}
         },
         {
             name: 'name_lab',

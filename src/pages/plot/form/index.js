@@ -57,7 +57,7 @@ export default function PlotFormPage() {
             },
             {
                 name: 'prnt_applied',
-                label: 'Granularidade PRNT',
+                label: 'Granularidade PRNT (%)',
                 type: FORM_FIELD_TYPES.NUMBER,
                 validators: {
                     min: validators.min(0),

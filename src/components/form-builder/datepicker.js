@@ -18,7 +18,7 @@ export default function DatePickerField({watch, label, setValue, name, defaultVa
         if (watch(name))
             setValue(name, watch(name).slice(0,10).split('-').reverse().join('/'));
         else
-            setValue(name, new Date().toLocaleDateString())
+            setValue(name, defaultValue)
 
     }, [name])
 

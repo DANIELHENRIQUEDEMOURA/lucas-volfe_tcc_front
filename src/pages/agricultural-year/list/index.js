@@ -2,7 +2,7 @@ import * as React from 'react';
 import {useCallback, useEffect, useState} from "react";
 import TableComponent, {OptionsColumn} from "../../../components/table";
 import ApiService from "../../../service";
-import {PlantingType} from "../form/options";
+import {PlantingType, Seeds} from "../form/options";
 
 export default function AgriculturalYearListPage (){
     const [data, setData] = useState([]);
@@ -20,6 +20,7 @@ export default function AgriculturalYearListPage (){
         {
             name: "seed",
             label: "Semente",
+            options: {customBodyRender: (value)=>OptionsColumn(value, Seeds)},
         },
         {
             name: "harvested_bags",
@@ -28,10 +29,12 @@ export default function AgriculturalYearListPage (){
         {
             name: "planting_date",
             label: "Data de plantio",
+            options: {customBodyRender: (value)=> value?.slice(0,10)}
         },
         {
             name: "hasvest_date",
             label: "Data de colheita",
+            options: {customBodyRender: (value)=> value?.slice(0,10)}
         }
     ];
 
