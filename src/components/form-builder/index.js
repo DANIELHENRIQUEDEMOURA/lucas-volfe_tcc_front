@@ -106,8 +106,8 @@ export default function FormBuilderComponent({form, title, onSubmit, elevation=2
     }
 
     useEffect(()=>{
-        if (objectId && history?.location?.pathname.slice(5) === 'form')
-        // if (objectId)
+        // if (objectId && history?.location?.pathname.slice(5) === 'form')
+        if (objectId)
             getDataToPut(objectId);
         else
             setRender(true);
@@ -132,7 +132,7 @@ export default function FormBuilderComponent({form, title, onSubmit, elevation=2
                             <Grid container spacing={2}>
                                 {renderFields()}
                             </Grid>
-                            <Box mt={2} display={'flex'} justifyContent={'flex-end'}>{renderButtons()}</Box>
+                            <Box mt={2} display={'flex'} justifyContent={'flex-end'} flexWrap={'wrap'}>{renderButtons()}</Box>
                         </form>}
                     </CardContent>
                     <SnackBarComponent open={openSnackBar} severity={severitySnackBar}/>
