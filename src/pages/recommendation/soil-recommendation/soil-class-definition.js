@@ -1,7 +1,17 @@
 import React from 'react';
 import {Box, Card, CardContent, Grid, Typography} from "@material-ui/core";
+import {makeStyles} from "@material-ui/core/styles";
+
+const useStyles = makeStyles((theme) => ({
+    graphImage: {
+        width: 300,
+        height: 250,
+    },
+}));
 
 export default function SoilClassDefinition({data}) {
+    const classes = useStyles();
+
     return (
         <Card style={{height: '100%'}}>
             <CardContent>
@@ -9,8 +19,8 @@ export default function SoilClassDefinition({data}) {
                     Classe Textural do Solo
                 </Typography>
                 <Grid container>
-                    <Grid item xs={12} md={6}>
-                        <Grid item xs={12} md={6}>
+                    <Grid item xs={12}>
+                        <Grid item xs={6}>
                             <Typography>Argila: {data?.clay}%</Typography>
                         </Grid>
                         <Grid item xs={12} md={6}>
@@ -31,6 +41,8 @@ export default function SoilClassDefinition({data}) {
                     </Grid>
                     <Grid item xs={12} md={6}>
                         
+                    <Grid item xs={12}>
+                        <img className={classes.graphImage} src={"/images/TEXTURE_TRIANGLE_"+((data?.texture_id)?data.texture_id:"NONE")+".png"} alt={data?.texture_class} />
                     </Grid>
                 </Grid>
             </CardContent>

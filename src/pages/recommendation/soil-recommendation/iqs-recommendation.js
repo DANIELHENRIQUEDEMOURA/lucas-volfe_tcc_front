@@ -20,14 +20,14 @@ export default function IqsRecommendation({ data }) {
                         <SoilClassBar indexClass={data?.beta_glucosidase?.soil_class} 
                             chipLabel={data?.beta_glucosidase?.soil_class} />
                     </Grid>
-                    <Grid item xs={12} md={6}>
-                        <Typography>Fosfatase Ácida (μg de p-nitrofenol/g de solo/h): {data?.ariphosphatase?.value}</Typography>
-                        <SoilClassBar indexClass={data?.ariphosphatase?.soil_class} 
+                    <Grid item xs={6}>
+                        <Typography>Fosfatase Ácida (μg de p-nitrofenol/g de solo/h): {data?.acid_phosphatase?.value}</Typography>
+                        <SoilClassBar indexClass={data?.acid_phosphatase?.soil_class}
                             chipLabel={data?.ariphosphatase?.soil_class} />
                     </Grid>
-                    <Grid item xs={12} md={6}>
-                        <Typography>Arisulfatase (μg de p-nitrofenol/g de solo/h): {data?.acid_phosphatase?.value}</Typography>
-                        <SoilClassBar indexClass={data?.acid_phosphatase?.soil_class} 
+                    <Grid item xs={6}>
+                        <Typography>Arisulfatase (μg de p-nitrofenol/g de solo/h): {data?.ariphosphatase?.value}</Typography>
+                        <SoilClassBar indexClass={data?.ariphosphatase?.soil_class}
                             chipLabel={data?.acid_phosphatase?.soil_class} />
                     </Grid>
                     <Grid item xs={12} md={6}>
