@@ -38,6 +38,7 @@ export default function DatePickerField({watch, label, setValue, name, defaultVa
                     setValueDatePicker(date)
                 }}
                 className={classes.w100}
+                autoOk
             />
         </MuiPickersUtilsProvider>
     );

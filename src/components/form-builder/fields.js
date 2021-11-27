@@ -67,7 +67,7 @@ export default function FormFieldComponent({field, register, errors, setValue, w
                 <TextField
                     {...register(field.name, field?.validators)}
                     inputProps={{
-                        step: "0.01"
+                        step: field?.decimalPrecision?field?.decimalPrecision:"0.01"
                     }}
                     id={field.id}
                     name={field.name}

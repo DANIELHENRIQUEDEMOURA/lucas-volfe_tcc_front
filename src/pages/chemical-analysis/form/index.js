@@ -58,7 +58,7 @@ export default function ChemicalAnalysisFormPage() {
                 name: 'analysis_date',
                 label: 'Data análise',
                 type: FORM_FIELD_TYPES.DATE,
-                defaultValue: format(new Date(), 'yyyy/MM/dd')
+                defaultValue: null
             },
             {
                 name: 'report_number_lab',
