@@ -4,6 +4,7 @@ import TableComponent from "../../../components/table";
 import ApiService from "../../../service";
 import PieChartIcon from "@material-ui/icons/PieChart";
 import {useHistory} from "react-router-dom";
+import {Seeds} from "../../agricultural-year/form/options";
 
 export default function SoilAnalysisListPage () {
     const [data, setData] = useState([]);
@@ -32,7 +33,7 @@ export default function SoilAnalysisListPage () {
         {
             name: "agricultural_year",
             label: "Ano Agrícola",
-            options: {customBodyRender: (value)=>(<span>{value?.seed + ' - ' + value?.planting_date}</span>)}
+            options: {customBodyRender: (value)=>(<span>{value?.name}</span>)}
         },
         {
             name: "register_date",

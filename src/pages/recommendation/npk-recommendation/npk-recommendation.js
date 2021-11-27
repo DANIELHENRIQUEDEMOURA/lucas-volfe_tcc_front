@@ -135,9 +135,12 @@ export default function NpkRecommendation({id, npk, soil_analysis}) {
                                             <Box mb={2}>
                                                 <Typography variant={'h5'}>Adubação orgânica</Typography>
                                             </Box>
+                                            {state?.organic_fertilizer?.total_to_apply > 1000 ?
+                                            <Typography>Quantidade a ser aplicada: {(state?.organic_fertilizer?.total_to_apply / 1000).toFixed(2)} t/ha</Typography> :
+                                            <Typography>Quantidade a ser aplicada: {state?.organic_fertilizer?.total_to_apply} kg/ha</Typography>}
                                             {/*<Typography>QD(N): {state?.organic_fertilizer?.qd_n} kg</Typography>*/}
                                             {/*<Typography>QD(P): {state?.organic_fertilizer?.qd_p} kg</Typography>*/}
-                                            <Typography>QD(K): {state?.organic_fertilizer?.qd_k} kg</Typography>
+                                            {/*<Typography>QD(K): {state?.organic_fertilizer?.qd_k} kg</Typography>*/}
                                         </Grid>}
                                 </Grid>
 

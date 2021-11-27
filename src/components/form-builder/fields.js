@@ -35,7 +35,7 @@ const useStyles = makeStyles((theme) => ({
  * @param json field 
  * @returns Renderable field component.
  */
-export default function FormFieldComponent({field, register, errors, setValue, watch, control}) {
+export default function FormFieldComponent({field, register, errors, setValue, watch, control, takeValues, setTakeValues}) {
     const classes = useStyles();
 
     const renderFields = () => {
@@ -94,7 +94,7 @@ export default function FormFieldComponent({field, register, errors, setValue, w
     const renderDateField = () => {
         return (
             <Grid item xs={12} sm={4} lg={3}>
-                <DatePickerField {...field} watch={watch} setValue={setValue} />
+                <DatePickerField {...field} watch={watch} setValue={setValue} control={control} />
             </Grid>
         );
     }
@@ -108,6 +108,8 @@ export default function FormFieldComponent({field, register, errors, setValue, w
                     control={control}
                     register={register}
                     errors={errors}
+                    takeValues={takeValues}
+                    setTakeValues={setTakeValues}
                     {...field}/>
             </Grid>
         );
@@ -118,7 +120,9 @@ export default function FormFieldComponent({field, register, errors, setValue, w
         let lg = field?.fullWidth ? 12 : 3;
         return (
             <Grid item xs={12} sm={sm} lg={lg}>
-                <SelectField watch={watch} {...field} setValue={setValue} control={control} errors={errors}/>
+                <SelectField watch={watch} {...field} setValue={setValue} control={control} errors={errors}
+                             takeValues={takeValues}
+                             setTakeValues={setTakeValues}/>
             </Grid>
         )
     }

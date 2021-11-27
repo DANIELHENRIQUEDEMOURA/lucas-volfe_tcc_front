@@ -7,7 +7,7 @@ import {Controller} from "react-hook-form";
 
 export default function SelectField(
     {
-        watch, label, options, setValue, name, errors, optionValue='value',
+        watch, label, options, setValue, name, errors, optionValue='value', takeValues, setTakeValues,
         optionTitle='title', defaultValue=true, validators, control
     }) {
     const [value, setValueSelect] = useState(watch(name) || defaultValue);
@@ -18,6 +18,20 @@ export default function SelectField(
             setValueSelect(val[0]);
 
     },[])
+
+
+    // console.log(watch())
+    //
+    // if (name === 'grid'){
+    //     console.log(value)
+    //     console.log(value && !watch(name) && value !== value)
+    //     console.log(value !== value, watch(name) !== value)
+    //     console.log(value, !watch(name), value !== value)
+    //     console.log('||||||||||||')
+    //     if (value && !watch(name) && value !== watch(name) && value !== value)
+    //         setValue(name, value);
+    //
+    // }
 
     return (
         <Box>
@@ -33,6 +47,7 @@ export default function SelectField(
                         // if (!v) v.value = {};
                         setValue(name, optionValue && v?.hasOwnProperty(optionValue) ? v[optionValue] : v);
                         setValueSelect(v || []);
+                        setTakeValues({...takeValues, [name]: v})
                     }}
                     id={name}
                     options={options}

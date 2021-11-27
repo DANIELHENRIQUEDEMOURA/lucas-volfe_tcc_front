@@ -5,6 +5,7 @@ import FormBuilderComponent from "../../../components/form-builder";
 import validators from "../../../components/form-builder/validators";
 import {useCallback, useState} from "react";
 import ApiService from "../../../service";
+import {format} from "date-fns";
 
 export default function SoilAnalysisFormPage() {
     const [gridOptions, setGridOptions] = useState([]);
@@ -17,9 +18,9 @@ export default function SoilAnalysisFormPage() {
         const responseChemical = await ApiService.get('chemical-lab-report/search-by-grid', dataPayload);
         const responseBiological = await ApiService.get('biological-lab-report/search-by-grid', dataPayload);
         const responsePhysical = await ApiService.get('physical-lab-report/search-by-grid', dataPayload);
-        if (responseChemical?.status == 200) setChemicalOptions(responseChemical.data);
-        if (responseBiological?.status == 200) setBiologicalOptions(responseBiological.data);
-        if (responsePhysical?.status == 200) setPhysicalOptions(responsePhysical.data);
+        if (responseChemical?.status === 200) setChemicalOptions(responseChemical.data);
+        if (responseBiological?.status === 200) setBiologicalOptions(responseBiological.data);
+        if (responsePhysical?.status === 200) setPhysicalOptions(responsePhysical.data);
     }, [])
 
     const onChangeFarm = useCallback(async (watch, setValue) => {
@@ -29,10 +30,10 @@ export default function SoilAnalysisFormPage() {
     }, [])
 
     const onChange = (watch, setValue)=>{
-        if(watch('farm'))
+        if(!!watch('farm'))
             onChangeFarm(watch, setValue);
 
-        if(watch('grid'))
+        if(!!watch('grid'))
             onChangeLabReports(watch, setValue);
     }
 
@@ -55,9 +56,9 @@ export default function SoilAnalysisFormPage() {
                 type: FORM_FIELD_TYPES.SELECT,
                 options: gridOptions,
                 optionTitle: 'identifier',
-                validators: {
-                    required: validators.required(),
-                },
+                // validators: {
+                //     required: validators.required(),
+                // },
             },
             {
                 name: "physical_lab_report",
@@ -65,9 +66,9 @@ export default function SoilAnalysisFormPage() {
                 type: FORM_FIELD_TYPES.SELECT,
                 options: physicalOptions,
                 optionTitle: 'name',
-                validators: {
-                    required: validators.required(),
-                },
+                // validators: {
+                //     required: validators.required(),
+                // },
             },
             {
                 name: "biological_lab_report",
@@ -75,9 +76,9 @@ export default function SoilAnalysisFormPage() {
                 type: FORM_FIELD_TYPES.SELECT,
                 options: biologicalOptions,
                 optionTitle: 'name',
-                validators: {
-                    required: validators.required(),
-                },
+                // validators: {
+                //     required: validators.required(),
+                // },
             },
             {
                 name: "chemical_lab_report",
@@ -85,9 +86,9 @@ export default function SoilAnalysisFormPage() {
                 type: FORM_FIELD_TYPES.SELECT,
                 options: chemicalOptions,
                 optionTitle: 'name',
-                validators: {
-                    required: validators.required(),
-                },
+                // validators: {
+                //     required: validators.required(),
+                // },
             },
             {
                 name: "agricultural_year",
@@ -100,9 +101,10 @@ export default function SoilAnalysisFormPage() {
                 name: "register_date",
                 label: "Data de registro",
                 type: FORM_FIELD_TYPES.DATE,
-                validators: {
-                    required: validators.required(),
-                }
+                defaultValue: format(new Date(), 'yyyy/MM/dd')
+                // validators: {
+                //     required: validators.required(),
+                // }
             }
         ],
         buttons: DEFAULT_BUTTON_SET

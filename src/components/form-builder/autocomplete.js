@@ -26,7 +26,7 @@ export default function AutoCompleteField(
     setValue,
     validators={},
     control,
-    errors
+    errors, takeValues, setTakeValues
 }
 ) {
     const [open, setOpen] = useState(false);
@@ -50,8 +50,13 @@ export default function AutoCompleteField(
 
     const onClose = () => {
         setOpen(false);
-        // setValue(name, value);
+        if (value){
+            setValue(name, value);
+        }
     }
+
+    if (value && value !== value)
+        setValue(name, value);
 
     return (
         <Controller
@@ -69,6 +74,7 @@ export default function AutoCompleteField(
                 onChange={(event, newValue) => {
                     setValue(name, newValue);
                     setValueAutoComplete(newValue);
+                    setTakeValues({...takeValues, [name]: newValue})
                 }}
                 className={classes.w100}
                 open={open}
@@ -78,24 +84,27 @@ export default function AutoCompleteField(
                 getOptionLabel={(option) => option[optionKey]}
                 options={options}
                 loading={loading}
-                renderInput={(params) => (
-                    <TextField
-                        {...params}
-                        label={label}
-                        variant="outlined"
-                        error={!!errors[name]}
-                        helperText={errors[name]?.message}
-                        InputProps={{
-                            ...params.InputProps,
-                            endAdornment: (
-                                <React.Fragment>
-                                    {loading ? <CircularProgress color="inherit" size={20} /> : null}
-                                    {params.InputProps.endAdornment}
-                                </React.Fragment>
-                            ),
-                        }}
-                    />
-                )}
+                renderInput={(params) => {
+                    // console.log('params', params)
+                    return (
+                        <TextField
+                            {...params}
+                            label={label}
+                            variant="outlined"
+                            error={!!errors[name]}
+                            helperText={errors[name]?.message}
+                            InputProps={{
+                                ...params.InputProps,
+                                endAdornment: (
+                                    <React.Fragment>
+                                        {loading ? <CircularProgress color="inherit" size={20} /> : null}
+                                        {params.InputProps.endAdornment}
+                                    </React.Fragment>
+                                ),
+                            }}
+                        />
+                    )
+                }}
             />}
         />
 

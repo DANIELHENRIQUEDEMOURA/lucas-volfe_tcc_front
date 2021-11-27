@@ -40,8 +40,6 @@ export default function SoilClassDefinition({data}) {
                         </Grid>
                     </Grid>
                     <Grid item xs={12} md={6}>
-                        
-                    <Grid item xs={12}>
                         <img className={classes.graphImage} src={"/images/TEXTURE_TRIANGLE_"+((data?.texture_id)?data.texture_id:"NONE")+".png"} alt={data?.texture_class} />
                     </Grid>
                 </Grid>

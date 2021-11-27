@@ -36,6 +36,7 @@ export default function FormBuilderComponent({form, title, onSubmit, elevation=2
     const [openSnackBar, setOpenSnackBar] = useState(false);
     const { control, register, handleSubmit, watch, setValue, reset, formState: { errors } } = useForm();
     const [severitySnackBar, setSeveritySnackBar] = useState('success');
+    const [takeValues, setTakeValues] = useState({});
 
 
     let history = useHistory();
@@ -68,6 +69,11 @@ export default function FormBuilderComponent({form, title, onSubmit, elevation=2
     }
 
     const submitForm = async (data) => {
+        form.fields.map(field => {
+            if (!field?.defaultValue) return;
+            if (!data[field.name] && field.type === FORM_FIELD_TYPES.DATE) data[field.name] = field.defaultValue.slice(0,10).split('/').reverse().join('/');
+        })
+        data = {...data, ...takeValues};
         if (onSubmit){
             onSubmit(data);
             return
@@ -92,6 +98,8 @@ export default function FormBuilderComponent({form, title, onSubmit, elevation=2
                 register={register}
                 errors={errors}
                 control={control}
+                setTakeValues={setTakeValues}
+                takeValues={takeValues}
             />);
         }
         return (fields);

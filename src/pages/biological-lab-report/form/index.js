@@ -1,4 +1,5 @@
 import * as React from 'react';
+import {format} from "date-fns";
 import {FORM_FIELD_TYPES} from "../../../components/form-builder/fields";
 import {DEFAULT_BUTTON_SET} from "../../../components/form-builder/buttons";
 import FormBuilderComponent from "../../../components/form-builder";
@@ -51,7 +52,7 @@ export default function BiologicalLabReportFormPage() {
                 validators: {
                     required: validators.required(),
                 },
-                // defaultValue: new Date()
+                defaultValue: format(new Date(), 'yyyy/MM/dd')
             },
             {
                 name: 'register_date',
@@ -60,7 +61,7 @@ export default function BiologicalLabReportFormPage() {
                 validators: {
                     required: validators.required(),
                 },
-                // defaultValue: new Date()
+                defaultValue: format(new Date(), 'yyyy/MM/dd')
             },
             {
                 name: 'name_lab',
