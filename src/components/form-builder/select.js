@@ -45,9 +45,10 @@ export default function SelectField(
                     defaultValue={defaultValue}
                     onChange={(e, v) => {
                         // if (!v) v.value = {};
-                        setValue(name, optionValue && v?.hasOwnProperty(optionValue) ? v[optionValue] : v);
+                        let value = optionValue && v?.hasOwnProperty(optionValue) ? v[optionValue] : v;
+                        setValue(name, value);
                         setValueSelect(v || []);
-                        setTakeValues({...takeValues, [name]: v})
+                        setTakeValues({...takeValues, [name]: value})
                     }}
                     id={name}
                     options={options}

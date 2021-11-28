@@ -6,9 +6,8 @@ import ApiService from "../../../service";
 export default function ChemicalAnalysisListPage (){
     const [data, setData] = useState([]);
     const columns = [
-        {name: 'farm', label: 'Farm',
-            options: {customBodyRender: (value)=> value?.name}},
-        {name: 'grid', label: 'Grid'},
+        {name: 'farm_name', label: 'Farm'},
+        {name: 'grid_identifier', label: 'Grid'},
         {name: 'name_lab', label: 'Nome do laboratório'},
         {name: 'register_date', label: 'Data de registro',
             options: {customBodyRender: (value)=> value?.slice(0,10)}},

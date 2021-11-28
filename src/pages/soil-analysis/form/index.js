@@ -1,9 +1,8 @@
 import * as React from 'react';
 import {FORM_FIELD_TYPES} from "../../../components/form-builder/fields";
 import {DEFAULT_BUTTON_SET} from "../../../components/form-builder/buttons";
-import FormBuilderComponent from "../../../components/form-builder";
-import validators from "../../../components/form-builder/validators";
-import {useCallback, useState} from "react";
+import FormBuilderComponent, {useQuery} from "../../../components/form-builder";
+import {useCallback, useEffect, useState} from "react";
 import ApiService from "../../../service";
 import {format} from "date-fns";
 
@@ -12,6 +11,7 @@ export default function SoilAnalysisFormPage() {
     const [chemicalOptions, setChemicalOptions] = useState([]);
     const [biologicalOptions, setBiologicalOptions] = useState([]);
     const [physicalOptions, setPhysicalOptions] = useState([]);
+    const objectId = useQuery().get('id');
 
     const onChangeLabReports = useCallback(async (watch, setValue) => {
         const dataPayload = {id: watch('grid').id};
@@ -30,6 +30,9 @@ export default function SoilAnalysisFormPage() {
     }, [])
 
     const onChange = (watch, setValue)=>{
+        console.log(watch())
+        if(objectId) return
+
         if(!!watch('farm'))
             onChangeFarm(watch, setValue);
 

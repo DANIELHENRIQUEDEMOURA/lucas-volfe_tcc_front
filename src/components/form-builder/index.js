@@ -72,6 +72,7 @@ export default function FormBuilderComponent({form, title, onSubmit, elevation=2
         form.fields.map(field => {
             if (!field?.defaultValue) return;
             if (!data[field.name] && field.type === FORM_FIELD_TYPES.DATE) data[field.name] = field.defaultValue.slice(0,10).split('/').reverse().join('/');
+            if (field.type === FORM_FIELD_TYPES.SELECT) data[field.name] = takeValues[field.name];
         })
         data = {...data, ...takeValues};
         if (onSubmit){
