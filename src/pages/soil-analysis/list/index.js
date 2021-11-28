@@ -38,6 +38,7 @@ export default function SoilAnalysisListPage () {
         {
             name: "register_date",
             label: "Data de registro",
+            options: {customBodyRender: (value)=> value?.slice(0,10)}
         }
     ];
 

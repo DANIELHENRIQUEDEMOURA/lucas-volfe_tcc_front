@@ -17,7 +17,8 @@ export default function RecommendationReportPage (){
         },
         {
             name: "date",
-            label: "Data gerado"
+            label: "Data gerado",
+            options: {customBodyRender: (value)=> value?.slice(0,10)}
         },
         {
             name: "npk",

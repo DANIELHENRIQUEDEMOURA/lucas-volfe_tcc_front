@@ -30,7 +30,6 @@ export default function SoilAnalysisFormPage() {
     }, [])
 
     const onChange = (watch, setValue)=>{
-        console.log(watch())
         if(objectId) return
 
         if(!!watch('farm'))
