@@ -83,9 +83,9 @@ export default function NpkRecommendation({id, npk, soil_analysis}) {
         }]
     }
 
-    const onSubmit = useCallback(async (data) => {
-        const response = data?.organic_fertilizer_type ? await ApiService.post(data, 'organic-recommendation/') :
-            await ApiService.post(data, 'mineral-recommendation/');
+    const onSubmit = useCallback(async (data, url) => {
+        const response = data?.organic_fertilizer_type ? await ApiService.post(data, url) :
+            await ApiService.post(data, url);
 
         if (response?.status !== 200) return;
         setstate(response.data);
@@ -101,14 +101,21 @@ export default function NpkRecommendation({id, npk, soil_analysis}) {
                             <Tab label="Adubação Orgânica" {...a11yProps(1)} />
                         </Tabs>
 
-                        <FormBuilderComponent
+                        {tabValue === 0 ? <FormBuilderComponent
                             onSubmit={(data)=>{
                                 data.recommendationId = id;
-                                onSubmit(data);
+                                onSubmit(data, 'mineral-recommendation/');
                             }}
-                            form={tabValue === 0 ? fertilizers : organic}
+                            form={fertilizers}
                             elevation={0}
-                        />
+                        /> : <FormBuilderComponent
+                            onSubmit={(data)=>{
+                                data.recommendationId = id;
+                                onSubmit(data, 'organic-recommendation/');
+                            }}
+                            form={organic}
+                            elevation={0}
+                        />}
                     </Grid>
                     <Grid item xs={12} md={7}>
                         <Card style={{height: '100%'}} elevation={0}>

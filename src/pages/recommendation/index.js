@@ -38,11 +38,11 @@ export default function RecommendationPage() {
         <Grid item xs={12}>
             <ChemicalRecommendation {...dataToShow.npk}/>
         </Grid>
-        <Grid item xs={12}>
-            <IqsRecommendation data={dataToShow.iqs}/>
-        </Grid>
-        <Grid item xs={12}>
-            <SoilClassDefinition data={dataToShow.soil_class}/>
-        </Grid>
+        {/*<Grid item xs={12}>*/}
+        {/*    <IqsRecommendation data={dataToShow.iqs}/>*/}
+        {/*</Grid>*/}
+        {/*<Grid item xs={12}>*/}
+        {/*    <SoilClassDefinition data={dataToShow.soil_class}/>*/}
+        {/*</Grid>*/}
     </Grid>
 }

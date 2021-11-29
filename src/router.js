@@ -30,10 +30,16 @@ import RecommendationPage from "./pages/recommendation";
 
 export const router = [
     {
-        path: '/home',
-        text: 'Home Page',
+        path: '/list/home',
+        text: 'Template Component',
         icon: <DashboardIcon />,
-        // component: <HomePage />
+        component: <h1>Template Component</h1>
+    },
+    {
+        path: '/home',
+        text: 'Template Component',
+        icon: <DashboardIcon />,
+        component: <h1>Template Component</h1>
     },
 
     {

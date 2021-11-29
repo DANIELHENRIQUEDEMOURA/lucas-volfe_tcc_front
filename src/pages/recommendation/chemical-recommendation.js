@@ -9,7 +9,7 @@ const data = [
     },
 ];
 
-export default function ChemicalRecommendation ({organic_matter_class, clay_class, potassium_class, phosphor_class}) {
+export default function ChemicalRecommendation ({organic_matter_class, clay_class, potassium_class, phosphor_class, ctc}) {
 
     const prepClassifierValue = (value) => {
         switch (value) {
@@ -82,6 +82,20 @@ export default function ChemicalRecommendation ({organic_matter_class, clay_clas
                                 clay_class === 1 ? 'veryHigh' :
                                 clay_class === 2 ? 'high' :
                                 clay_class === 3 ? 'medium' : 'low'
+                            } />
+                    </Grid>
+                    <Grid item xs={12} md={6}>
+                        <Typography>Ctc:</Typography>
+                        <ChemicalBar
+                            chipLabel={
+                                ctc === 1 ? 'Muito alto' :
+                                    ctc === 2 ? 'Alto' :
+                                        ctc === 3 ? 'Médio' : 'Baixo'
+                            }
+                             indexClass={
+                                ctc === 1 ? 'veryHigh' :
+                                ctc === 2 ? 'high' :
+                                ctc === 3 ? 'medium' : 'low'
                             } />
                     </Grid>
                     <Grid item xs={12} md={6}>
