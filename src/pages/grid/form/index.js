@@ -23,7 +23,7 @@ export default function GridFormPage() {
                 },
                 type: FORM_FIELD_TYPES.AUTOCOMPLETE,
                 path: 'plot/search-by-name',
-                optionKey: 'identifier'
+                optionKey: 'name'
             },
             {
                 name: 'lat',

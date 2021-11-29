@@ -6,16 +6,11 @@ import ApiService from "../../../service";
 export default function PhysicalLabReportListPage (){
     const [data, setData] = useState([]);
     const columns = [
-        // {
-        //     name: "analysis_date",
-        //     label: "Data análise",
-        //     options: {customBodyRender: DateColumn},
-        // },
-        // {
-        //     name: "register_date",
-        //     label: "Data de registo",
-        //     options: {customBodyRender: DateColumn},
-        // },
+        {
+            name: "grid",
+            label: "Grid / Talhão / Propriedade",
+            options: {customBodyRender: (value)=> value?.identifier + ' - ' + value?.plot_name}
+        },
         {
             name: "name_lab",
             label: "Laboratório",
@@ -23,10 +18,6 @@ export default function PhysicalLabReportListPage (){
         {
             name: "report_number_lab",
             label: "número de relatório do laboratório",
-        },
-        {
-            name: "sample_number_lab",
-            label: "número da amostra do laboratório",
         },
         {
             name: "sand",

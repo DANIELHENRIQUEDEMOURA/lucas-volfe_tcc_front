@@ -46,7 +46,7 @@ export default function SoilAnalysisFormPage() {
         fields: [
             {
                 name: 'farm',
-                label: 'Farm',
+                label: 'Propriedade',
                 type: FORM_FIELD_TYPES.AUTOCOMPLETE,
                 path: 'farm/search-by-name',
                 optionKey: 'name',
@@ -57,7 +57,7 @@ export default function SoilAnalysisFormPage() {
                 label: "Grid",
                 type: FORM_FIELD_TYPES.SELECT,
                 options: gridOptions,
-                optionTitle: 'identifier',
+                optionTitle: 'name',
                 // validators: {
                 //     required: validators.required(),
                 // },

@@ -28,7 +28,7 @@ export default function BiologicalLabReportFormPage() {
         fields: [
             {
                 name: 'farm',
-                label: 'Farm',
+                label: 'Propriedade',
                 type: FORM_FIELD_TYPES.AUTOCOMPLETE,
                 path: 'farm/search-by-name',
                 optionKey: 'name',
@@ -40,7 +40,7 @@ export default function BiologicalLabReportFormPage() {
                 type: FORM_FIELD_TYPES.SELECT,
                 options: gridOptions,
                 optionValue: false,
-                optionTitle: 'identifier',
+                optionTitle: 'name',
                 validators: {
                     required: validators.required(),
                 },

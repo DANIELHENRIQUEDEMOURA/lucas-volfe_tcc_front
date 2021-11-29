@@ -29,7 +29,7 @@ export default function ChemicalAnalysisFormPage() {
         fields: [
             {
                 name: 'farm',
-                label: 'Farm',
+                label: 'Propriedade',
                 type: FORM_FIELD_TYPES.AUTOCOMPLETE,
                 path: 'farm/search-by-name',
                 optionKey: 'name',
@@ -41,7 +41,7 @@ export default function ChemicalAnalysisFormPage() {
                 type: FORM_FIELD_TYPES.SELECT,
                 options: gridOptions,
                 optionValue: 'id',
-                optionTitle: 'identifier',
+                optionTitle: 'name',
             },
             {
                 name: 'name_lab',

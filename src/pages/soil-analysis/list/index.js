@@ -10,11 +10,8 @@ export default function SoilAnalysisListPage () {
     const [data, setData] = useState([]);
     let history = useHistory();
     const columns = [
-        {
-            name: "grid",
-            label: "Grid",
-            options: {customBodyRender: (value)=>(<span>{value?.identifier}</span>)}
-        },
+        {name: 'grid', label: 'Grid / Talhão / Propriedade',
+            options: {customBodyRender: (value)=> value?.identifier + ' - ' + value?.plot_name}},
         {
             name: "physical_lab_report",
             label: "Análise Física",
