@@ -32,16 +32,17 @@ export default function RecommendationPage() {
 
     return <Grid container spacing={2}>
         <Grid item xs={12}>
-            <NpkRecommendation data={dataToShow.npk}/>
+            <NpkRecommendation {...dataToShow}/>
+            {/*<NpkRecommendation data={dataToShow.npk} {...dataToShow.npk} />*/}
         </Grid>
         <Grid item xs={12}>
-            <ChemicalRecommendation data={dataToShow.npk}/>
+            <ChemicalRecommendation {...dataToShow.npk}/>
         </Grid>
-        <Grid item xs={12}>
-            <IqsRecommendation data={dataToShow.iqs}/>
-        </Grid>
-        <Grid item xs={12}>
-            <SoilClassDefinition data={dataToShow.soil_class}/>
-        </Grid>
+        {/*<Grid item xs={12}>*/}
+        {/*    <IqsRecommendation data={dataToShow.iqs}/>*/}
+        {/*</Grid>*/}
+        {/*<Grid item xs={12}>*/}
+        {/*    <SoilClassDefinition data={dataToShow.soil_class}/>*/}
+        {/*</Grid>*/}
     </Grid>
 }

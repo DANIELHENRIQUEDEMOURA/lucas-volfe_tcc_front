@@ -11,14 +11,17 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 export default function DatePickerField({watch, label, setValue, name, defaultValue, readOnly}) {
+
     const [value, setValueDatePicker] = useState(watch(name) || defaultValue);
     const classes = useStyles();
 
     useEffect(()=> {
-        if (watch(name))
+        if (watch(name)){
             setValue(name, watch(name).slice(0,10).split('-').reverse().join('/'));
-        else
-            setValue(name, new Date().toLocaleDateString())
+        }
+        else{
+            setValue(name, defaultValue)
+        }
 
     }, [name])
 
@@ -35,6 +38,7 @@ export default function DatePickerField({watch, label, setValue, name, defaultVa
                     setValueDatePicker(date)
                 }}
                 className={classes.w100}
+                autoOk
             />
         </MuiPickersUtilsProvider>
     );

@@ -4,16 +4,14 @@ import TableComponent from "../../../components/table";
 import ApiService from "../../../service";
 import PieChartIcon from "@material-ui/icons/PieChart";
 import {useHistory} from "react-router-dom";
+import {Seeds} from "../../agricultural-year/form/options";
 
 export default function SoilAnalysisListPage () {
     const [data, setData] = useState([]);
     let history = useHistory();
     const columns = [
-        {
-            name: "grid",
-            label: "Grid",
-            options: {customBodyRender: (value)=>(<span>{value?.identifier}</span>)}
-        },
+        {name: 'grid', label: 'Grid / Talhão / Propriedade',
+            options: {customBodyRender: (value)=> value?.identifier + ' - ' + value?.plot_name}},
         {
             name: "physical_lab_report",
             label: "Análise Física",
@@ -32,11 +30,12 @@ export default function SoilAnalysisListPage () {
         {
             name: "agricultural_year",
             label: "Ano Agrícola",
-            options: {customBodyRender: (value)=>(<span>{value?.seed + ' - ' + value?.planting_date}</span>)}
+            options: {customBodyRender: (value)=>(<span>{value?.name}</span>)}
         },
         {
             name: "register_date",
             label: "Data de registro",
+            options: {customBodyRender: (value)=> value?.slice(0,10)}
         }
     ];
 

@@ -11,9 +11,8 @@ export default function GridListPage (){
             label: "Identificador",
         },
         {
-            name: "plot",
-            label: "Plot",
-            options: {customBodyRender: (value)=>(<span>{value?.identifier}</span>)}
+            name: "plot_name",
+            label: "Talhão / Propriedade",
         },
         {
             name: "lat",

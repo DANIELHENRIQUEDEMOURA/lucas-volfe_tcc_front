@@ -6,6 +6,7 @@ import validators from "../../../components/form-builder/validators";
 import {useForm} from "react-hook-form";
 import {useCallback, useState} from "react";
 import ApiService from "../../../service";
+import {format} from "date-fns";
 
 export default function ChemicalAnalysisFormPage() {
     const [gridOptions, setGridOptions] = useState([]);
@@ -28,7 +29,7 @@ export default function ChemicalAnalysisFormPage() {
         fields: [
             {
                 name: 'farm',
-                label: 'Farm',
+                label: 'Propriedade',
                 type: FORM_FIELD_TYPES.AUTOCOMPLETE,
                 path: 'farm/search-by-name',
                 optionKey: 'name',
@@ -40,7 +41,7 @@ export default function ChemicalAnalysisFormPage() {
                 type: FORM_FIELD_TYPES.SELECT,
                 options: gridOptions,
                 optionValue: 'id',
-                optionTitle: 'identifier',
+                optionTitle: 'name',
             },
             {
                 name: 'name_lab',
@@ -51,17 +52,14 @@ export default function ChemicalAnalysisFormPage() {
                 name: 'register_date',
                 label: 'Data de registro',
                 type: FORM_FIELD_TYPES.DATE,
+                defaultValue: format(new Date(), 'yyyy/MM/dd')
             },
             {
                 name: 'analysis_date',
                 label: 'Data análise',
-                type: FORM_FIELD_TYPES.DATE
+                type: FORM_FIELD_TYPES.DATE,
+                defaultValue: null
             },
-            // { reduntande esse aqui, ele é o mesmo que o de baixo
-            //     name: 'number_lab',
-            //     label: 'Número laboratório',
-            //     type: FORM_FIELD_TYPES.TEXT
-            // },
             {
                 name: 'report_number_lab',
                 label: "número de relatório do laboratório",
@@ -133,5 +131,6 @@ export default function ChemicalAnalysisFormPage() {
 
     return <FormBuilderComponent
         form={formMock}
+        title={'Análise Química'}
     />
 }

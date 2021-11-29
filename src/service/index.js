@@ -27,14 +27,13 @@ const fetchApi = async (data, path, method='GET', params={}) => {
         return response;
 
     } catch (error) {
-        console.log(error)
         if (axios.isAxiosError(error)) {
             // handleAxiosError(error);
-            console.log('handleAxiosError', error.response)
+            // console.log('handleAxiosError', error.response)
             return error.response
         } else {
             // handleUnexpectedError(error);
-            console.log('handleUnexpectedError', error.toJSON())
+            // console.log('handleUnexpectedError', error.toJSON())
         }
     }
 }

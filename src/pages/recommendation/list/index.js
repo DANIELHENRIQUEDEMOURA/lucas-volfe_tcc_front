@@ -12,17 +12,18 @@ export default function RecommendationReportPage (){
     const columns = [
         {
             name: "soil_analysis",
-            label: "Análise de solo",
-            options: {customBodyRender: (value)=>(<span>{value?.id}</span>)}            
+            label: "Grid / Talhão / Propriedade",
+            options: {customBodyRender: (value)=> value?.grid?.identifier + ' - ' + value?.grid?.plot_name}
         },
         {
             name: "date",
-            label: "Data gerado"
+            label: "Data gerado",
+            options: {customBodyRender: (value)=> value?.slice(0,10)}
         },
         {
             name: "npk",
             label: "NPK",
-            options: {customBodyRender: (value)=>(<span>{value?.npk?.formule?.join()}</span>)}
+            options: {customBodyRender: (value)=>(<span>{value?.npk?.formule?.join('-')}</span>)}
         },
         {
             name: "iqs",

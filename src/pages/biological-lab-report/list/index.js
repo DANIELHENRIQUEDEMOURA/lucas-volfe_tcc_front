@@ -7,12 +7,9 @@ export default function BiologicalLabReportListPage (){
     const [data, setData] = useState([]);
     const columns = [
         {
-            name: 'analysis_date',
-            label: "Data de Análise",
-        },
-        {
-            name: 'register_date',
-            label: "Data do Registro",
+            name: "grid",
+            label: "Grid / Talhão / Propriedade",
+            options: {customBodyRender: (value)=> value?.identifier + ' - ' + value?.plot_name}
         },
         {
             name: 'name_lab',
@@ -21,10 +18,6 @@ export default function BiologicalLabReportListPage (){
         {
             name: 'report_number_lab',
             label: "número de relatório do laboratório",
-        },
-        {
-            name: 'sample_number_lab',
-            label: "número da amostra do laboratório",
         },
         {
             name: 'cbm',

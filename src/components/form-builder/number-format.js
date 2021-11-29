@@ -31,8 +31,8 @@ const RenderNumberFormatField = ({register, watch, label, name, validators, setV
             onChange={v => {
                 console.log(v)
                 setFieldValue(v)
-                setValue(name, v)
             }}
+            onBlur={event => setValue(name, value)}
             name={name}
             variant="outlined"
             InputProps={{

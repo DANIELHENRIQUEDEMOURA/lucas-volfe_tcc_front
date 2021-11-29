@@ -11,7 +11,7 @@ const useStyles = makeStyles((theme) => ({
     veryHigh: {width: '100%', background: '#33ae67'},
 }));
 
-export default function ChemicalBar({indexClass, legend=false}) {
+export default function ChemicalBar({indexClass, legend=false, chipLabel}) {
     const classes = useStyles();
     let classConfigs = [classes[indexClass]]
 
@@ -23,6 +23,7 @@ export default function ChemicalBar({indexClass, legend=false}) {
             <Chip
                 size={'small'}
                 className={classConfigs}
+                label={chipLabel}
             />
         </Box>
     );

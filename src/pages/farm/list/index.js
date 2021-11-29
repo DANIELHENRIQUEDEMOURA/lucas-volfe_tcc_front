@@ -5,20 +5,6 @@ import ApiService from "../../../service";
 
 export default function FarmListPage (){
     const [data, setData] = useState([]);
-    const columns = [
-        {
-            name: "name",
-            label: "Nome",
-        },
-        {
-            name: "owner",
-            label: "Proprietário",
-        },
-        {
-            name: "city",
-            label: "Cidade",
-        }
-    ];
 
     const getData = useCallback(async () => {
         let response = await ApiService.get('farm/')
@@ -32,7 +18,20 @@ export default function FarmListPage (){
 
 
     return <TableComponent
-        columns={columns}
+        columns={[
+            {
+                name: "name",
+                label: "Nome",
+            },
+            {
+                name: "owner",
+                label: "Proprietário",
+            },
+            {
+                name: "city",
+                label: "Cidade",
+            }
+        ]}
         data={data}
         title={'Propriedades'}
     />

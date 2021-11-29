@@ -14,9 +14,8 @@ function a11yProps(index) {
     };
 }
 
-export default function NpkRecommendation({}) {
-    const [npkValue, setNpkValue] = useState();
-    const [mineralValue, setMineralValue] = useState();
+export default function NpkRecommendation({id, npk, soil_analysis}) {
+    const [state, setstate] = useState();
     const [tabValue, setTabValue] = useState(0);
 
     const fertilizers = {
@@ -30,27 +29,27 @@ export default function NpkRecommendation({}) {
                 label: 'Nitrogenados',
                 type: FORM_FIELD_TYPES.SELECT,
                 options: nitrogenOptions,
-                // validators: {
-                //     required: validators.required(),
-                // },
+                validators: {
+                    required: validators.required(),
+                },
             },
             {
                 name: 'phosphate',
                 label: 'Fosfatados',
                 type: FORM_FIELD_TYPES.SELECT,
                 options: phosphateOptions,
-                // validators: {
-                //     required: validators.required(),
-                // },
+                validators: {
+                    required: validators.required(),
+                },
             },
             {
                 name: 'potash',
                 label: 'Potássicos',
                 type: FORM_FIELD_TYPES.SELECT,
                 options: potashOptions,
-                // validators: {
-                //     required: validators.required(),
-                // },
+                validators: {
+                    required: validators.required(),
+                },
             },
         ],
         buttons: [{
@@ -74,38 +73,7 @@ export default function NpkRecommendation({}) {
                 validators: {
                     required: validators.required(),
                 },
-            },
-            {
-                name: 'dry_matter',
-                label: 'Matéria seca',
-                type: FORM_FIELD_TYPES.NUMBER,
-                validators: {
-                    required: validators.required(),
-                },
-            },
-            {
-                name: 'p2o5_dry_matter',
-                label: 'Matéria seca P2O5',
-                type: FORM_FIELD_TYPES.NUMBER,
-                validators: {
-                    required: validators.required(),
-                },
-            },
-            {
-                name: 'k2o_dry_matter',
-                label: 'Matéria seca K2O',
-                type: FORM_FIELD_TYPES.NUMBER,
-                validators: {
-                    required: validators.required(),
-                },
-            },
-            {
-                name: 'n_dry_matter',
-                label: 'Matéria seca N',
-                type: FORM_FIELD_TYPES.NUMBER,
-                validators: {
-                    required: validators.required(),
-                },
+                fullWidth: true
             },
         ],
         buttons: [{
@@ -115,66 +83,76 @@ export default function NpkRecommendation({}) {
         }]
     }
 
-    const onSubmit = useCallback(async (data) => {
-        data.soilAnalysisId = 10;
-        // const responseOrganic = await ApiService.post(data, 'organic-recommendation/');
-        // setNpkValue(responseMineral.data);
+    const onSubmit = useCallback(async (data, url) => {
+        const response = data?.organic_fertilizer_type ? await ApiService.post(data, url) :
+            await ApiService.post(data, url);
 
-        const responseMineral = await ApiService.post(data, 'mineral-recommendation/');
-        if (responseMineral?.status !== 200) return;
-        setNpkValue(responseMineral.data);
-        setMineralValue(responseMineral.data);
-
+        if (response?.status !== 200) return;
+        setstate(response.data);
     }, [])
 
     return (
         <Card>
             <CardContent>
                 <Grid container spacing={2} alignItems={'stretch'}>
-                    <Grid item xs={12}>
+                    <Grid item xs={12} md={5}>
                         <Tabs value={tabValue} onChange={(event, newValue)=>setTabValue(newValue)}>
                             <Tab label="Fertilizantes mineriais" {...a11yProps(0)} />
                             <Tab label="Adubação Orgânica" {...a11yProps(1)} />
                         </Tabs>
 
-                        <FormBuilderComponent
-                            onSubmit={(data)=>onSubmit(data)}
-                            form={tabValue === 0 ? fertilizers : organic}
+                        {tabValue === 0 ? <FormBuilderComponent
+                            onSubmit={(data)=>{
+                                data.recommendationId = id;
+                                onSubmit(data, 'mineral-recommendation/');
+                            }}
+                            form={fertilizers}
                             elevation={0}
-                        />
+                        /> : <FormBuilderComponent
+                            onSubmit={(data)=>{
+                                data.recommendationId = id;
+                                onSubmit(data, 'organic-recommendation/');
+                            }}
+                            form={organic}
+                            elevation={0}
+                        />}
                     </Grid>
-                    <Grid item xs={12}>
-                        {mineralValue && <Card style={{height: '100%'}} elevation={0}>
+                    <Grid item xs={12} md={7}>
+                        <Card style={{height: '100%'}} elevation={0}>
                             <CardContent>
                                 <Grid container spacing={2}>
                                     <Grid item xs={6}>
                                         <Box mb={2}>
                                             <Typography variant={'h5'}>Recomendação NPK</Typography>
                                         </Box>
-                                        <Typography>Calcário: {npkValue?.liming?.limestone_type} {npkValue?.liming?.total_lime_to_apply_tn_hac} T/ha</Typography>
+                                        <Typography>Calcário: {npk?.liming?.limestone_type} {npk?.liming?.total_lime_to_apply_tn_hac} T/ha</Typography>
                                         <Typography>NPK
-                                            ({npkValue?.npk?.formule.join('-')}): {npkValue?.npk?.total_tn_hac} Kg</Typography>
+                                            ({npk?.npk?.formule.join('-')}): {npk?.npk?.total_tn_hac} Kg</Typography>
                                     </Grid>
-                                    {tabValue === 0 ? <Grid item xs={6}>
+                                    {state?.mineral_fertilizer && tabValue === 0 ? <Grid item xs={6}>
                                             <Box mb={2}>
                                                 <Typography variant={'h5'}>Fertilizantes mineriais</Typography>
                                             </Box>
-                                            <Typography>{nitrogenOptions.find(op => op.value === Object.keys(mineralValue?.mineral?.n)[0]).title}: {Object.values(mineralValue?.mineral?.n)[0]} kg</Typography>
-                                            <Typography>{phosphateOptions.find(op => op.value === Object.keys(mineralValue?.mineral?.p)[0]).title}: {Object.values(mineralValue?.mineral?.p)[0]} kg</Typography>
-                                            <Typography>{potashOptions.find(op => op.value === Object.keys(mineralValue?.mineral?.k)[0]).title}: {Object.values(mineralValue?.mineral?.k)[0]} kg</Typography>
-                                        </Grid> :
+                                            <Typography>{nitrogenOptions.find(op => op.value === Object.keys(state?.mineral_fertilizer?.n)[0]).title}: {Object.values(state?.mineral_fertilizer?.n)[0]} kg</Typography>
+                                            <Typography>{phosphateOptions.find(op => op.value === Object.keys(state?.mineral_fertilizer?.p)[0]).title}: {Object.values(state?.mineral_fertilizer?.p)[0]} kg</Typography>
+                                            <Typography>{potashOptions.find(op => op.value === Object.keys(state?.mineral_fertilizer?.k)[0]).title}: {Object.values(state?.mineral_fertilizer?.k)[0]} kg</Typography>
+                                        </Grid>
+                                        : state?.organic_fertilizer && tabValue === 1  &&
                                         <Grid item xs={6}>
                                             <Box mb={2}>
                                                 <Typography variant={'h5'}>Adubação orgânica</Typography>
                                             </Box>
-                                            <Typography>Uréia: 200 kg</Typography>
-                                            <Typography>Cloreto de potássio: 134 kg</Typography>
-                                            <Typography>Super simples: 656 kg</Typography>
+                                            {state?.organic_fertilizer?.total_to_apply > 1000 ?
+                                            <Typography>Quantidade a ser aplicada: {(state?.organic_fertilizer?.total_to_apply / 1000).toFixed(2)} t/ha</Typography> :
+                                            <Typography>Quantidade a ser aplicada: {state?.organic_fertilizer?.total_to_apply} kg/ha</Typography>}
+                                            {/*<Typography>QD(N): {state?.organic_fertilizer?.qd_n} kg</Typography>*/}
+                                            {/*<Typography>QD(P): {state?.organic_fertilizer?.qd_p} kg</Typography>*/}
+                                            {/*<Typography>QD(K): {state?.organic_fertilizer?.qd_k} kg</Typography>*/}
                                         </Grid>}
                                 </Grid>
 
                             </CardContent>
-                        </Card>}
+                        </Card>
                     </Grid>
                 </Grid>
             </CardContent>

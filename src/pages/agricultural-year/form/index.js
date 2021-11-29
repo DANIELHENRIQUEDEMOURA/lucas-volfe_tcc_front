@@ -43,13 +43,13 @@ export default function AgriculturalYearFormPage() {
                 name: 'planting_date',
                 label: 'Data plantio',
                 type: FORM_FIELD_TYPES.DATE,
-                // defaultValue: null
+                defaultValue: null
             },
             {
                 name: 'hasvest_date',
                 label: 'Data colheita',
                 type: FORM_FIELD_TYPES.DATE,
-                // defaultValue: null
+                defaultValue: null
             },
         ],
         buttons: DEFAULT_BUTTON_SET

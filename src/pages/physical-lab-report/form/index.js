@@ -5,6 +5,7 @@ import FormBuilderComponent, {useQuery} from "../../../components/form-builder";
 import validators from "../../../components/form-builder/validators";
 import {useCallback, useState} from "react";
 import ApiService from "../../../service";
+import {format} from "date-fns";
 
 export default function PhysicalLabReportFormPage() {
     const [gridOptions, setGridOptions] = useState([]);
@@ -27,7 +28,7 @@ export default function PhysicalLabReportFormPage() {
         fields: [
             {
                 name: 'farm',
-                label: 'Farm',
+                label: 'Propriedade',
                 type: FORM_FIELD_TYPES.AUTOCOMPLETE,
                 path: 'farm/search-by-name',
                 optionKey: 'name',
@@ -39,7 +40,7 @@ export default function PhysicalLabReportFormPage() {
                 type: FORM_FIELD_TYPES.SELECT,
                 options: gridOptions,
                 optionValue: false,
-                optionTitle: 'identifier',
+                optionTitle: 'name',
             },
             {
                 name: 'analysis_date',
@@ -48,6 +49,7 @@ export default function PhysicalLabReportFormPage() {
                 validators: {
                     required: validators.required(),
                 },
+                defaultValue: null
             },
             {
                 name: 'register_date',
@@ -56,7 +58,7 @@ export default function PhysicalLabReportFormPage() {
                 validators: {
                     required: validators.required(),
                 },
-                // defaultValue: new Date()
+                defaultValue: format(new Date(), 'yyyy/MM/dd')
             },
             {
                 name: 'name_lab',

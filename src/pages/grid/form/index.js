@@ -23,17 +23,19 @@ export default function GridFormPage() {
                 },
                 type: FORM_FIELD_TYPES.AUTOCOMPLETE,
                 path: 'plot/search-by-name',
-                optionKey: 'identifier'
+                optionKey: 'name'
             },
             {
                 name: 'lat',
                 label: 'Lat',
-                type: FORM_FIELD_TYPES.NUMBER
+                type: FORM_FIELD_TYPES.NUMBER,
+                decimalPrecision: '0.000001'
             },
             {
                 name: 'lng',
                 label: 'Lng',
-                type: FORM_FIELD_TYPES.NUMBER
+                type: FORM_FIELD_TYPES.NUMBER,
+                decimalPrecision: '0.000001'
             },
             {
                 name: 'area_hectare',
